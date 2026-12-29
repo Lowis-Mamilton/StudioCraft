@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+/apps/web/src/wasm/
+/apps/web/test-results/
+/apps/web/playwright-report/
+*.log
+.DS_Store
+*.crswap
+*.tsbuildinfo

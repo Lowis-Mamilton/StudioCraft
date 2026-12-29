@@ -1,0 +1,13 @@
+{
+  "name": "studiocraft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "node tools/build-wasm.mjs",
+    "dev": "pnpm wasm && pnpm --filter @studiocraft/web dev",
+    "build": "pnpm wasm && pnpm --filter @studiocraft/web build",
+    "test": "cargo test && pnpm wasm && pnpm --filter @studiocraft/web test",
+    "e2e": "pnpm --filter @studiocraft/web e2e"
+  },
+  "packageManager": "pnpm@12.31.0"
+}
