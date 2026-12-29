@@ -9,15 +9,14 @@
 
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { availableParallelism } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { Worker } from "node:worker_threads";
 import { type CatalogMapping, mapCatalog, type Product } from "../src/parts/catalog";
 import { MESH_VERSION } from "../src/parts/convert";
 import { alignmentIssue, type PartAnalysis } from "../src/parts/partFile";
 import { CORE_FINGERPRINT } from "../src/wasm/core/fingerprint";
 import init, { core_version } from "../src/wasm/core/studiocraft_core.js";
-import type { AnalysisSummary, MeshSummary, WorkerJob, WorkerResult } from "./convert-worker";
+import type { AnalysisSummary, MeshSummary } from "./convert-worker";
+import { defaultJobs, Pool } from "./pool";
 
 function arg(name: string, fallback: string): string {
   const i = process.argv.indexOf(`--${name}`);
@@ -26,12 +25,9 @@ function arg(name: string, fallback: string): string {
 
 const catalogDir = resolve(arg("catalog", "../../../MATRIX-BOM-GENERATOR"));
 const outFile = resolve(arg("out", "../../docs/reports/part-conversion.md"));
-const jobs = Math.max(1, Number(arg("jobs", String(Math.min(4, Math.floor(availableParallelism() / 2))))));
+const jobs = Math.max(1, Number(arg("jobs", String(defaultJobs()))));
 const useCache = !process.argv.includes("--no-cache");
 const cacheFile = resolve("node_modules/.cache/studiocraft/parts-check.json");
-/** Same recycling policy as the admin's worker pool. */
-const RECYCLE_BYTES = 8 * 1024 * 1024;
-const RECYCLE_JOBS = 25;
 
 interface CacheEntry {
   sha256: string;
@@ -60,56 +56,6 @@ interface Row {
   colors?: number;
   /** Why the connectors may not sit on the mesh (see alignmentIssue). */
   alignment?: string | null;
-}
-
-/** Worker threads, each converting one file at a time, replaced like the admin's. */
-class Pool {
-  private free: { worker: Worker | undefined; jobs: number }[];
-  private waiting: ((slot: { worker: Worker | undefined; jobs: number }) => void)[] = [];
-  private all: { worker: Worker | undefined; jobs: number }[];
-
-  constructor(size: number) {
-    this.all = Array.from({ length: size }, () => ({ worker: undefined, jobs: 0 }));
-    this.free = [...this.all];
-  }
-
-  async run(job: WorkerJob): Promise<WorkerResult> {
-    const slot = this.free.pop() ?? (await new Promise<(typeof this.all)[number]>((r) => this.waiting.push(r)));
-    const size = job.bytes.byteLength;
-    try {
-      const worker = (slot.worker ??= new Worker(new URL("./convert-worker.boot.mjs", import.meta.url)));
-      return await new Promise<WorkerResult>((resolve, reject) => {
-        const onMessage = (m: WorkerResult) => {
-          if (m.id !== job.id) return;
-          worker.off("message", onMessage).off("error", onError);
-          resolve(m);
-        };
-        const onError = (e: Error) => {
-          worker.off("message", onMessage).off("error", onError);
-          slot.worker = undefined;
-          reject(e);
-        };
-        worker.on("message", onMessage).on("error", onError);
-        worker.postMessage(job, [job.bytes.buffer as ArrayBuffer]);
-      });
-    } finally {
-      slot.jobs += 1;
-      if ((job.mesh && size > RECYCLE_BYTES) || slot.jobs >= RECYCLE_JOBS) this.retire(slot);
-      const next = this.waiting.shift();
-      if (next) next(slot);
-      else this.free.push(slot);
-    }
-  }
-
-  async close(): Promise<void> {
-    for (const slot of this.all) this.retire(slot);
-  }
-
-  private retire(slot: { worker: Worker | undefined; jobs: number }): void {
-    void slot.worker?.terminate();
-    slot.worker = undefined;
-    slot.jobs = 0;
-  }
 }
 
 function loadCache(): Record<string, CacheEntry> {

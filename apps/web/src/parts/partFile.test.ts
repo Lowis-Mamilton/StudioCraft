@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { mapCatalog, type Product } from "./catalog";
+import { mapCatalog, type PartSource, type Product } from "./catalog";
+import { assemblePart } from "./pipeline";
 import { alignmentIssue, buildIndex, type FreshPart, mergePartFile, partIdFromFile, type PartAnalysis, planConversion, sha256Hex } from "./partFile";
 
 const hole = (x: number) => ({ kind: "hole_m4" as const, position: [x, 0, 0] as [number, number, number], axis: [0, 1, 0] as [number, number, number], length: 1.6, radius: 2.1 });
@@ -143,5 +144,37 @@ describe("mapCatalog", () => {
     expect(m.missingStep.map((p) => p.code)).toEqual(["MS-001", "MA-000 V1"]);
     expect(m.brokenCadLinks).toEqual([{ code: "MA-000 V1", file: "MA000.STEP" }]);
     expect(m.notApplicable.map((p) => p.code)).toEqual(["MAFI900"]);
+  });
+});
+
+describe("assemblePart", () => {
+  const source: PartSource = { id: "02-0007", stepFile: "02-0007.step", productCode: "02-0007", name: "Flat Beam", category: "FLAT BEAM" };
+  const analysis = fresh("a", [0, 8]).analysis;
+  const mesh = {
+    glb: new Uint8Array([1]),
+    lod: new Uint8Array([2]),
+    triangles: 10,
+    lodTriangles: 5,
+    colors: ["#c8d0ed"],
+    boundsMin: [0, 0, 0] as [number, number, number],
+    boundsMax: [10, 2.2, 10] as [number, number, number],
+  };
+  const pipeline = { core: "core-a", mesh: 1 };
+
+  it("writes meshes and records the STEP size and pipeline", () => {
+    const { part, files } = assemblePart(source, { sha256: "a", bytes: 1234 }, undefined, { analysis, mesh, recognizer: "0.1.0" }, pipeline);
+    expect(files.map((f) => f.name)).toEqual(["02-0007.glb", "02-0007.lod.glb"]);
+    expect(part.source).toEqual({ file: "02-0007.step", sha256: "a", bytes: 1234 });
+    expect(part.pipeline).toEqual(pipeline);
+    expect(part.connectors).toHaveLength(2);
+  });
+
+  it("keeps the previous meshes when only connectors were redone", () => {
+    const first = assemblePart(source, { sha256: "a", bytes: 1234 }, undefined, { analysis, mesh, recognizer: "0.1.0" }, pipeline).part;
+    const again = assemblePart(source, { sha256: "a", bytes: 1234 }, first, { analysis, mesh: null, recognizer: "0.1.1" }, { core: "core-b", mesh: 1 });
+    expect(again.files).toEqual([]);
+    expect(again.part.mesh).toEqual(first.mesh);
+    expect(again.part.bounds).toEqual(first.bounds);
+    expect(again.part.pipeline.core).toBe("core-b");
   });
 });

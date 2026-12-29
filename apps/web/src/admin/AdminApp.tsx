@@ -4,13 +4,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type CatalogMapping, mapCatalog, type PartSource, type Product } from "../parts/catalog";
 import { MESH_VERSION } from "../parts/convert";
+import { assemblePart } from "../parts/pipeline";
 import {
   buildIndex,
   CONNECTOR_KINDS,
   CONNECTOR_LABELS,
   type ConnectorKind,
   type FeatureInfo,
-  mergePartFile,
   type PartAnalysis,
   type PartConnector,
   type PartFile,
@@ -171,28 +171,12 @@ export function AdminApp() {
     const action = force ? "full" : planConversion(previous, sha256, pipeline);
     if (action === "skip") return { part: previous!, action };
 
+    const size = bytes.byteLength; // read before the bytes are transferred to the worker
     const result = await converter.current.convert(source.id, bytes, action === "full");
-    const keep = action === "connectors" ? previous! : undefined;
-    const mesh = result.mesh
-      ? { glb: `${source.id}.glb`, lod: `${source.id}.lod.glb`, triangles: result.mesh.triangles, lodTriangles: result.mesh.lodTriangles, colors: result.mesh.colors }
-      : keep!.mesh;
-    const part = mergePartFile(previous, {
-      id: source.id,
-      productCode: source.productCode,
-      name: source.name,
-      source: { file: source.stepFile, sha256, bytes: sha256 === previous?.source.sha256 ? previous.source.bytes : bytes.byteLength },
-      analysis: result.analysis,
-      mesh,
-      meshBounds: result.mesh ? { min: result.mesh.boundsMin, max: result.mesh.boundsMax } : keep!.bounds,
-      recognizer: result.recognizer,
-      pipeline,
-    });
+    const { part, files } = assemblePart(source, { sha256, bytes: size }, previous, result, pipeline);
     const pdir = await partsDir(project);
-    if (result.mesh) {
-      await writeFile(pdir, mesh.glb, result.mesh.glb);
-      await writeFile(pdir, mesh.lod, result.mesh.lod);
-      glbCache.current.set(source.id, result.mesh.glb);
-    }
+    for (const f of files) await writeFile(pdir, f.name, f.data);
+    if (result.mesh) glbCache.current.set(source.id, result.mesh.glb);
     await writeJson(pdir, `${source.id}.json`, part);
     analysisCache.current.set(source.id, result.analysis);
     return { part, action };
