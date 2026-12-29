@@ -17,12 +17,20 @@ export const CONNECTOR_KINDS = [
   "shaft6",
   "shaft_d4",
   "shaft_d6",
+  "hole_m3_tapped",
+  "bore8",
+  "shaft8",
+  "shaft2",
+  "tt_shaft",
+  "tt_bore",
+  "servo_shaft",
+  "servo_bore",
 ] as const;
 export type ConnectorKind = (typeof CONNECTOR_KINDS)[number];
 
 export const CONNECTOR_LABELS: Record<ConnectorKind, string> = {
   hole_m4: "M4 hole (Ø4.2)",
-  hole_m3: "M3 hole (Ø3)",
+  hole_m3: "M3 hole (Ø3-3.6)",
   hole_m2: "M2 hole (Ø2)",
   hole_pin: "Pin hole (Ø4.8)",
   bore6: "6 mm bore",
@@ -33,6 +41,14 @@ export const CONNECTOR_LABELS: Record<ConnectorKind, string> = {
   shaft6: "6 mm shaft",
   shaft_d4: "4 mm D shaft",
   shaft_d6: "6 mm D shaft",
+  hole_m3_tapped: "M3 threaded hole",
+  bore8: "8 mm bore",
+  shaft8: "8 mm spigot",
+  shaft2: "M2 screw",
+  tt_shaft: "TT motor shaft",
+  tt_bore: "TT shaft bore",
+  servo_shaft: "Servo spline",
+  servo_bore: "Servo horn spline hole",
 };
 
 /** As produced by the Rust core (`analyze_step`). */
@@ -66,11 +82,20 @@ export interface PartAnalysis {
 export interface PartConnector extends RecognizedConnector {
   /** Stable within the part: "c1", "c2", … */
   id: string;
-  /** Found by the rules, or added / changed by a reviewer. */
+  /** "auto": found by the rules; "manual": added or changed by a reviewer. */
   origin: "auto" | "manual";
 }
 
 export type ReviewStatus = "auto" | "reviewed";
+/** Who marked a part reviewed: a person in the parts admin, or Claude (tools/review-parts.ts). */
+export type Reviewer = "person" | "claude";
+
+export interface Review {
+  status: ReviewStatus;
+  reviewedAt?: string;
+  reviewedBy?: Reviewer;
+  note?: string;
+}
 
 export interface PartFile {
   formatVersion: 1;
@@ -85,7 +110,7 @@ export interface PartFile {
   solids: number;
   mesh: { glb: string; lod: string; triangles: number; lodTriangles: number; colors: string[] };
   connectors: PartConnector[];
-  review: { status: ReviewStatus; reviewedAt?: string; note?: string };
+  review: Review;
   /** Core version that recognized the connectors. */
   recognizer: string;
   /** What produced the files; decides what a re-conversion has to redo. */
@@ -115,6 +140,7 @@ export interface PartIndexEntry {
   productCode: string | null;
   name: string;
   status: ReviewStatus;
+  reviewedBy?: Reviewer;
   connectors: number;
   triangles: number;
   glb: string;
@@ -182,7 +208,7 @@ function numberConnectors(connectors: RecognizedConnector[], origin: PartConnect
   return connectors.map((c, i) => ({ id: `c${firstId + i}`, origin, ...c }));
 }
 
-function nextId(connectors: PartConnector[]): number {
+export function nextId(connectors: PartConnector[]): number {
   return connectors.reduce((max, c) => Math.max(max, Number(c.id.slice(1)) || 0), 0) + 1;
 }
 
@@ -212,7 +238,7 @@ export function mergePartFile(previous: PartFile | undefined, fresh: FreshPart):
   }
   const issue = alignmentIssue(fresh.analysis, fresh.meshBounds);
   const auto = numberConnectors(fresh.analysis.connectors, "auto", 1);
-  const manual = (previous?.connectors ?? []).filter((c) => c.origin === "manual");
+  const manual = (previous?.connectors ?? []).filter((c) => c.origin !== "auto");
   let id = nextId(auto);
   const carried = manual.map((c) => ({ ...c, id: `c${id++}` }));
   const notes = [
@@ -229,6 +255,7 @@ export function indexEntry(part: PartFile): PartIndexEntry {
     productCode: part.productCode,
     name: part.name,
     status: part.review.status,
+    ...(part.review.reviewedBy ? { reviewedBy: part.review.reviewedBy } : {}),
     connectors: part.connectors.length,
     triangles: part.mesh.triangles,
     glb: part.mesh.glb,

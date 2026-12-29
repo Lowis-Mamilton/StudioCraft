@@ -4,7 +4,7 @@
 //! Layout, worked out from the MATRIX parts library: a sequence of 60-byte
 //! little-endian records: `u16` (always 0), `u16` type, nine `f32` forming a
 //! 3x3 rotation, three `f32` position in LDraw units (LDU, 0.4 mm), and eight
-//! bytes whose meaning is unknown. The nine rotation floats are stored column
+//! bytes: four of unknown flags, then an `f32` (`tail`) that looks like a length. The nine rotation floats are stored column
 //! by column, and the rotation's Y axis is the connector axis. (Read row by
 //! row, cyclic rotations put axes on the wrong coordinate and oracle recall
 //! drops from 98% to 87%.) MATRIX holes appear as a type 10 and a type 11
@@ -24,6 +24,9 @@ pub struct ConnRecord {
     pub rotation: [f32; 9],
     /// Position in LDU.
     pub position: [f32; 3],
+    /// Last four bytes as `f32`: 4.0 on MATRIX holes, longer on shaft-like
+    /// type 2/3 records, so probably a length in LDU.
+    pub tail: f32,
 }
 
 impl ConnRecord {
@@ -57,6 +60,7 @@ pub fn decode(bytes: &[u8]) -> Vec<ConnRecord> {
             kind: u16::from_le_bytes([r[2], r[3]]),
             rotation: std::array::from_fn(|k| f32_at(r, 4 + 4 * k)),
             position: std::array::from_fn(|k| f32_at(r, 40 + 4 * k)),
+            tail: f32_at(r, 56),
         })
         .collect()
 }

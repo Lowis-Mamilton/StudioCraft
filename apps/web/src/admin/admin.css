@@ -35,6 +35,7 @@ button.ghost { border-color: transparent; background: transparent; color: var(--
 
 .banner { margin: 8px 16px 0; padding: 8px 12px; border-radius: 6px; background: #eef4ff; cursor: pointer; }
 .banner.error { background: #fdecec; color: var(--error); }
+.banner.info { cursor: default; }
 .hint { padding: 24px 16px; color: var(--muted); max-width: 720px; line-height: 1.5; }
 .muted { color: var(--muted); }
 

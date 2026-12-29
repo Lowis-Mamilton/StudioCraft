@@ -22,6 +22,14 @@ export const KIND_COLORS: Record<ConnectorKind, string> = {
   shaft6: "#14b8a6",
   shaft_d4: "#f43f5e",
   shaft_d6: "#0ea5e9",
+  hole_m3_tapped: "#ca8a04",
+  bore8: "#0891b2",
+  shaft8: "#be123c",
+  shaft2: "#d946ef",
+  tt_shaft: "#16a34a",
+  tt_bore: "#4ade80",
+  servo_shaft: "#7c3aed",
+  servo_bore: "#c4b5fd",
 };
 
 interface Props {

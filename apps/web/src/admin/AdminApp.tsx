@@ -36,7 +36,7 @@ import {
 import { KIND_COLORS, PartViewer } from "./PartViewer";
 
 type RowStatus = "new" | "auto" | "reviewed";
-type Filter = "all" | "new" | "auto" | "reviewed" | "orphan" | "missing";
+type Filter = "all" | "new" | "auto" | "reviewed" | "claude" | "orphan" | "missing";
 
 interface Folders {
   project: FileSystemDirectoryHandle | null;
@@ -131,11 +131,12 @@ export function AdminApp() {
       new: sources.filter((s) => statusOf(s.id) === "new").length,
       auto: sources.filter((s) => statusOf(s.id) === "auto").length,
       reviewed: sources.filter((s) => statusOf(s.id) === "reviewed").length,
+      claude: sources.filter((s) => parts.get(s.id)?.review.reviewedBy === "claude").length,
       orphan: sources.filter((s) => !s.productCode).length,
       missing: mapping?.missingStep.length ?? 0,
       na: mapping?.notApplicable.length ?? 0,
     };
-  }, [mapping, statusOf]);
+  }, [mapping, statusOf, parts]);
 
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -143,9 +144,10 @@ export function AdminApp() {
     return sources.filter((s) => {
       if (filter === "orphan" && s.productCode) return false;
       if ((filter === "new" || filter === "auto" || filter === "reviewed") && statusOf(s.id) !== filter) return false;
+      if (filter === "claude" && parts.get(s.id)?.review.reviewedBy !== "claude") return false;
       return !q || [s.id, s.productCode ?? "", s.name, s.category ?? ""].some((v) => v.toLowerCase().includes(q));
     });
-  }, [mapping, filter, search, statusOf]);
+  }, [mapping, filter, search, statusOf, parts]);
 
   const missingRows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -271,6 +273,7 @@ export function AdminApp() {
                   ["new", `${fmt(counts.new)} not converted`],
                   ["auto", `${fmt(counts.auto)} to review`],
                   ["reviewed", `${fmt(counts.reviewed)} reviewed`],
+                  ["claude", `${fmt(counts.claude)} reviewed by Claude`],
                   ["orphan", `${fmt(counts.orphan)} without product`],
                   ["missing", `${fmt(counts.missing)} products without STEP`],
                 ] as [Filter, string][]
@@ -343,7 +346,9 @@ export function AdminApp() {
                           <td>{s.productCode ?? <span className="muted">—</span>}</td>
                           <td>{s.name}</td>
                           <td>
-                            <span className={`status ${status}`}>{status === "new" ? "not converted" : status === "auto" ? "to review" : "reviewed"}</span>
+                            <span className={`status ${status}`}>
+                              {status === "new" ? "not converted" : status === "auto" ? "to review" : p?.review.reviewedBy === "claude" ? "reviewed (Claude)" : "reviewed"}
+                            </span>
                           </td>
                           <td className="num">{p ? p.connectors.length : ""}</td>
                           <td className="num">{p ? fmt(p.mesh.triangles) : ""}</td>
@@ -430,7 +435,7 @@ function ReviewPanel({ source, part, busy, analysis, loadGlb, onConvert, onSave,
       await onSave({
         ...part,
         connectors: draft,
-        review: reviewed ? { status: "reviewed", reviewedAt: new Date().toISOString().slice(0, 10) } : { status: "auto" },
+        review: reviewed ? { status: "reviewed", reviewedAt: new Date().toISOString().slice(0, 10), reviewedBy: "person" } : { status: "auto" },
       });
     } finally {
       setSaving(false);
@@ -477,9 +482,12 @@ function ReviewPanel({ source, part, busy, analysis, loadGlb, onConvert, onSave,
               Save
             </button>
             <button className="primary" disabled={saving} onClick={() => void save(true)}>
-              {part.review.status === "reviewed" && !dirty ? "Reviewed ✓" : "Save as reviewed"}
+              {part.review.status === "reviewed" && !dirty ? (part.review.reviewedBy === "claude" ? "Confirm review" : "Reviewed ✓") : "Save as reviewed"}
             </button>
           </div>
+          {part.review.status === "reviewed" && part.review.reviewedBy === "claude" && (
+            <p className="banner info">Reviewed by Claude{part.review.reviewedAt ? ` on ${part.review.reviewedAt}` : ""}. Check it and press Confirm review to take it over.</p>
+          )}
           {part.review.note && <p className="banner">{part.review.note}</p>}
 
           {selectedFeature && (

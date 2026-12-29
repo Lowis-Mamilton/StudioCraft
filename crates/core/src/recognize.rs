@@ -27,7 +27,7 @@ pub struct CylFeature {
 pub enum ConnectorKind {
     /// Ø4.2 clearance hole for M4 screws: the standard MATRIX hole.
     HoleM4,
-    /// Ø3 hole for M3 screws (electronics, motors).
+    /// Ø3-Ø3.6 clearance hole for M3 screws (electronics, motors, rails).
     HoleM3,
     /// Ø2 hole for M2 screws (micro servos).
     HoleM2,
@@ -49,6 +49,23 @@ pub enum ConnectorKind {
     ShaftD4,
     /// 6 mm D shaft.
     ShaftD6,
+    /// Threaded M3 hole (Ø2.5 tap drill): motor faces, rail carriages, set
+    /// screws. A screw goes in without a nut.
+    HoleM3Tapped,
+    /// Ø8 bore: hub seats in gears and pulleys, bearing holes in channels.
+    Bore8,
+    /// Ø8 spigot that seats in a `Bore8` (hub collars). Assigned in review.
+    Shaft8,
+    /// Ø2 screw shank (M2, M2.5 micro screws). Assigned in review.
+    Shaft2,
+    /// TT gear-motor output shaft (double-D, about Ø5.4). Assigned in review.
+    TtShaft,
+    /// Bore of a TT wheel or hub that takes a `TtShaft`. Assigned in review.
+    TtBore,
+    /// Servo output spline. Assigned in review; `radius` tells splines apart.
+    ServoShaft,
+    /// Spline hole of a servo horn that takes a `ServoShaft`. Assigned in review.
+    ServoBore,
 }
 
 /// One rule of the classification table.
@@ -69,25 +86,40 @@ pub struct Rule {
 pub const RULES: &[Rule] = &[
     // Full holes and bores (material outside), at least 300° of the circle.
     rule(ConnectorKind::HoleM4, true, 1.95, 2.25, FULL),
-    rule(ConnectorKind::HoleM3, true, 1.4, 1.65, FULL),
+    rule(ConnectorKind::HoleM3, true, 1.4, 1.85, FULL),
+    rule(ConnectorKind::HoleM3Tapped, true, 1.18, 1.32, FULL),
     rule(ConnectorKind::HoleM2, true, 0.95, 1.1, FULL),
     rule(ConnectorKind::HolePin, true, 2.35, 2.5, FULL),
     rule(ConnectorKind::Bore6, true, 2.95, 3.2, FULL),
+    rule(ConnectorKind::Bore8, true, 3.9, 4.1, FULL),
     // D-shaped bores and shafts: the flat leaves roughly 240-300° of the circle.
     rule(ConnectorKind::BoreD4, true, 1.95, 2.1, D_SHAPE),
     rule(ConnectorKind::BoreD6, true, 2.95, 3.1, D_SHAPE),
-    // Full shafts (material inside).
-    rule(ConnectorKind::Shaft4, false, 1.95, 2.05, FULL),
-    rule(ConnectorKind::Shaft3, false, 1.45, 1.55, FULL),
-    rule(ConnectorKind::Shaft6, false, 2.95, 3.05, FULL),
-    rule(ConnectorKind::ShaftD4, false, 1.95, 2.05, D_SHAPE),
-    rule(ConnectorKind::ShaftD6, false, 2.95, 3.05, D_SHAPE),
+    // Full shafts (material inside). Bosses shorter than a millimetre are
+    // screw heads, chain rollers and decoration, not shafts.
+    shaft(ConnectorKind::Shaft4, 1.95, 2.05, FULL),
+    shaft(ConnectorKind::Shaft3, 1.45, 1.55, FULL),
+    shaft(ConnectorKind::Shaft6, 2.95, 3.05, FULL),
+    shaft(ConnectorKind::ShaftD4, 1.95, 2.05, D_SHAPE),
+    shaft(ConnectorKind::ShaftD6, 2.95, 3.05, D_SHAPE),
 ];
 
 const FULL: (f64, f64) = (300.0, 360.0);
 const D_SHAPE: (f64, f64) = (240.0, 300.0);
 /// Thin parts such as nylon washers are only a few tenths of a millimetre thick.
 const MIN_LENGTH: f64 = 0.1;
+const MIN_SHAFT_LENGTH: f64 = 1.0;
+
+const fn shaft(
+    kind: ConnectorKind,
+    radius_min: f64,
+    radius_max: f64,
+    coverage: (f64, f64),
+) -> Rule {
+    let mut r = rule(kind, false, radius_min, radius_max, coverage);
+    r.min_length = MIN_SHAFT_LENGTH;
+    r
+}
 
 const fn rule(
     kind: ConnectorKind,
@@ -217,6 +249,9 @@ pub fn classify(feature: &CylFeature) -> Option<ConnectorKind> {
 /// Largest radial gap between a hole and a pin of another solid sitting in it
 /// for the pair to count as assembled (omni-wheel roller axles: Ø3 bore, Ø2 pin).
 const OCCUPIED_MAX_GAP: f64 = 0.6;
+/// How much larger than the hole a pin may be: threads are modelled at the
+/// major diameter, tapped holes at the tap drill (M3 set screw in a Ø2.5 hole).
+const OCCUPIED_MAX_THREAD: f64 = 0.3;
 
 /// Features of an assembled part that are filled by another of its own solids
 /// (a pin in a bore, an axle through a roller). Both sides are internal and are
@@ -226,7 +261,7 @@ pub fn occupied(features: &[CylFeature]) -> Vec<bool> {
     for (i, hole) in features.iter().enumerate().filter(|(_, f)| f.concave) {
         for (j, pin) in features.iter().enumerate().filter(|(_, f)| !f.concave) {
             if pin.solid == hole.solid
-                || pin.radius > hole.radius + LINEAR_TOL
+                || pin.radius > hole.radius + OCCUPIED_MAX_THREAD
                 || hole.radius - pin.radius > OCCUPIED_MAX_GAP
             {
                 continue;
@@ -239,11 +274,12 @@ pub fn occupied(features: &[CylFeature]) -> Vec<bool> {
             if !parallel || !on_axis {
                 continue;
             }
-            // Axial overlap of the pin with the hole, as a share of the hole's length.
+            // Axial overlap of the pin with the hole, as a share of the shorter
+            // of the two (a short set screw deep in a long hole still fills it).
             let a = (pin.start - hole.start).dot(hole.axis);
             let b = a + pin.length * pin.axis.dot(hole.axis);
             let overlap = (a.max(b).min(hole.length) - a.min(b).max(0.0)).max(0.0);
-            if overlap >= 0.5 * hole.length {
+            if overlap >= 0.5 * hole.length.min(pin.length) {
                 out[i] = true;
                 out[j] = true;
             }
@@ -252,11 +288,50 @@ pub fn occupied(features: &[CylFeature]) -> Vec<bool> {
     out
 }
 
+/// Joins connectors of one kind on one axis whose extents touch: one hole split
+/// by an assembly seam (the two hubs of a double omni wheel) or a modelling step.
+fn merge_touching(mut connectors: Vec<Connector>) -> Vec<Connector> {
+    loop {
+        let mut merged = false;
+        let mut out: Vec<Connector> = Vec::with_capacity(connectors.len());
+        'next: for c in connectors {
+            let (cp, ca) = (DVec3::from(c.position), DVec3::from(c.axis));
+            for o in out.iter_mut() {
+                let (op, oa) = (DVec3::from(o.position), DVec3::from(o.axis));
+                if o.kind != c.kind || oa.cross(ca).length() > PARALLEL_TOL {
+                    continue;
+                }
+                let d = cp - op;
+                if d.reject_from_normalized(oa).length() > LINEAR_TOL {
+                    continue;
+                }
+                let a = d.dot(oa);
+                let b = a + c.length * ca.dot(oa);
+                let (lo, hi) = (a.min(b), a.max(b));
+                if lo > o.length + LINEAR_TOL || hi < -LINEAR_TOL {
+                    continue;
+                }
+                let (lo, hi) = (lo.min(0.0), hi.max(o.length));
+                o.position = (op + oa * lo).to_array();
+                o.length = hi - lo;
+                o.radius = o.radius.min(c.radius);
+                merged = true;
+                continue 'next;
+            }
+            out.push(c);
+        }
+        connectors = out;
+        if !merged {
+            return connectors;
+        }
+    }
+}
+
 /// Recognizes all connectors of a part.
 pub fn recognize(geometry: &PartGeometry) -> Vec<Connector> {
     let features = merge_cylinders(&geometry.cylinders);
     let internal = occupied(&features);
-    let mut connectors: Vec<Connector> = features
+    let connectors: Vec<Connector> = features
         .iter()
         .zip(internal)
         .filter(|(_, internal)| !internal)
@@ -270,6 +345,7 @@ pub fn recognize(geometry: &PartGeometry) -> Vec<Connector> {
             })
         })
         .collect();
+    let mut connectors = merge_touching(connectors);
     // Stable order: by kind, then position, so re-running gives identical files.
     connectors.sort_by(|a, b| {
         a.kind.cmp(&b.kind).then_with(|| {
@@ -381,5 +457,60 @@ mod tests {
             feature(1, false, 1.0, DVec3::ZERO, 10.0),
         ];
         assert_eq!(occupied(&loose), vec![false, false]);
+    }
+
+    #[test]
+    fn touching_coaxial_connectors_merge() {
+        let hole = |x: f64, length: f64| Connector {
+            kind: ConnectorKind::HoleM4,
+            position: [x, 0.0, 0.0],
+            axis: [1.0, 0.0, 0.0],
+            length,
+            radius: 2.05,
+        };
+        // Two hubs of a double omni wheel, and a separate hole further along.
+        let merged = merge_touching(vec![hole(0.0, 8.0), hole(8.0, 9.5), hole(30.0, 2.0)]);
+        assert_eq!(merged.len(), 2);
+        assert_eq!((merged[0].position[0], merged[0].length), (0.0, 17.5));
+        // Opposite axis direction and a different kind are handled too.
+        let flipped = Connector {
+            position: [8.0, 0.0, 0.0],
+            axis: [-1.0, 0.0, 0.0],
+            ..hole(0.0, 8.0)
+        };
+        assert_eq!(merge_touching(vec![hole(8.0, 4.0), flipped]).len(), 1);
+        let shaft = Connector {
+            kind: ConnectorKind::Shaft4,
+            ..hole(8.0, 4.0)
+        };
+        assert_eq!(merge_touching(vec![hole(0.0, 8.0), shaft]).len(), 2);
+    }
+
+    #[test]
+    fn set_screw_fills_a_tapped_hole() {
+        let features = [
+            feature(0, true, 1.25, DVec3::ZERO, 8.0), // Ø2.5 tapped hole
+            feature(1, false, 1.5, DVec3::new(1.0, 0.0, 0.0), 3.0), // M3 set screw, threads at Ø3
+        ];
+        assert_eq!(occupied(&features), vec![true, true]);
+
+        // A screw clearly wider than the hole is not in it.
+        let wide = [
+            feature(0, true, 1.25, DVec3::ZERO, 8.0),
+            feature(1, false, 2.0, DVec3::ZERO, 8.0),
+        ];
+        assert_eq!(occupied(&wide), vec![false, false]);
+    }
+
+    #[test]
+    fn rules_cover_tapped_and_large_holes_and_skip_short_bosses() {
+        let kind =
+            |concave, radius, length| classify(&feature(0, concave, radius, DVec3::ZERO, length));
+        assert_eq!(kind(true, 1.25, 6.0), Some(ConnectorKind::HoleM3Tapped));
+        assert_eq!(kind(true, 1.75, 3.0), Some(ConnectorKind::HoleM3));
+        assert_eq!(kind(true, 4.0, 2.0), Some(ConnectorKind::Bore8));
+        assert_eq!(kind(false, 2.0, 0.5), None); // a screw head's rim, not a shaft
+        assert_eq!(kind(false, 2.0, 8.0), Some(ConnectorKind::Shaft4));
+        assert_eq!(kind(true, 2.1, 0.3), Some(ConnectorKind::HoleM4)); // thin washer
     }
 }

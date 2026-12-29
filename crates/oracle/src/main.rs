@@ -4,6 +4,8 @@
 //! Usage:
 //!   studiocraft-oracle --cad <step dir> --parts <MATRIX-Studio2.0-parts dir> --out <report.md>
 //!   studiocraft-oracle --cad <dir> --parts <dir> --explain MX01-0005   (one part, detailed)
+//!   ... --export <file.json>   also write every Studio connector in STEP millimetres
+//!                              (used by apps/web/tools/review-parts.ts)
 //!
 //! STEP files are in millimetres in the CAD frame; `.conn` and `.dat` are in
 //! LDraw units (0.4 mm) in an unknown frame. Each part is registered by trying
@@ -31,11 +33,12 @@ struct Args {
     parts: PathBuf,
     out: Option<PathBuf>,
     explain: Option<String>,
+    export: Option<PathBuf>,
 }
 
 fn parse_args() -> Result<Args, String> {
     let mut it = std::env::args().skip(1);
-    let (mut cad, mut parts, mut out, mut explain) = (None, None, None, None);
+    let (mut cad, mut parts, mut out, mut explain, mut export) = (None, None, None, None, None);
     while let Some(flag) = it.next() {
         let value = it.next().ok_or(format!("{flag} needs a value"))?;
         match flag.as_str() {
@@ -43,6 +46,7 @@ fn parse_args() -> Result<Args, String> {
             "--parts" => parts = Some(PathBuf::from(value)),
             "--out" => out = Some(PathBuf::from(value)),
             "--explain" => explain = Some(value),
+            "--export" => export = Some(PathBuf::from(value)),
             _ => return Err(format!("unknown flag {flag}")),
         }
     }
@@ -55,6 +59,7 @@ fn parse_args() -> Result<Args, String> {
             out
         },
         explain,
+        export,
     })
 }
 
@@ -62,6 +67,17 @@ fn parse_args() -> Result<Args, String> {
 struct TruthAxis {
     position: DVec3,
     axis: DVec3,
+}
+
+/// A Studio connection record mapped into the STEP frame (mm).
+struct ExportedRecord {
+    kind: u16,
+    position: DVec3,
+    axis: DVec3,
+    /// Last float of the record's trailing bytes (LDU); looks like a length.
+    tail: f32,
+    /// Type 10/11 only: a recognized connector lies on this axis.
+    matched: bool,
 }
 
 #[derive(Default)]
@@ -74,6 +90,10 @@ struct PartResult {
     auto_by_kind: BTreeMap<ConnectorKind, (usize, usize)>,
     rotation: String,
     note: String,
+    step_file: String,
+    /// Registered against all cylinders because no connector matched.
+    by_cylinders: bool,
+    exported: Vec<ExportedRecord>,
 }
 
 fn main() -> ExitCode {
@@ -133,6 +153,10 @@ fn run(args: &Args) -> Result<(), String> {
         );
         results.push(result);
     }
+    if let Some(path) = &args.export {
+        fs::write(path, export_json(&results)).map_err(|e| format!("{}: {e}", path.display()))?;
+        eprintln!("Studio connectors written to {}", path.display());
+    }
     let Some(out) = &args.out else { return Ok(()) };
     let report = render(&results, &no_step);
     if let Some(dir) = out.parent() {
@@ -170,6 +194,10 @@ fn compare(
 ) -> PartResult {
     let mut result = PartResult {
         name: name.to_string(),
+        step_file: step_path
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default(),
         ..Default::default()
     };
     let geometry = match fs::read(step_path)
@@ -207,13 +235,14 @@ fn compare(
             );
         }
     }
-    let truth = match fs::read(conn_path) {
-        Ok(bytes) => truth_axes(&bytes),
+    let conn_bytes = match fs::read(conn_path) {
+        Ok(bytes) => bytes,
         Err(e) => {
             result.note = format!(".conn unreadable: {e}");
             return result;
         }
     };
+    let truth = truth_axes(&conn_bytes);
     result.truth = truth.len();
     result.auto = connectors.len();
     for c in &connectors {
@@ -228,19 +257,51 @@ fn compare(
     let step_center = (geometry.bounds_min + geometry.bounds_max) * 0.5;
     let dat_center = (dat_min + dat_max) * 0.5;
 
-    // Try every signed axis permutation, refine its translation, keep the best.
-    let mut best: Option<(usize, usize, DMat3, Vec<bool>, DVec3)> = None;
-    for rot in signed_permutations() {
-        let t0 = dat_center - rot * (step_center / MM_PER_LDU);
-        let translation = refine_translation(&connectors, &truth, rot, t0);
+    let best = register(&connectors, &truth, dat_center, step_center);
+    // Without any matching connector the registration is a guess: redo it
+    // against every cylinder of the part (quick connectors, servos).
+    let cylinders: Vec<Connector> = merge_cylinders(&geometry.cylinders)
+        .iter()
+        .map(|f| Connector {
+            kind: ConnectorKind::HoleM4,
+            position: f.start.to_array(),
+            axis: f.axis.to_array(),
+            length: f.length,
+            radius: f.radius,
+        })
+        .collect();
+    let by_cylinders = best.as_ref().is_none_or(|b| b.0 == 0) && !truth.is_empty();
+    let frame = if by_cylinders {
+        register(&cylinders, &truth, dat_center, step_center).map(|b| (b.2, b.4))
+    } else {
+        best.as_ref().map(|b| (b.2, b.4))
+    };
+    if let Some((rot, translation)) = frame {
+        result.by_cylinders = by_cylinders;
         let placed = place(&connectors, rot, translation);
-        let (truth_hit, auto_hit) = count_matches(&truth, &placed);
-        let auto_count = auto_hit.iter().filter(|h| **h).count();
-        if best
-            .as_ref()
-            .is_none_or(|b| (truth_hit, auto_count) > (b.0, b.1))
-        {
-            best = Some((truth_hit, auto_count, rot, auto_hit, translation));
+        let to_step = |p: DVec3| rot.transpose() * (p - translation) * MM_PER_LDU;
+        for r in conn::decode(&conn_bytes) {
+            let (position, axis) = (r.position_ldu(), r.axis());
+            if !position.is_finite() || axis == DVec3::ZERO {
+                continue;
+            }
+            let t = TruthAxis { position, axis };
+            let matched = (r.kind == 10 || r.kind == 11)
+                && placed.iter().any(|(p, a, len)| matches(&t, *p, *a, *len));
+            let dup = result.exported.iter().any(|e| {
+                (e.kind == r.kind || (e.kind | 1 == 11 && r.kind | 1 == 11))
+                    && e.position.distance(to_step(position)) < 0.01
+                    && e.axis.cross(rot.transpose() * axis).length() < PARALLEL_TOL
+            });
+            if !dup {
+                result.exported.push(ExportedRecord {
+                    kind: r.kind,
+                    position: to_step(position),
+                    axis: rot.transpose() * axis,
+                    tail: r.tail,
+                    matched,
+                });
+            }
         }
     }
     if let Some((truth_hit, auto_count, rot, auto_hit, translation)) = best {
@@ -276,6 +337,69 @@ fn compare(
         }
     }
     result
+}
+
+/// Best (truth matched, connectors matched, rotation, per-connector hits,
+/// translation) over all signed axis permutations.
+type Registration = (usize, usize, DMat3, Vec<bool>, DVec3);
+
+fn register(
+    connectors: &[Connector],
+    truth: &[TruthAxis],
+    dat_center: DVec3,
+    step_center: DVec3,
+) -> Option<Registration> {
+    let mut best: Option<Registration> = None;
+    for rot in signed_permutations() {
+        let t0 = dat_center - rot * (step_center / MM_PER_LDU);
+        let translation = refine_translation(connectors, truth, rot, t0);
+        let placed = place(connectors, rot, translation);
+        let (truth_hit, auto_hit) = count_matches(truth, &placed);
+        let auto_count = auto_hit.iter().filter(|h| **h).count();
+        if best
+            .as_ref()
+            .is_none_or(|b| (truth_hit, auto_count) > (b.0, b.1))
+        {
+            best = Some((truth_hit, auto_count, rot, auto_hit, translation));
+        }
+    }
+    best
+}
+
+fn vec_json(v: DVec3) -> String {
+    format!("[{:.4},{:.4},{:.4}]", v.x, v.y, v.z)
+}
+
+/// Every compared part's Studio records in STEP millimetres.
+fn export_json(results: &[PartResult]) -> String {
+    let parts: Vec<String> = results
+        .iter()
+        .filter(|r| !r.exported.is_empty())
+        .map(|r| {
+            let records: Vec<String> = r
+                .exported
+                .iter()
+                .map(|e| {
+                    format!(
+                        "{{\"type\":{},\"position\":{},\"axis\":{},\"tail\":{},\"matched\":{}}}",
+                        e.kind,
+                        vec_json(e.position),
+                        vec_json(e.axis),
+                        e.tail,
+                        e.matched
+                    )
+                })
+                .collect();
+            format!(
+                "{{\"studio\":\"{}\",\"step\":\"{}\",\"byCylinders\":{},\"records\":[\n{}\n]}}",
+                r.name,
+                r.step_file.replace('\\', "\\\\").replace('"', "\\\""),
+                r.by_cylinders,
+                records.join(",\n")
+            )
+        })
+        .collect();
+    format!("{{\"parts\":[\n{}\n]}}\n", parts.join(",\n"))
 }
 
 /// Connectors mapped into LDraw space: (start, axis, length), LDU.

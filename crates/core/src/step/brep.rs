@@ -665,14 +665,32 @@ impl Reader<'_> {
         let Some(surface) = Self::param_ref(face, 2).and_then(|s| self.record(s)) else {
             return Ok(None);
         };
-        if surface.name != "CYLINDRICAL_SURFACE" {
+        // Holes in moulded parts (the controller base plates) have draft: a
+        // concave cone within a few degrees of a cylinder counts as a hole, at
+        // its mean radius. Drafted bosses are screw towers, not shafts, so convex
+        // cones are skipped. Catalog files give plane angles in radians.
+        let semi_angle = match surface.name.as_str() {
+            "CYLINDRICAL_SURFACE" => 0.0,
+            "CONICAL_SURFACE" => surface
+                .params
+                .get(3)
+                .and_then(Param::as_f64)
+                .unwrap_or(f64::INFINITY),
+            _ => return Ok(None),
+        };
+        if semi_angle.abs() > MAX_DRAFT_RAD {
             return Ok(None);
         }
         let (origin, x, y, axis) = Self::param_ref(surface, 1)
             .and_then(|p| self.placement(p))
             .ok_or_else(|| BrepError(format!("cylinder of face #{face_id} has no placement")))?;
         let radius = surface.params.get(2).and_then(Param::as_f64).unwrap_or(0.0) * self.scale;
+        let taper = semi_angle.tan();
+        let radius_at = |t: f64| radius + t * taper;
         let same_sense = face.params.get(3).and_then(Param::as_bool).unwrap_or(true);
+        if semi_angle != 0.0 && same_sense {
+            return Ok(None);
+        }
 
         let angle_of = |p: DVec3| -> f64 {
             let d = p - origin;
@@ -708,7 +726,7 @@ impl Reader<'_> {
             let c_radius = curve.params.get(2).and_then(Param::as_f64).unwrap_or(0.0) * self.scale;
             let coaxial = c_axis.cross(axis).length() < 1e-6
                 && (c_origin - origin).reject_from_normalized(axis).length() < tol
-                && (c_radius - radius).abs() < tol;
+                && (c_radius - radius_at((c_origin - origin).dot(axis))).abs() < tol;
             if !coaxial {
                 continue;
             }
@@ -749,7 +767,7 @@ impl Reader<'_> {
         Ok(Some(CylinderFace {
             face_id,
             solid: 0,
-            radius,
+            radius: radius_at(0.5 * (axial_min + axial_max)),
             concave: !same_sense,
             origin,
             axis,
@@ -759,6 +777,9 @@ impl Reader<'_> {
         }))
     }
 }
+
+/// Steepest cone still treated as a drafted cylinder (3.5°).
+const MAX_DRAFT_RAD: f64 = 0.061;
 
 /// Angular coverage when a face has no circular edges: the full turn minus the
 /// largest gap between vertex angles.
@@ -848,6 +869,51 @@ mod tests {
     fn step(data: &str) -> Vec<u8> {
         format!("ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\n{data}\nENDSEC;\nEND-ISO-10303-21;\n")
             .into_bytes()
+    }
+
+    #[test]
+    fn drafted_hole_counts_as_a_cylinder_at_its_mean_radius() {
+        // A Ø4.2 hole, 3 mm deep, narrowing 1° per side: a cone bounded by two circles.
+        let file = parse(&step(
+            "#1=CARTESIAN_POINT('',(0.,0.,0.));
+             #2=DIRECTION('',(0.,0.,1.));
+             #3=DIRECTION('',(1.,0.,0.));
+             #4=AXIS2_PLACEMENT_3D('',#1,#2,#3);
+             #5=CONICAL_SURFACE('',#4,2.1,-0.0174533);
+             #6=CARTESIAN_POINT('',(0.,0.,3.));
+             #7=AXIS2_PLACEMENT_3D('',#6,#2,#3);
+             #8=CIRCLE('',#4,2.1);
+             #9=CIRCLE('',#7,2.0476346);
+             #10=CARTESIAN_POINT('',(2.1,0.,0.));
+             #11=VERTEX_POINT('',#10);
+             #12=CARTESIAN_POINT('',(2.0476346,0.,3.));
+             #13=VERTEX_POINT('',#12);
+             #14=EDGE_CURVE('',#11,#11,#8,.T.);
+             #15=EDGE_CURVE('',#13,#13,#9,.T.);
+             #16=ORIENTED_EDGE('',*,*,#14,.T.);
+             #17=ORIENTED_EDGE('',*,*,#15,.F.);
+             #18=EDGE_LOOP('',(#16));
+             #19=EDGE_LOOP('',(#17));
+             #20=FACE_BOUND('',#18,.T.);
+             #21=FACE_BOUND('',#19,.T.);
+             #22=ADVANCED_FACE('',(#20,#21),#5,.F.);
+             #23=CONICAL_SURFACE('',#4,2.1,0.5);
+             #24=ADVANCED_FACE('',(#20,#21),#23,.F.);
+             #25=ADVANCED_FACE('',(#20,#21),#5,.T.);",
+        ))
+        .unwrap();
+        let reader = Reader {
+            file: &file,
+            scale: 1.0,
+        };
+        let hole = reader.cylinder_face(22).unwrap().unwrap();
+        assert!(hole.concave);
+        assert!((hole.radius - 2.0738).abs() < 1e-3, "{}", hole.radius);
+        assert!((hole.axial_max - hole.axial_min - 3.0).abs() < 1e-6);
+        assert!((hole.coverage_deg - 360.0).abs() < 1e-6);
+        // A countersink (about 29°) is not a cylinder, nor is a drafted boss.
+        assert_eq!(reader.cylinder_face(24).unwrap(), None);
+        assert_eq!(reader.cylinder_face(25).unwrap(), None);
     }
 
     #[test]

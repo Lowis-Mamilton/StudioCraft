@@ -60,6 +60,19 @@ describe("mergePartFile", () => {
     ]);
     expect(next.review).toEqual({ status: "auto", note: "STEP file changed since the last review." });
   });
+
+});
+
+describe("buildIndex", () => {
+  it("records who reviewed a part", () => {
+    const part = mergePartFile(undefined, fresh("a", [0]));
+    const byClaude = { ...part, id: "b", review: { status: "reviewed" as const, reviewedAt: "2026-12-29", reviewedBy: "claude" as const } };
+    const index = buildIndex([byClaude, part]);
+    expect(index.parts.map((p) => [p.id, p.status, p.reviewedBy])).toEqual([
+      ["02-0007", "auto", undefined],
+      ["b", "reviewed", "claude"],
+    ]);
+  });
 });
 
 describe("planConversion", () => {
