@@ -2,18 +2,22 @@
 // mesh + Rust connector analysis) without writing parts, and reports failures,
 // sizes, and whether each mesh lines up with the B-rep the connectors come from.
 //
-//   pnpm parts:check -- --catalog ../../../MATRIX-BOM-GENERATOR --out ../../docs/reports/part-conversion.md
+// Runs several worker threads, largest files first, and caches results by STEP
+// hash, MESH_VERSION and core fingerprint: a re-run only redoes what changed.
+//
+//   pnpm parts:check -- --catalog ../../../MATRIX-BOM-GENERATOR [--jobs 4] [--no-cache] [--only 01-00]
 
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import occtimportjs, { type Occt } from "occt-import-js";
+import { Worker } from "node:worker_threads";
 import { type CatalogMapping, mapCatalog, type Product } from "../src/parts/catalog";
-import { encodeMesh, triangulate } from "../src/parts/convert";
+import { MESH_VERSION } from "../src/parts/convert";
 import { alignmentIssue, type PartAnalysis } from "../src/parts/partFile";
-import init, { analyze_step, core_version } from "../src/wasm/core/studiocraft_core.js";
-
-const require = createRequire(import.meta.url);
+import { CORE_FINGERPRINT } from "../src/wasm/core/fingerprint";
+import init, { core_version } from "../src/wasm/core/studiocraft_core.js";
+import type { AnalysisSummary, MeshSummary, WorkerJob, WorkerResult } from "./convert-worker";
 
 function arg(name: string, fallback: string): string {
   const i = process.argv.indexOf(`--${name}`);
@@ -22,6 +26,19 @@ function arg(name: string, fallback: string): string {
 
 const catalogDir = resolve(arg("catalog", "../../../MATRIX-BOM-GENERATOR"));
 const outFile = resolve(arg("out", "../../docs/reports/part-conversion.md"));
+const jobs = Math.max(1, Number(arg("jobs", String(Math.min(4, Math.floor(availableParallelism() / 2))))));
+const useCache = !process.argv.includes("--no-cache");
+const cacheFile = resolve("node_modules/.cache/studiocraft/parts-check.json");
+/** Same recycling policy as the admin's worker pool. */
+const RECYCLE_BYTES = 8 * 1024 * 1024;
+const RECYCLE_JOBS = 25;
+
+interface CacheEntry {
+  sha256: string;
+  analysis?: AnalysisSummary & { core: string };
+  mesh?: MeshSummary & { version: number };
+  error?: { stage: "analysis" | "mesh"; message: string; core: string; mesh: number };
+}
 
 interface Row {
   id: string;
@@ -29,12 +46,13 @@ interface Row {
   product: string | null;
   ok: boolean;
   error?: string;
+  /** Conversion time as last measured (analysis, triangulation, encoding). */
+  phases: [number, number, number];
   ms: number;
-  /** Rust STEP analysis, OpenCascade triangulation, GLB encoding. */
-  phases?: [number, number, number];
+  /** What this run had to do. */
+  did: "full" | "connectors" | "cached";
   solids?: number;
   connectors?: number;
-  kinds?: Record<string, number>;
   triangles?: number;
   lodTriangles?: number;
   glbBytes?: number;
@@ -44,7 +62,92 @@ interface Row {
   alignment?: string | null;
 }
 
-const loadOcct = () => occtimportjs({ wasmBinary: readFileSync(require.resolve("occt-import-js/dist/occt-import-js.wasm")) });
+/** Worker threads, each converting one file at a time, replaced like the admin's. */
+class Pool {
+  private free: { worker: Worker | undefined; jobs: number }[];
+  private waiting: ((slot: { worker: Worker | undefined; jobs: number }) => void)[] = [];
+  private all: { worker: Worker | undefined; jobs: number }[];
+
+  constructor(size: number) {
+    this.all = Array.from({ length: size }, () => ({ worker: undefined, jobs: 0 }));
+    this.free = [...this.all];
+  }
+
+  async run(job: WorkerJob): Promise<WorkerResult> {
+    const slot = this.free.pop() ?? (await new Promise<(typeof this.all)[number]>((r) => this.waiting.push(r)));
+    const size = job.bytes.byteLength;
+    try {
+      const worker = (slot.worker ??= new Worker(new URL("./convert-worker.boot.mjs", import.meta.url)));
+      return await new Promise<WorkerResult>((resolve, reject) => {
+        const onMessage = (m: WorkerResult) => {
+          if (m.id !== job.id) return;
+          worker.off("message", onMessage).off("error", onError);
+          resolve(m);
+        };
+        const onError = (e: Error) => {
+          worker.off("message", onMessage).off("error", onError);
+          slot.worker = undefined;
+          reject(e);
+        };
+        worker.on("message", onMessage).on("error", onError);
+        worker.postMessage(job, [job.bytes.buffer as ArrayBuffer]);
+      });
+    } finally {
+      slot.jobs += 1;
+      if ((job.mesh && size > RECYCLE_BYTES) || slot.jobs >= RECYCLE_JOBS) this.retire(slot);
+      const next = this.waiting.shift();
+      if (next) next(slot);
+      else this.free.push(slot);
+    }
+  }
+
+  async close(): Promise<void> {
+    for (const slot of this.all) this.retire(slot);
+  }
+
+  private retire(slot: { worker: Worker | undefined; jobs: number }): void {
+    void slot.worker?.terminate();
+    slot.worker = undefined;
+    slot.jobs = 0;
+  }
+}
+
+function loadCache(): Record<string, CacheEntry> {
+  if (!useCache) return {};
+  try {
+    return JSON.parse(readFileSync(cacheFile, "utf8")) as Record<string, CacheEntry>;
+  } catch {
+    return {};
+  }
+}
+
+function saveCache(cache: Record<string, CacheEntry>): void {
+  mkdirSync(dirname(cacheFile), { recursive: true });
+  writeFileSync(cacheFile, JSON.stringify(cache));
+}
+
+function rowFrom(base: Pick<Row, "id" | "file" | "product" | "did">, entry: CacheEntry): Row {
+  const a = entry.analysis;
+  const m = entry.mesh;
+  const phases: [number, number, number] = [a?.ms ?? 0, m?.triangulateMs ?? 0, m?.encodeMs ?? 0];
+  const ms = phases[0] + phases[1] + phases[2];
+  if (entry.error || !a || !m) return { ...base, ok: false, error: entry.error?.message ?? "not converted", phases, ms };
+  const analysis = { solids: a.solids, boundsMin: a.boundsMin, boundsMax: a.boundsMax, connectors: [], features: [] } as PartAnalysis;
+  return {
+    ...base,
+    ok: true,
+    phases,
+    ms,
+    solids: a.solids,
+    connectors: Object.values(a.kinds).reduce((x, y) => x + y, 0),
+    triangles: m.triangles,
+    lodTriangles: m.lodTriangles,
+    glbBytes: m.glbBytes,
+    lodBytes: m.lodBytes,
+    colors: m.colors,
+    alignment: alignmentIssue(analysis, m.bounds),
+  };
+}
 
 async function main() {
   await init({ module_or_path: readFileSync(new URL("../src/wasm/core/studiocraft_core_bg.wasm", import.meta.url)) });
@@ -53,60 +156,67 @@ async function main() {
   const mapping = mapCatalog(products, readdirSync(cadDir));
   const only = arg("only", "");
   const sources = only ? mapping.sources.filter((s) => s.id.includes(only)) : mapping.sources;
+  // Largest first, so a slow file does not start last and run alone.
+  const queue = [...sources].sort((a, b) => statSync(join(cadDir, b.stepFile)).size - statSync(join(cadDir, a.stepFile)).size);
 
-  let occt: Occt = await loadOcct();
-  const rows: Row[] = [];
-  for (const [i, s] of sources.entries()) {
-    // OpenCascade's WASM heap only grows; start fresh now and then.
-    if (i > 0 && i % 40 === 0) occt = await loadOcct();
-    const bytes = new Uint8Array(readFileSync(join(cadDir, s.stepFile)));
-    const t0 = performance.now();
-    const row: Row = { id: s.id, file: s.stepFile, product: s.productCode, ok: false, ms: 0 };
-    try {
-      const analysis = JSON.parse(analyze_step(bytes)) as PartAnalysis;
-      const t1 = performance.now();
-      const groups = triangulate(occt, bytes, s.id);
-      const t2 = performance.now();
-      const mesh = await encodeMesh(groups, s.id);
-      row.phases = [t1 - t0, t2 - t1, performance.now() - t2];
-      const kinds: Record<string, number> = {};
-      for (const c of analysis.connectors) kinds[c.kind] = (kinds[c.kind] ?? 0) + 1;
-      Object.assign(row, {
-        ok: true,
-        solids: analysis.solids,
-        connectors: analysis.connectors.length,
-        kinds,
-        triangles: mesh.triangles,
-        lodTriangles: mesh.lodTriangles,
-        glbBytes: mesh.glb.byteLength,
-        lodBytes: mesh.lod.byteLength,
-        colors: mesh.colors.length,
-        alignment: alignmentIssue(analysis, { min: mesh.boundsMin, max: mesh.boundsMax }),
-      });
-    } catch (e) {
-      row.error = e instanceof Error ? e.message : String(e);
+  const cache = loadCache();
+  const pool = new Pool(jobs);
+  const rows = new Map<string, Row>();
+  const started = performance.now();
+  let done = 0;
+
+  // One lane per worker: each lane holds at most one STEP file in memory.
+  const lane = async () => {
+    for (let s = queue.shift(); s; s = queue.shift()) {
+      const bytes = new Uint8Array(readFileSync(join(cadDir, s.stepFile)));
+      const sha256 = createHash("sha256").update(bytes).digest("hex");
+      const prev = cache[s.stepFile]?.sha256 === sha256 ? cache[s.stepFile]! : { sha256 };
+      const meshFresh = prev.mesh?.version === MESH_VERSION;
+      const coreFresh = prev.analysis?.core === CORE_FINGERPRINT;
+      const errorFresh = prev.error?.core === CORE_FINGERPRINT && prev.error.mesh === MESH_VERSION;
+      const base = { id: s.id, file: s.stepFile, product: s.productCode };
+      let entry: CacheEntry = prev;
+      let did: Row["did"] = "cached";
+      if (!errorFresh && !(meshFresh && coreFresh)) {
+        did = meshFresh ? "connectors" : "full";
+        const r = await pool.run({ id: s.id, bytes, mesh: !meshFresh });
+        entry = r.ok
+          ? { sha256, analysis: { ...r.analysis, core: CORE_FINGERPRINT }, mesh: r.mesh ? { ...r.mesh, version: MESH_VERSION } : prev.mesh }
+          : { sha256, error: { stage: r.stage, message: r.error, core: CORE_FINGERPRINT, mesh: MESH_VERSION } };
+        cache[s.stepFile] = entry;
+        if (useCache) saveCache(cache);
+      }
+      const row = rowFrom({ ...base, did }, entry);
+      rows.set(s.id, row);
+      done += 1;
+      const info = row.ok ? `${row.triangles} tris, ${row.connectors} conn${row.alignment ? ` MISALIGNED ${row.alignment}` : ""}` : `FAILED ${row.error}`;
+      const how = did === "cached" ? "cached" : `${did}, ${(row.ms / 1000).toFixed(1)} s`;
+      process.stdout.write(`${String(done).padStart(3)}/${total} ${s.id.padEnd(28)} ${info} (${how})\n`);
     }
-    row.ms = performance.now() - t0;
-    rows.push(row);
-    process.stdout.write(`${String(i + 1).padStart(3)}/${sources.length} ${s.id.padEnd(28)} ${row.ok ? `${row.triangles} tris, ${row.connectors} conn${row.alignment ? ` MISALIGNED ${row.alignment}` : ""}` : `FAILED ${row.error}`} (${(row.ms / 1000).toFixed(1)} s${row.phases ? ` = ${row.phases.map((p) => (p / 1000).toFixed(1)).join(" + ")}` : ""})\n`);
-  }
+  };
+  const total = queue.length;
+  await Promise.all(Array.from({ length: jobs }, lane));
+  await pool.close();
 
+  const wall = (performance.now() - started) / 1000;
+  const ordered = sources.map((s) => rows.get(s.id)!);
   mkdirSync(dirname(outFile), { recursive: true });
-  writeFileSync(outFile, render(rows, mapping));
-  console.log(`\nReport: ${outFile}`);
+  writeFileSync(outFile, render(ordered, mapping, { wall, jobs }));
+  console.log(`\nDone in ${wall.toFixed(0)} s with ${jobs} workers. Report: ${outFile}`);
 }
 
-const secs = (rows: Row[], phase: number) => (rows.reduce((a, r) => a + (r.phases?.[phase] ?? 0), 0) / 1000).toFixed(0);
+const secs = (rows: Row[], phase: number) => (rows.reduce((a, r) => a + r.phases[phase]!, 0) / 1000).toFixed(0);
+const count = (rows: Row[], did: Row["did"]) => rows.filter((r) => r.did === did).length;
 const kb = (n: number) => `${(n / 1024).toFixed(0)} KB`;
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
 
-function render(rows: Row[], { missingStep: missing, notApplicable: na, brokenCadLinks }: CatalogMapping): string {
+function render(rows: Row[], { missingStep: missing, notApplicable: na, brokenCadLinks }: CatalogMapping, run: { wall: number; jobs: number }): string {
   const ok = rows.filter((r) => r.ok);
   const failed = rows.filter((r) => !r.ok);
   const misaligned = ok.filter((r) => r.alignment);
   const noConnectors = ok.filter((r) => r.connectors === 0);
   const sum = (f: (r: Row) => number) => ok.reduce((a, r) => a + f(r), 0);
-  const slowest = [...ok].sort((a, b) => b.ms - a.ms).slice(0, 5);
+  const slowest = [...rows].sort((a, b) => b.ms - a.ms).slice(0, 5);
   const lines = [
     "# Part conversion check",
     "",
@@ -120,7 +230,8 @@ function render(rows: Row[], { missingStep: missing, notApplicable: na, brokenCa
     `- No connector recognized: **${noConnectors.length}**`,
     `- Triangles: ${sum((r) => r.triangles!).toLocaleString("en-US")} full, ${sum((r) => r.lodTriangles!).toLocaleString("en-US")} LOD`,
     `- GLB size: ${mb(sum((r) => r.glbBytes!))} full, ${mb(sum((r) => r.lodBytes!))} LOD`,
-    `- Time: ${(rows.reduce((a, r) => a + r.ms, 0) / 1000).toFixed(0)} s total (analysis ${secs(ok, 0)} s, triangulation ${secs(ok, 1)} s, encoding ${secs(ok, 2)} s); slowest ${slowest.map((r) => `${r.id} ${(r.ms / 1000).toFixed(1)} s`).join(", ")}`,
+    `- This run: ${count(rows, "full")} converted, ${count(rows, "connectors")} connectors only, ${count(rows, "cached")} unchanged (cached) in ${run.wall.toFixed(0)} s with ${run.jobs} workers`,
+    `- Conversion time of all parts, one after another: ${(rows.reduce((a, r) => a + r.ms, 0) / 1000).toFixed(0)} s (analysis ${secs(rows, 0)} s, triangulation ${secs(rows, 1)} s, encoding ${secs(rows, 2)} s); slowest ${slowest.map((r) => `${r.id} ${(r.ms / 1000).toFixed(1)} s`).join(", ")}`,
     `- Products without a STEP file: ${missing.length}; products that need none (\`cadNA\`): ${na.length}`,
     `- \`cad\` entries in products.json naming a file that is not in \`cad/\`: **${brokenCadLinks.length}**`,
     "",

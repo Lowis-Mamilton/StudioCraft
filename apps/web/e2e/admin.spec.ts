@@ -48,6 +48,14 @@ const readPart = (page: Page, name: string) =>
     return name.endsWith(".json") ? JSON.parse(await file.text()) : file.size;
   }, name);
 
+/** Last-modified time of a written part file. */
+const partModified = (page: Page, name: string) =>
+  page.evaluate(async (name) => {
+    const root = await navigator.storage.getDirectory();
+    const parts = await (await (await root.getDirectoryHandle("project")).getDirectoryHandle("public")).getDirectoryHandle("parts");
+    return (await (await parts.getFileHandle(name)).getFile()).lastModified;
+  }, name);
+
 test("converts STEP files and saves a connector review", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "the parts admin is a desktop tool");
   test.setTimeout(120_000);
@@ -71,6 +79,12 @@ test("converts STEP files and saves a connector review", async ({ page }, info) 
   ]);
   expect(await readPart(page, "02-0007.glb")).toBeGreaterThan(1000);
   expect(await readPart(page, "02-0007.lod.glb")).toBeGreaterThan(500);
+
+  // Nothing changed: an update skips both parts without touching their files.
+  const before = await partModified(page, "02-0007.glb");
+  await page.getByRole("button", { name: "Update 2 shown" }).click();
+  await expect(page.getByText("2 already up to date.")).toBeVisible();
+  expect(await partModified(page, "02-0007.glb")).toBe(before);
 
   // Review: open the flat beam, drop one connector, retype another, save as reviewed.
   await page.getByRole("row", { name: /02-0007.*Flat Beam/ }).click();

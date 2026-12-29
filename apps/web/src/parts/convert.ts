@@ -25,6 +25,12 @@ export const LOD_RATIO = 0.25;
 /** LOD error limit as a fraction of the mesh radius. */
 export const LOD_ERROR = 0.002;
 
+/**
+ * Bump when the GLB output changes (tessellation, LOD, materials, encoding):
+ * part files record it, and the admin re-meshes parts made by an older version.
+ */
+export const MESH_VERSION = 1;
+
 /** Used for faces that carry no colour in the STEP file. */
 export const DEFAULT_COLOR: Rgb = [0.7, 0.7, 0.7];
 

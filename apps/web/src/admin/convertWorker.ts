@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
-// Converts one STEP file per message: OpenCascade mesh + Rust connector analysis.
-// Runs off the main thread because a large assembly can take several seconds.
+// Converts one STEP file per message: Rust connector analysis, plus the
+// OpenCascade mesh unless only the connectors need redoing. Runs off the main
+// thread because a large file can take minutes; the admin runs several.
 
 import occtimportjs, { type Occt } from "occt-import-js";
 import occtWasmUrl from "occt-import-js/dist/occt-import-js.wasm?url";
@@ -11,29 +12,29 @@ import initCore, { analyze_step, core_version } from "../wasm/core/studiocraft_c
 export interface ConvertRequest {
   id: string;
   bytes: Uint8Array;
+  /** False: connectors only (the existing meshes are kept). */
+  mesh: boolean;
 }
 
 export type ConvertResponse =
-  | { id: string; ok: true; analysis: PartAnalysis; mesh: ConvertedMesh; recognizer: string }
+  | { id: string; ok: true; analysis: PartAnalysis; mesh: ConvertedMesh | null; recognizer: string }
   | { id: string; ok: false; error: string };
 
-let ready: Promise<Occt> | undefined;
+let core: Promise<unknown> | undefined;
+let occt: Promise<Occt> | undefined;
 
-function setup(): Promise<Occt> {
-  ready ??= Promise.all([occtimportjs({ locateFile: () => occtWasmUrl }), initCore()]).then(([occt]) => occt);
-  return ready;
-}
+const scope = self as unknown as DedicatedWorkerGlobalScope;
 
-self.onmessage = async (event: MessageEvent<ConvertRequest>) => {
-  const { id, bytes } = event.data;
+scope.onmessage = async (event: MessageEvent<ConvertRequest>) => {
+  const { id, bytes, mesh: wantMesh } = event.data;
   try {
-    const occt = await setup();
+    await (core ??= initCore());
     const analysis = JSON.parse(analyze_step(bytes)) as PartAnalysis;
-    const mesh = await convertStepMesh(occt, bytes, id);
+    const mesh = wantMesh ? await convertStepMesh(await (occt ??= occtimportjs({ locateFile: () => occtWasmUrl })), bytes, id) : null;
     const response: ConvertResponse = { id, ok: true, analysis, mesh, recognizer: core_version() };
-    (self as unknown as DedicatedWorkerGlobalScope).postMessage(response, [mesh.glb.buffer, mesh.lod.buffer]);
+    scope.postMessage(response, mesh ? [mesh.glb.buffer, mesh.lod.buffer] : []);
   } catch (err) {
     const response: ConvertResponse = { id, ok: false, error: err instanceof Error ? err.message : String(err) };
-    (self as unknown as DedicatedWorkerGlobalScope).postMessage(response);
+    scope.postMessage(response);
   }
 };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mapCatalog, type Product } from "./catalog";
-import { alignmentIssue, buildIndex, type FreshPart, mergePartFile, partIdFromFile, type PartAnalysis, sha256Hex } from "./partFile";
+import { alignmentIssue, buildIndex, type FreshPart, mergePartFile, partIdFromFile, type PartAnalysis, planConversion, sha256Hex } from "./partFile";
 
 const hole = (x: number) => ({ kind: "hole_m4" as const, position: [x, 0, 0] as [number, number, number], axis: [0, 1, 0] as [number, number, number], length: 1.6, radius: 2.1 });
 
@@ -15,6 +15,7 @@ function fresh(sha: string, xs: number[]): FreshPart {
     mesh: { glb: "02-0007.glb", lod: "02-0007.lod.glb", triangles: 10, lodTriangles: 5, colors: ["#c8d0ed"] },
     meshBounds: { min: [0, 0, 0], max: [10, 2.2, 10] },
     recognizer: "0.1.0",
+    pipeline: { core: "core-a", mesh: 1 },
   };
 }
 
@@ -57,6 +58,27 @@ describe("mergePartFile", () => {
       ["c3", "manual", 99],
     ]);
     expect(next.review).toEqual({ status: "auto", note: "STEP file changed since the last review." });
+  });
+});
+
+describe("planConversion", () => {
+  const part = mergePartFile(undefined, fresh("sha-a", [0]));
+  it("converts new parts and changed STEP files fully", () => {
+    expect(planConversion(undefined, "sha-a", { core: "core-a", mesh: 1 })).toBe("full");
+    expect(planConversion(part, "sha-b", { core: "core-a", mesh: 1 })).toBe("full");
+  });
+  it("re-meshes parts made by an older mesh version", () => {
+    expect(planConversion(part, "sha-a", { core: "core-a", mesh: 2 })).toBe("full");
+  });
+  it("only re-recognizes connectors when just the core changed", () => {
+    expect(planConversion(part, "sha-a", { core: "core-b", mesh: 1 })).toBe("connectors");
+  });
+  it("skips parts that are up to date", () => {
+    expect(planConversion(part, "sha-a", { core: "core-a", mesh: 1 })).toBe("skip");
+  });
+  it("converts part files written before pipelines were recorded", () => {
+    const { pipeline: _, ...old } = part;
+    expect(planConversion(old as typeof part, "sha-a", { core: "core-a", mesh: 1 })).toBe("full");
   });
 });
 

@@ -88,6 +88,26 @@ export interface PartFile {
   review: { status: ReviewStatus; reviewedAt?: string; note?: string };
   /** Core version that recognized the connectors. */
   recognizer: string;
+  /** What produced the files; decides what a re-conversion has to redo. */
+  pipeline: Pipeline;
+}
+
+/** Fingerprint of the WASM core (connectors) and MESH_VERSION (GLB files). */
+export interface Pipeline {
+  core: string;
+  mesh: number;
+}
+
+/**
+ * What converting a STEP file has to do, given the existing part file:
+ * - "full": new part, changed STEP, or meshes from an older MESH_VERSION;
+ * - "connectors": only the core changed, so keep the meshes and re-recognize
+ *   (milliseconds instead of seconds to minutes in OpenCascade);
+ * - "skip": everything is up to date.
+ */
+export function planConversion(previous: PartFile | undefined, sha256: string, current: Pipeline): "full" | "connectors" | "skip" {
+  if (!previous?.pipeline || previous.source.sha256 !== sha256 || previous.pipeline.mesh !== current.mesh) return "full";
+  return previous.pipeline.core === current.core ? "skip" : "connectors";
 }
 
 export interface PartIndexEntry {
@@ -132,6 +152,7 @@ export interface FreshPart {
   /** Extents of the triangulated mesh (the B-rep bounds only see edges). */
   meshBounds: { min: Vec3; max: Vec3 };
   recognizer: string;
+  pipeline: Pipeline;
 }
 
 /** Mesh bounds may exceed the B-rep's edge-based bounds by bulging faces, never the reverse. */
@@ -183,6 +204,7 @@ export function mergePartFile(previous: PartFile | undefined, fresh: FreshPart):
     solids: fresh.analysis.solids,
     mesh: fresh.mesh,
     recognizer: fresh.recognizer,
+    pipeline: fresh.pipeline,
   };
   const sameStep = previous?.source.sha256 === fresh.source.sha256;
   if (previous && sameStep && previous.review.status === "reviewed") {

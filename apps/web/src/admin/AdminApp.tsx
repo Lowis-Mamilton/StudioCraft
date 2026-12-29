@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type CatalogMapping, mapCatalog, type PartSource, type Product } from "../parts/catalog";
+import { MESH_VERSION } from "../parts/convert";
 import {
   buildIndex,
   CONNECTOR_KINDS,
@@ -13,8 +14,10 @@ import {
   type PartAnalysis,
   type PartConnector,
   type PartFile,
+  planConversion,
   sha256Hex,
 } from "../parts/partFile";
+import { CORE_FINGERPRINT } from "../wasm/core/fingerprint";
 import { useCoreVersion } from "../useCoreVersion";
 import { Converter } from "./converter";
 import {
@@ -40,11 +43,15 @@ interface Folders {
   catalog: FileSystemDirectoryHandle | null;
 }
 
+type Action = "full" | "connectors" | "skip";
+
 interface Job {
   total: number;
   done: number;
-  current: string;
+  /** Parts converting right now (one per worker). */
+  current: string[];
   errors: { id: string; message: string }[];
+  counts: Record<Action, number>;
 }
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -150,56 +157,88 @@ export function AdminApp() {
     await writeJson(await partsDir(folders.project), "index.json", buildIndex([...all.values()]));
   };
 
-  /** Converts one source and writes its files; returns the new part file. */
-  const convertOne = async (source: PartSource): Promise<PartFile> => {
+  /**
+   * Converts one source and writes its files. Redoes only what changed (see
+   * planConversion) unless `force` is set.
+   */
+  const convertOne = async (source: PartSource, force: boolean): Promise<{ part: PartFile; action: Action }> => {
     const { project, catalog } = folders;
     if (!project || !catalog) throw new Error("Connect both folders first.");
     const bytes = await readFile(await catalog.getDirectoryHandle("cad"), source.stepFile);
     const sha256 = await sha256Hex(bytes);
-    const result = await converter.current.convert(source.id, bytes.slice());
-    const mesh = { glb: `${source.id}.glb`, lod: `${source.id}.lod.glb`, triangles: result.mesh.triangles, lodTriangles: result.mesh.lodTriangles, colors: result.mesh.colors };
-    const part = mergePartFile(partsRef.current.get(source.id), {
+    const previous = partsRef.current.get(source.id);
+    const pipeline = { core: CORE_FINGERPRINT, mesh: MESH_VERSION };
+    const action = force ? "full" : planConversion(previous, sha256, pipeline);
+    if (action === "skip") return { part: previous!, action };
+
+    const result = await converter.current.convert(source.id, bytes, action === "full");
+    const keep = action === "connectors" ? previous! : undefined;
+    const mesh = result.mesh
+      ? { glb: `${source.id}.glb`, lod: `${source.id}.lod.glb`, triangles: result.mesh.triangles, lodTriangles: result.mesh.lodTriangles, colors: result.mesh.colors }
+      : keep!.mesh;
+    const part = mergePartFile(previous, {
       id: source.id,
       productCode: source.productCode,
       name: source.name,
-      source: { file: source.stepFile, sha256, bytes: bytes.byteLength },
+      source: { file: source.stepFile, sha256, bytes: sha256 === previous?.source.sha256 ? previous.source.bytes : bytes.byteLength },
       analysis: result.analysis,
       mesh,
-      meshBounds: { min: result.mesh.boundsMin, max: result.mesh.boundsMax },
+      meshBounds: result.mesh ? { min: result.mesh.boundsMin, max: result.mesh.boundsMax } : keep!.bounds,
       recognizer: result.recognizer,
+      pipeline,
     });
     const pdir = await partsDir(project);
-    await writeFile(pdir, mesh.glb, result.mesh.glb);
-    await writeFile(pdir, mesh.lod, result.mesh.lod);
+    if (result.mesh) {
+      await writeFile(pdir, mesh.glb, result.mesh.glb);
+      await writeFile(pdir, mesh.lod, result.mesh.lod);
+      glbCache.current.set(source.id, result.mesh.glb);
+    }
     await writeJson(pdir, `${source.id}.json`, part);
-    glbCache.current.set(source.id, result.mesh.glb);
     analysisCache.current.set(source.id, result.analysis);
-    return part;
+    return { part, action };
   };
 
-  const convertMany = async (sources: PartSource[]) => {
-    if (job || sources.length === 0) return;
+  const convertMany = async (sources: PartSource[], force = false) => {
+    if (job || sources.length === 0 || !folders.catalog) return;
     const next = new Map(partsRef.current);
-    const state: Job = { total: sources.length, done: 0, current: "", errors: [] };
+    const state: Job = { total: sources.length, done: 0, current: [], errors: [], counts: { full: 0, connectors: 0, skip: 0 } };
     setJob({ ...state });
-    for (const s of sources) {
-      state.current = s.id;
-      setJob({ ...state });
-      try {
-        next.set(s.id, await convertOne(s));
-        setParts(new Map(next));
-      } catch (e) {
-        state.errors.push({ id: s.id, message: (e as Error).message });
+    // Largest STEP files first, so a slow one does not start last and run alone.
+    const cad = await folders.catalog.getDirectoryHandle("cad");
+    const sizes = new Map(await Promise.all(sources.map(async (s) => [s.id, (await (await cad.getFileHandle(s.stepFile)).getFile()).size] as const)));
+    const queue = [...sources].sort((a, b) => sizes.get(b.id)! - sizes.get(a.id)!);
+    const lane = async () => {
+      for (let s = queue.shift(); s; s = queue.shift()) {
+        state.current = [...state.current, s.id];
+        setJob({ ...state, current: state.current });
+        try {
+          const { part, action } = await convertOne(s, force);
+          state.counts[action] += 1;
+          next.set(s.id, part);
+          if (action !== "skip") setParts(new Map(next));
+        } catch (e) {
+          state.errors.push({ id: s.id, message: (e as Error).message });
+        }
+        state.done += 1;
+        state.current = state.current.filter((id) => id !== s!.id);
+        setJob({ ...state, current: state.current });
       }
-      state.done += 1;
-      setJob({ ...state });
+    };
+    // One lane per worker: each lane holds at most one STEP file in memory.
+    await Promise.all(Array.from({ length: Math.min(converter.current.size, queue.length) }, lane));
+    if (state.counts.full + state.counts.connectors > 0) {
+      await saveIndex(next).catch((e: unknown) => state.errors.push({ id: "index.json", message: String(e) }));
     }
-    await saveIndex(next).catch((e: unknown) => state.errors.push({ id: "index.json", message: String(e) }));
     setJob(null);
+    const { full, connectors, skip } = state.counts;
+    const summary = [
+      full ? `Converted ${full} part${full === 1 ? "" : "s"}` : "",
+      connectors ? `re-recognized connectors of ${connectors}` : "",
+      skip ? `${skip} already up to date` : "",
+    ].filter(Boolean);
+    const text = summary.length ? summary.join(", ").replace(/^./, (c) => c.toUpperCase()) + "." : "";
     notify(
-      state.errors.length
-        ? `Converted ${state.done - state.errors.length} of ${state.total}; ${state.errors.length} failed: ${state.errors.map((e) => `${e.id} (${e.message})`).join("; ")}`
-        : `Converted ${state.total} part${state.total === 1 ? "" : "s"}.`,
+      state.errors.length ? `${text} ${state.errors.length} failed: ${state.errors.map((e) => `${e.id} (${e.message})`).join("; ")}`.trim() : text,
       state.errors.length > 0,
     );
   };
@@ -263,13 +302,17 @@ export function AdminApp() {
               <button disabled={!!job || counts.new === 0} onClick={() => void convertMany((mapping.sources ?? []).filter((s) => statusOf(s.id) === "new"))}>
                 Convert {fmt(counts.new)} new
               </button>
-              <button disabled={!!job || rows.length === 0 || filter === "missing"} onClick={() => void convertMany(rows)}>
-                Re-convert {fmt(rows.length)} shown
+              <button
+                disabled={!!job || rows.length === 0 || filter === "missing"}
+                onClick={() => void convertMany(rows)}
+                title="Redoes only what changed: the STEP file, the mesh settings or the recognition core"
+              >
+                Update {fmt(rows.length)} shown
               </button>
             </div>
             {job && (
               <div className="progress">
-                <progress max={job.total} value={job.done} /> {job.done}/{job.total} — {job.current}
+                <progress max={job.total} value={job.done} /> {job.done}/{job.total} · {converter.current.size} workers · {job.current.join(", ")}
               </div>
             )}
             <div className="table-wrap">
@@ -343,7 +386,7 @@ export function AdminApp() {
                 return bytes;
               }}
               analysis={analysisCache.current.get(selectedSource.id) ?? null}
-              onConvert={() => convertMany([selectedSource])}
+              onConvert={() => convertMany([selectedSource], true)}
               onSave={savePart}
               onClose={() => setSelectedId(null)}
             />
