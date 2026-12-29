@@ -33,63 +33,12 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
-  "connectors": [
-    {
-      "id": "c1",
-      "origin": "auto",
-      "kind": "shaft_d6",
-      "position": [
-        0,
-        3.9,
-        0
-      ],
-      "axis": [
-        0,
-        -1,
-        0
-      ],
-      "length": 0.7999999999999998,
-      "radius": 2.95
-    },
-    {
-      "id": "c2",
-      "origin": "auto",
-      "kind": "shaft_d6",
-      "position": [
-        6.35,
-        -0.8,
-        0
-      ],
-      "axis": [
-        0,
-        1,
-        0
-      ],
-      "length": 0.8,
-      "radius": 2.95
-    },
-    {
-      "id": "c3",
-      "origin": "auto",
-      "kind": "shaft_d6",
-      "position": [
-        6.35,
-        3.9,
-        0
-      ],
-      "axis": [
-        0,
-        -1,
-        0
-      ],
-      "length": 0.7999999999999998,
-      "radius": 2.95
-    }
-  ],
+  "connectors": [],
   "review": {
-    "status": "auto"
+    "status": "auto",
+    "note": "Roller chain: there is no connector kind for it yet."
   }
 }

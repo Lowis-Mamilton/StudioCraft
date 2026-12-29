@@ -35,11 +35,116 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
-  "connectors": [],
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3_tapped",
+      "position": [
+        9.9,
+        9.959999999999999,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3.899999999999981,
+      "radius": 1.2499999999999993
+    },
+    {
+      "id": "c2",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -24.000000000000004,
+        -2.5,
+        -4.9
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2.5,
+      "radius": 2.149999999999999
+    },
+    {
+      "id": "c3",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -24,
+        -2.5,
+        4.9
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2.5,
+      "radius": 2.150000000000001
+    },
+    {
+      "id": "c4",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        24,
+        -2.5,
+        4.9
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2.5,
+      "radius": 2.150000000000001
+    },
+    {
+      "id": "c5",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        24,
+        -2.5,
+        -4.9
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2.5,
+      "radius": 2.150000000000002
+    },
+    {
+      "id": "c6",
+      "origin": "manual",
+      "kind": "servo_shaft",
+      "position": [
+        9.9,
+        13.860000000000094,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.9000000000000927,
+      "radius": 2.9
+    }
+  ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

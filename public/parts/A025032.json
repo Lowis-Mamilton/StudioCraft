@@ -33,7 +33,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -104,9 +104,28 @@
       ],
       "length": 1.3999999999999742,
       "radius": 2.1000000000000005
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "bore8",
+      "position": [
+        0,
+        2.199999999999989,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.3999999999999888,
+      "radius": 4
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

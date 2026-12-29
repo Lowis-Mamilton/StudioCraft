@@ -34,7 +34,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -74,6 +74,7 @@
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "auto",
+    "note": "No mounting holes in the model (only thin Ø5 rings); check how it mounts."
   }
 }

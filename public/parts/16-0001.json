@@ -33,7 +33,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -212,74 +212,6 @@
       "origin": "auto",
       "kind": "hole_m4",
       "position": [
-        7.166661740724374,
-        -3.4169151077887854,
-        51.05779643826761
-      ],
-      "axis": [
-        1,
-        0,
-        0
-      ],
-      "length": 17.5,
-      "radius": 2.05
-    },
-    {
-      "id": "c12",
-      "origin": "auto",
-      "kind": "hole_m4",
-      "position": [
-        7.166661740724374,
-        7.896793391195976,
-        62.37150493725238
-      ],
-      "axis": [
-        1,
-        0,
-        0
-      ],
-      "length": 17.5,
-      "radius": 2.0500000000000003
-    },
-    {
-      "id": "c13",
-      "origin": "auto",
-      "kind": "hole_m4",
-      "position": [
-        7.166661740724374,
-        7.8967933911960495,
-        39.744087939282906
-      ],
-      "axis": [
-        1,
-        0,
-        0
-      ],
-      "length": 17.5,
-      "radius": 2.0500000000000003
-    },
-    {
-      "id": "c14",
-      "origin": "auto",
-      "kind": "hole_m4",
-      "position": [
-        7.166661740724374,
-        19.210501890180794,
-        51.05779643826768
-      ],
-      "axis": [
-        1,
-        0,
-        0
-      ],
-      "length": 17.5,
-      "radius": 2.05
-    },
-    {
-      "id": "c15",
-      "origin": "auto",
-      "kind": "hole_m4",
-      "position": [
         7.166661740728276,
         -3.410380556787164,
         50.67332627030514
@@ -293,7 +225,7 @@
       "radius": 2
     },
     {
-      "id": "c16",
+      "id": "c12",
       "origin": "auto",
       "kind": "hole_m4",
       "position": [
@@ -310,7 +242,7 @@
       "radius": 2
     },
     {
-      "id": "c17",
+      "id": "c13",
       "origin": "auto",
       "kind": "hole_m4",
       "position": [
@@ -327,7 +259,7 @@
       "radius": 2
     },
     {
-      "id": "c18",
+      "id": "c14",
       "origin": "auto",
       "kind": "hole_m4",
       "position": [
@@ -344,7 +276,7 @@
       "radius": 2
     },
     {
-      "id": "c19",
+      "id": "c15",
       "origin": "auto",
       "kind": "hole_m4",
       "position": [
@@ -357,11 +289,11 @@
         0,
         0
       ],
-      "length": 2.4,
-      "radius": 2.0999999999999996
+      "length": 19.9,
+      "radius": 2.05
     },
     {
-      "id": "c20",
+      "id": "c16",
       "origin": "auto",
       "kind": "hole_m4",
       "position": [
@@ -374,11 +306,11 @@
         0,
         0
       ],
-      "length": 2.4,
-      "radius": 2.0999999999999996
+      "length": 19.9,
+      "radius": 2.0500000000000003
     },
     {
-      "id": "c21",
+      "id": "c17",
       "origin": "auto",
       "kind": "hole_m4",
       "position": [
@@ -391,11 +323,11 @@
         0,
         0
       ],
-      "length": 2.4,
-      "radius": 2.0999999999999996
+      "length": 19.9,
+      "radius": 2.0500000000000003
     },
     {
-      "id": "c22",
+      "id": "c18",
       "origin": "auto",
       "kind": "hole_m4",
       "position": [
@@ -408,11 +340,11 @@
         0,
         0
       ],
-      "length": 2.4,
-      "radius": 2.0999999999999996
+      "length": 19.9,
+      "radius": 2.05
     },
     {
-      "id": "c23",
+      "id": "c19",
       "origin": "auto",
       "kind": "hole_m4",
       "position": [
@@ -429,7 +361,7 @@
       "radius": 2.0500000000000003
     },
     {
-      "id": "c24",
+      "id": "c20",
       "origin": "auto",
       "kind": "hole_m3",
       "position": [
@@ -447,6 +379,8 @@
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

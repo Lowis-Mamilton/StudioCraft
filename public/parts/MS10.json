@@ -39,7 +39,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -76,9 +76,28 @@
       ],
       "length": 1.6,
       "radius": 2.100000000000001
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m3_tapped",
+      "position": [
+        0,
+        8.229999999999999,
+        -15.3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.4000000000000004,
+      "radius": 1.2755554613557758
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

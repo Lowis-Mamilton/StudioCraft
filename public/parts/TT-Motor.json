@@ -38,7 +38,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -126,9 +126,45 @@
       ],
       "length": 7.900000000000011,
       "radius": 0.95
+    },
+    {
+      "id": "c6",
+      "origin": "manual",
+      "kind": "tt_shaft",
+      "position": [
+        0,
+        0,
+        -27.8
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 7.9,
+      "radius": 2.7
+    },
+    {
+      "id": "c7",
+      "origin": "manual",
+      "kind": "tt_shaft",
+      "position": [
+        0,
+        0,
+        9
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 7.9,
+      "radius": 2.7
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

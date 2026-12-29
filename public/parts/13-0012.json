@@ -33,7 +33,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -90,8 +90,8 @@
     },
     {
       "id": "c4",
-      "origin": "auto",
-      "kind": "hole_m4",
+      "origin": "manual",
+      "kind": "servo_bore",
       "position": [
         -3.4290110376125853e-16,
         0,
@@ -189,9 +189,28 @@
       ],
       "length": 1.5999999999999999,
       "radius": 2.0999999999999996
+    },
+    {
+      "id": "c10",
+      "origin": "manual",
+      "kind": "hole_m2",
+      "position": [
+        -4.469960816887831e-16,
+        0,
+        3.65
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 0.8500000000000001,
+      "radius": 1.25
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

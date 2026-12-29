@@ -35,7 +35,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -279,6 +279,7 @@
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "auto",
+    "note": "Ten Ø3.2 holes in a 4 mm row are recognized as M3 holes; check whether they are for screws."
   }
 }

@@ -34,17 +34,17 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
     {
       "id": "c1",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         -175,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -52,16 +52,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c2",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         -150,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -69,16 +69,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c3",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         -125,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -86,16 +86,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c4",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         -100,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -103,16 +103,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c5",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         -75,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -120,16 +120,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c6",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         -50,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -137,16 +137,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c7",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         -25,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -154,16 +154,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c8",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         0,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -171,16 +171,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c9",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         25,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -188,16 +188,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c10",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         50,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -205,16 +205,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c11",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         75,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -222,16 +222,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c12",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         100,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -239,16 +239,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c13",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         125,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -256,16 +256,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c14",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         150,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -273,16 +273,16 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
     },
     {
       "id": "c15",
       "origin": "auto",
-      "kind": "bore6",
+      "kind": "hole_m3",
       "position": [
         175,
-        -4.5,
+        -8,
         0
       ],
       "axis": [
@@ -290,11 +290,81 @@
         1,
         0
       ],
-      "length": 4.5,
-      "radius": 3
+      "length": 3.5,
+      "radius": 1.75
+    },
+    {
+      "id": "c31",
+      "origin": "auto",
+      "kind": "hole_m3_tapped",
+      "position": [
+        -7.5,
+        1.5,
+        -10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3.5,
+      "radius": 1.2294999999999996
+    },
+    {
+      "id": "c32",
+      "origin": "auto",
+      "kind": "hole_m3_tapped",
+      "position": [
+        -7.5,
+        1.5,
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3.5,
+      "radius": 1.2294999999999996
+    },
+    {
+      "id": "c33",
+      "origin": "auto",
+      "kind": "hole_m3_tapped",
+      "position": [
+        7.5,
+        1.5,
+        -10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3.5,
+      "radius": 1.2294999999999996
+    },
+    {
+      "id": "c34",
+      "origin": "auto",
+      "kind": "hole_m3_tapped",
+      "position": [
+        7.5,
+        1.5,
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3.5,
+      "radius": 1.2294999999999996
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

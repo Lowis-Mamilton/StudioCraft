@@ -35,7 +35,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -55,9 +55,96 @@
       ],
       "length": 2.5000000000000213,
       "radius": 1.0000000000000016
+    },
+    {
+      "id": "c2",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -24.1,
+        27.55,
+        -4.95
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.249999999999999
+    },
+    {
+      "id": "c3",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -24.1,
+        27.55,
+        4.95
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.2499999999999996
+    },
+    {
+      "id": "c4",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        24.1,
+        27.55,
+        4.95
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.249999999999997
+    },
+    {
+      "id": "c5",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        24.1,
+        27.55,
+        -4.95
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.249999999999999
+    },
+    {
+      "id": "c6",
+      "origin": "manual",
+      "kind": "servo_shaft",
+      "position": [
+        9,
+        46,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4,
+      "radius": 2.9
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

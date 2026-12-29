@@ -33,7 +33,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -138,9 +138,28 @@
       ],
       "length": 8.8,
       "radius": 3.05
+    },
+    {
+      "id": "c7",
+      "origin": "manual",
+      "kind": "shaft8",
+      "position": [
+        0,
+        8.700000000000001,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.700000000000001,
+      "radius": 3.9
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

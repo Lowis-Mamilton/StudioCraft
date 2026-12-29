@@ -33,7 +33,7 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
@@ -8808,9 +8808,1439 @@
       ],
       "length": 2,
       "radius": 2.0999999999999908
+    },
+    {
+      "id": "c517",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        2,
+        7.999999999998649
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c518",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        2,
+        -8.00000000000111
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c519",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        2,
+        7.999999999998879
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c520",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        80,
+        2,
+        -8.00000000000089
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c521",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -48,
+        2,
+        7.99999999999821
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c522",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -16,
+        2,
+        -8.00000000000156
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c523",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -16,
+        2,
+        7.999999999998429
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c524",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        2,
+        -8.00000000000133
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c525",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        144,
+        2,
+        7.999999999999549
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c526",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        176,
+        2,
+        -8.00000000000022
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c527",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        176,
+        2,
+        7.999999999999769
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c528",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        208,
+        2,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c529",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        80,
+        2,
+        7.9999999999991
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c530",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        112,
+        2,
+        -8.000000000000659
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c531",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        112,
+        2,
+        7.9999999999993205
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c532",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        144,
+        2,
+        -8.00000000000044
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c533",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -176,
+        2,
+        -8.00000000000268
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c534",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -208,
+        2,
+        7.999999999997089
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c535",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -208,
+        2,
+        -8.0000000000029
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c536",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -112,
+        2,
+        7.999999999997759
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c537",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -80,
+        2,
+        -8.000000000002
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c538",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -80,
+        2,
+        7.999999999997979
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c539",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -48,
+        2,
+        -8.00000000000178
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c540",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -176,
+        2,
+        7.99999999999731
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c541",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -144,
+        2,
+        -8.00000000000245
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c542",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -144,
+        2,
+        7.999999999997539
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c543",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -112,
+        2,
+        -8.000000000002231
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c544",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        208,
+        2,
+        8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c545",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -16,
+        31.999999999998646,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c546",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -48,
+        15.9999999999989,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c547",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -48,
+        31.99999999999885,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c548",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -80,
+        15.999999999999098,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c549",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        31.999999999998195,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c550",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        15.99999999999845,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c551",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        31.999999999998447,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c552",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -16,
+        15.99999999999865,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c553",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -144,
+        31.99999999999955,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c554",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -176,
+        16,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c555",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -176,
+        32,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c556",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -208,
+        16,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c557",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -80,
+        31.999999999999098,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c558",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -112,
+        15.999999999999348,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c559",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -112,
+        31.9999999999993,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c560",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -144,
+        15.999999999999549,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c561",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        176,
+        15.999999999997302,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c562",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        208,
+        31.9999999999971,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c563",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        208,
+        15.9999999999971,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c564",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        112,
+        31.99999999999775,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c565",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        80,
+        15.999999999997998,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c566",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        80,
+        31.999999999997947,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c567",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        15.9999999999982,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c568",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        176,
+        31.9999999999973,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c569",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        144,
+        15.99999999999755,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c570",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        144,
+        31.999999999997552,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c571",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        112,
+        15.99999999999775,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c572",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -208,
+        32,
+        -24
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c573",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -16,
+        31.999999999998646,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c574",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -48,
+        15.9999999999989,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c575",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -48,
+        31.99999999999885,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c576",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -80,
+        15.999999999999098,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c577",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        31.999999999998195,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c578",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        15.99999999999845,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c579",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        31.999999999998447,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c580",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -16,
+        15.99999999999865,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c581",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -144,
+        31.99999999999955,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c582",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -176,
+        16,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c583",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -176,
+        32,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c584",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -208,
+        16,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c585",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -80,
+        31.999999999999098,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c586",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -112,
+        15.999999999999348,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c587",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -112,
+        31.9999999999993,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c588",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -144,
+        15.999999999999549,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c589",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        176,
+        15.999999999997302,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c590",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        208,
+        31.9999999999971,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c591",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        208,
+        15.9999999999971,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c592",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        112,
+        31.99999999999775,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c593",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        80,
+        15.999999999997998,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c594",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        80,
+        31.999999999997947,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c595",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        15.9999999999982,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c596",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        176,
+        31.9999999999973,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c597",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        144,
+        15.99999999999755,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c598",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        144,
+        31.999999999997552,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
+    },
+    {
+      "id": "c599",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        112,
+        15.99999999999775,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c600",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        -208,
+        32,
+        22
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 2,
+      "radius": 2.0999999999999908
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

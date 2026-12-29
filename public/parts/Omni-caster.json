@@ -33,14 +33,14 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
   "connectors": [
     {
       "id": "c1",
-      "origin": "auto",
-      "kind": "bore_d4",
+      "origin": "manual",
+      "kind": "hole_m4",
       "position": [
         8,
         3,
@@ -53,9 +53,29 @@
       ],
       "length": 3,
       "radius": 2.099999999999998
+    },
+    {
+      "id": "c2",
+      "origin": "manual",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        3,
+        -3.9935937500000014
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.100000000000001
     }
   ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude",
+    "note": "Two M4 holes cut open by the plate edge (about 240° of the circle)."
   }
 }

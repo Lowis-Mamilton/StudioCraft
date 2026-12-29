@@ -34,11 +34,65 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
-  "connectors": [],
+  "connectors": [
+    {
+      "id": "c2",
+      "origin": "manual",
+      "kind": "hole_m2",
+      "position": [
+        0.17105607504065198,
+        21.135150379904402,
+        6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2.799999999999997,
+      "radius": 1
+    },
+    {
+      "id": "c3",
+      "origin": "manual",
+      "kind": "hole_m2",
+      "position": [
+        27.77105607504065,
+        21.135150379904402,
+        6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2.799999999999997,
+      "radius": 1
+    },
+    {
+      "id": "c4",
+      "origin": "manual",
+      "kind": "servo_shaft",
+      "position": [
+        8.72105607504065,
+        35.585150379904405,
+        6
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4,
+      "radius": 2.5
+    }
+  ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }

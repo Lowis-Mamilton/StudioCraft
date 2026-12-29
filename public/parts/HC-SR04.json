@@ -41,11 +41,83 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
-  "connectors": [],
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "manual",
+      "kind": "hole_m2",
+      "position": [
+        -21.410000000000004,
+        8.870000000000003,
+        -1.6099999999999999
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 1.6199999999999997,
+      "radius": 0.800000000000002
+    },
+    {
+      "id": "c2",
+      "origin": "manual",
+      "kind": "hole_m2",
+      "position": [
+        -21.410000000000004,
+        -8.870000000000003,
+        -1.6099999999999999
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 1.6199999999999997,
+      "radius": 0.800000000000002
+    },
+    {
+      "id": "c3",
+      "origin": "manual",
+      "kind": "hole_m2",
+      "position": [
+        21.410000000000004,
+        -8.870000000000003,
+        -1.6099999999999999
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 1.6199999999999997,
+      "radius": 0.800000000000002
+    },
+    {
+      "id": "c4",
+      "origin": "manual",
+      "kind": "hole_m2",
+      "position": [
+        21.410000000000004,
+        8.870000000000003,
+        -1.6099999999999999
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 1.6199999999999997,
+      "radius": 0.800000000000002
+    }
+  ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude",
+    "note": "Mounting holes are modelled at Ø1.6; they line up with the M2 holes of the ultrasonic sensor bracket."
   }
 }

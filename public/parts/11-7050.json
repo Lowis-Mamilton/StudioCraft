@@ -34,11 +34,48 @@
   },
   "recognizer": "0.1.0",
   "pipeline": {
-    "core": "2cb1824a8e62b8fc",
+    "core": "9d9c46000af5f5c1",
     "mesh": 1
   },
-  "connectors": [],
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "manual",
+      "kind": "shaft4",
+      "position": [
+        -1.779096048239233,
+        -1.1371035376283993,
+        17.616698203467294
+      ],
+      "axis": [
+        -6.779273404243069e-32,
+        1.1196770735061542e-16,
+        -1
+      ],
+      "length": 4.200000000000001,
+      "radius": 1.9
+    },
+    {
+      "id": "c2",
+      "origin": "manual",
+      "kind": "hole_m3",
+      "position": [
+        -1.7790960482392326,
+        -1.1371035376283993,
+        1.274348439391364
+      ],
+      "axis": [
+        1.4503205555258916e-17,
+        -9.432752738199866e-19,
+        1
+      ],
+      "length": 6.800000000000001,
+      "radius": 1.7
+    }
+  ],
   "review": {
-    "status": "auto"
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "reviewedBy": "claude"
   }
 }
