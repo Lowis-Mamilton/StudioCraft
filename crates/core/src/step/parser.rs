@@ -119,6 +119,13 @@ impl StepFile {
     }
 
     /// All entities containing a record of type `name`, in id order.
+    /// All entities in id order, so readers never depend on hash order.
+    pub fn sorted(&self) -> Vec<(u64, &Entity)> {
+        let mut out: Vec<_> = self.entities.iter().map(|(id, e)| (*id, e)).collect();
+        out.sort_unstable_by_key(|(id, _)| *id);
+        out
+    }
+
     pub fn all(&self, name: &str) -> Vec<(u64, &Record)> {
         let mut out: Vec<_> = self
             .entities

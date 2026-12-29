@@ -16,8 +16,8 @@ Matching: parallel within 0.05, within 1 LDU of the axis line and 5 LDU of its e
 
 | kind | count | matched by Studio | precision |
 |---|---:|---:|---:|
-| HoleM4 | 5029 | 4687 | 93.2% |
-| HoleM3 | 30 | 16 | 53.3% |
+| HoleM4 | 5029 | 4688 | 93.2% |
+| HoleM3 | 30 | 15 | 50.0% |
 | HoleM2 | 2 | 1 | 50.0% |
 | HolePin | 16 | 10 | 62.5% |
 | Bore6 | 26 | 7 | 26.9% |
@@ -31,9 +31,9 @@ Matching: parallel within 0.05, within 1 LDU of the axis line and 5 LDU of its e
 
 | mapping | parts |
 |---|---:|
-| x→+X y→+Y z→+Z | 52 |
+| x→+X y→+Y z→+Z | 51 |
 | x→+X y→-Y z→+Z | 19 |
-| x→+X y→+Z z→+Y | 17 |
+| x→+X y→+Z z→+Y | 18 |
 | x→+Y y→+X z→+Z | 8 |
 | x→+X y→-Y z→-Z | 7 |
 | x→+Z y→+Y z→+X | 7 |

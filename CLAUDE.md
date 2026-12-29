@@ -10,12 +10,13 @@ Milestones run in order M0 → M8; **M1 (the complete parts library) must be fin
 
 - `apps/web/` — Vite + React + TypeScript. `index.html` is the builder, `admin.html` the parts admin. Three.js scene is managed imperatively, not via react-three-fiber.
 - `crates/core/` — Rust geometry core, compiled to WASM (`pnpm wasm` → `apps/web/src/wasm/`, git-ignored) and run natively for tests.
-- `parts/` — generated part assets (`<code>.glb`, `<code>.json`, `index.json`), committed and deployed.
-- `kits/` — kit definitions. `tools/` — build and oracle scripts.
+- `public/parts/` — generated part assets (`<id>.glb`, `<id>.lod.glb`, `<id>.json`, `index.json`), written by the parts admin (`admin.html`), committed and deployed. Format: `apps/web/src/parts/partFile.ts`.
+- `public/kits/` — kit definitions. `tools/` — WASM build script. `crates/oracle/` — connector oracle against Studio `.conn` files.
 
 ## Commands
 
 - `pnpm test` — `cargo test`, WASM build, Vitest. `pnpm e2e` — Playwright on desktop/tablet/phone viewports (uses installed Chrome locally).
+- `pnpm oracle` — connector recognition vs Studio `.conn` → `docs/reports/connector-oracle.md`. `pnpm parts:check` — converts every catalog STEP file like the admin does, without writing parts → `docs/reports/part-conversion.md` (about 20 min; a few STEP files take 1–3 min each inside OpenCascade).
 - Rust on this machine uses the `x86_64-pc-windows-gnu` toolchain (no MSVC installed); cargo lives in `~/.cargo/bin`, which may not be on PATH in a fresh shell.
 - `wasm-bindgen-cli` must match the `wasm-bindgen` version in `Cargo.lock`; bump both together.
 

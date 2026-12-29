@@ -112,37 +112,88 @@ impl CylinderFace {
     }
 }
 
-/// Millimetres per file length unit (SolidWorks writes millimetres: 1.0).
+/// Millimetres per file length unit, read from the unit context of the shape
+/// representations (SolidWorks parts are usually in millimetres: 1.0). Files
+/// in inches also define the metre the inch is converted from, so picking
+/// any LENGTH_UNIT in the file is not enough.
 fn length_scale_to_mm(file: &StepFile) -> f64 {
-    for entity in file.entities.values() {
-        let Entity::Complex(records) = entity else {
+    let mut contexts: Vec<u64> = Vec::new();
+    for (_, entity) in file.sorted() {
+        if let Entity::Simple(r) = entity
+            && REP_TYPES.contains(&r.name.as_str())
+            && let Some(ctx) = r.params.get(2).and_then(Param::as_ref)
+            && !contexts.contains(&ctx)
+        {
+            contexts.push(ctx);
+        }
+    }
+    for (id, entity) in file.sorted() {
+        if entity.record("GLOBAL_UNIT_ASSIGNED_CONTEXT").is_some() && !contexts.contains(&id) {
+            contexts.push(id);
+        }
+    }
+    for ctx in contexts {
+        let Some(units) = file
+            .get(ctx)
+            .and_then(|e| e.record("GLOBAL_UNIT_ASSIGNED_CONTEXT"))
+            .and_then(|r| r.params.first())
+            .and_then(Param::as_list)
+        else {
             continue;
         };
-        if !records.iter().any(|r| r.name == "LENGTH_UNIT") {
-            continue;
-        }
-        if let Some(si) = records.iter().find(|r| r.name == "SI_UNIT") {
-            let prefix = si.params.first().and_then(Param::as_enum);
-            return match prefix {
-                Some("MILLI") => 1.0,
-                Some("CENTI") => 10.0,
-                Some("MICRO") => 0.001,
-                Some("KILO") => 1.0e6,
-                _ => 1000.0,
-            };
-        }
-        if let Some(cb) = records.iter().find(|r| r.name == "CONVERSION_BASED_UNIT")
-            && let Some(Param::Str(name)) = cb.params.first()
+        if let Some(mm) = units
+            .iter()
+            .filter_map(Param::as_ref)
+            .find_map(|u| unit_to_mm(file, u, 0))
         {
-            if name.eq_ignore_ascii_case("INCH") {
-                return 25.4;
-            }
-            if name.eq_ignore_ascii_case("FOOT") {
-                return 304.8;
-            }
+            return mm;
         }
     }
     1.0
+}
+
+/// Millimetres per unit for a LENGTH_UNIT entity: SI with prefix, or
+/// conversion based (INCH = 0.0254 METRE) resolved through its factor.
+fn unit_to_mm(file: &StepFile, id: u64, depth: usize) -> Option<f64> {
+    if depth > 4 {
+        return None;
+    }
+    let Entity::Complex(records) = file.get(id)? else {
+        return None;
+    };
+    if !records.iter().any(|r| r.name == "LENGTH_UNIT") {
+        return None;
+    }
+    if let Some(si) = records.iter().find(|r| r.name == "SI_UNIT") {
+        if si.params.get(1).and_then(Param::as_enum) != Some("METRE") {
+            return None;
+        }
+        return Some(match si.params.first().and_then(Param::as_enum) {
+            Some("MILLI") => 1.0,
+            Some("CENTI") => 10.0,
+            Some("DECI") => 100.0,
+            Some("MICRO") => 0.001,
+            Some("KILO") => 1.0e6,
+            _ => 1000.0,
+        });
+    }
+    let cb = records.iter().find(|r| r.name == "CONVERSION_BASED_UNIT")?;
+    let factor = cb
+        .params
+        .get(1)
+        .and_then(Param::as_ref)
+        .and_then(|f| match file.get(f)? {
+            Entity::Simple(m) if m.name.ends_with("MEASURE_WITH_UNIT") => {
+                let value = m.params.first()?.as_f64()?;
+                Some(value * unit_to_mm(file, m.params.get(1)?.as_ref()?, depth + 1)?)
+            }
+            _ => None,
+        });
+    factor.or_else(|| match cb.params.first() {
+        Some(Param::Str(name)) if name.eq_ignore_ascii_case("INCH") => Some(25.4),
+        Some(Param::Str(name)) if name.eq_ignore_ascii_case("FOOT") => Some(304.8),
+        _ => None,
+    })
 }
 
 struct Reader<'a> {
@@ -261,7 +312,7 @@ impl Reader<'_> {
                 continue;
             }
             if let Some(pd) = Self::param_ref(pds_rec, 2) {
-                out.insert(pd, rep);
+                out.entry(pd).or_insert(rep);
             }
         }
         out
@@ -269,23 +320,18 @@ impl Reader<'_> {
 
     /// Every solid in the file with its world transform, walking the assembly tree.
     fn solid_occurrences(&self) -> Result<Vec<SolidOccurrence>, BrepError> {
-        let reps: Vec<u64> = {
-            let mut v: Vec<u64> = self
-                .file
-                .entities
-                .keys()
-                .copied()
-                .filter(|id| self.rep_items(*id).is_some())
-                .collect();
-            v.sort_unstable();
-            v
-        };
+        let entities = self.file.sorted();
+        let reps: Vec<u64> = entities
+            .iter()
+            .map(|(id, _)| *id)
+            .filter(|id| self.rep_items(*id).is_some())
+            .collect();
 
         // Representations that share a frame (no transform between them).
         // Only simple SHAPE_REPRESENTATION_RELATIONSHIP entities; the complex
         // ones carry a transformation and are handled below.
         let mut same_frame: HashMap<u64, Vec<u64>> = HashMap::new();
-        for entity in self.file.entities.values() {
+        for (_, entity) in &entities {
             let Entity::Simple(srr) = entity else {
                 continue;
             };
@@ -302,7 +348,7 @@ impl Reader<'_> {
         let pd_rep = self.rep_of_product_definitions();
         let mut placed: HashMap<u64, Vec<(u64, DAffine3)>> = HashMap::new();
         let mut children: HashSet<u64> = HashSet::new();
-        for (rr_id, entity) in &self.file.entities {
+        for &(rr_id, entity) in &entities {
             let Entity::Complex(_) = entity else { continue };
             let (Some(rr), Some(rrwt)) = (
                 entity.record("REPRESENTATION_RELATIONSHIP"),
@@ -328,7 +374,7 @@ impl Reader<'_> {
                 continue;
             };
 
-            let parent_is_rep1 = self.parent_is_rep1(*rr_id, rep1, rep2, &pd_rep);
+            let parent_is_rep1 = self.parent_is_rep1(rr_id, rep1, rep2, &pd_rep);
             let (parent, child) = if parent_is_rep1 {
                 (rep1, rep2)
             } else {
@@ -427,13 +473,22 @@ impl Reader<'_> {
         }
         for &rep in group {
             for item in self.rep_items(rep).unwrap_or_default() {
-                if let Some(r) = self.record(item)
-                    && (r.name == "MANIFOLD_SOLID_BREP" || r.name == "BREP_WITH_VOIDS")
-                {
-                    out.push(SolidOccurrence {
+                let Some(r) = self.record(item) else { continue };
+                match r.name.as_str() {
+                    "MANIFOLD_SOLID_BREP" | "BREP_WITH_VOIDS" => out.push(SolidOccurrence {
                         brep_id: item,
                         transform,
-                    });
+                    }),
+                    // Surface bodies: each shell counts as one body.
+                    "SHELL_BASED_SURFACE_MODEL" => out.extend(
+                        Self::ref_list(r, 1)
+                            .into_iter()
+                            .map(|shell| SolidOccurrence {
+                                brep_id: shell,
+                                transform,
+                            }),
+                    ),
+                    _ => {}
                 }
             }
             for (child, local) in placed.get(&rep).into_iter().flatten() {
@@ -451,24 +506,31 @@ impl Reader<'_> {
         Ok(())
     }
 
-    /// Faces of a MANIFOLD_SOLID_BREP or BREP_WITH_VOIDS (outer shell and voids).
+    /// Faces of a body: a MANIFOLD_SOLID_BREP or BREP_WITH_VOIDS (outer shell
+    /// and voids), or a shell of a SHELL_BASED_SURFACE_MODEL.
     fn solid_faces(&self, brep_id: u64) -> Result<Vec<u64>, BrepError> {
         let r = self
             .record(brep_id)
             .ok_or_else(|| BrepError(format!("#{brep_id} is not a solid")))?;
-        let mut shells = vec![
-            Self::param_ref(r, 1)
-                .ok_or_else(|| BrepError(format!("solid #{brep_id} has no shell")))?,
-        ];
-        if r.name == "BREP_WITH_VOIDS" {
-            shells.extend(Self::ref_list(r, 2));
-        }
+        let shells = match r.name.as_str() {
+            "MANIFOLD_SOLID_BREP" | "BREP_WITH_VOIDS" => {
+                let mut shells = vec![
+                    Self::param_ref(r, 1)
+                        .ok_or_else(|| BrepError(format!("solid #{brep_id} has no shell")))?,
+                ];
+                if r.name == "BREP_WITH_VOIDS" {
+                    shells.extend(Self::ref_list(r, 2));
+                }
+                shells
+            }
+            _ => vec![brep_id],
+        };
         let mut faces = Vec::new();
         for shell in shells {
             let Some(s) = self.record(shell) else {
                 continue;
             };
-            let s = if s.name == "ORIENTED_CLOSED_SHELL" {
+            let s = if s.name == "ORIENTED_CLOSED_SHELL" || s.name == "ORIENTED_OPEN_SHELL" {
                 match Self::param_ref(s, 2).and_then(|id| self.record(id)) {
                     Some(inner) => inner,
                     None => continue,
@@ -476,7 +538,9 @@ impl Reader<'_> {
             } else {
                 s
             };
-            faces.extend(Self::ref_list(s, 1));
+            if s.name == "CLOSED_SHELL" || s.name == "OPEN_SHELL" {
+                faces.extend(Self::ref_list(s, 1));
+            }
         }
         Ok(faces)
     }
@@ -513,16 +577,63 @@ impl Reader<'_> {
         self.point(Self::param_ref(v, 1)?)
     }
 
+    /// Points that bound a face: edge vertices, plus samples along circular
+    /// arcs and B-spline control points, since curved edges bulge past their
+    /// end vertices (rounded beam ends).
     fn face_vertices(&self, face_id: u64) -> Vec<DVec3> {
+        const ARC_SAMPLES: usize = 32;
         let Some(face) = self.record(face_id) else {
             return Vec::new();
         };
         let mut out = Vec::new();
         for e in self.face_edges(face) {
-            for i in [1, 2] {
-                if let Some(p) = Self::param_ref(e, i).and_then(|v| self.vertex_point(v)) {
-                    out.push(p);
+            let v1 = Self::param_ref(e, 1);
+            let v2 = Self::param_ref(e, 2);
+            let p1 = v1.and_then(|v| self.vertex_point(v));
+            let p2 = v2.and_then(|v| self.vertex_point(v));
+            out.extend(p1);
+            out.extend(p2);
+            let Some(curve) = self.edge_curve_3d(e) else {
+                continue;
+            };
+            match curve.name.as_str() {
+                "CIRCLE" => {
+                    let Some((c, x, y, _)) =
+                        Self::param_ref(curve, 1).and_then(|p| self.placement(p))
+                    else {
+                        continue;
+                    };
+                    let r = curve.params.get(2).and_then(Param::as_f64).unwrap_or(0.0) * self.scale;
+                    let angle = |p: DVec3| (p - c).dot(y).atan2((p - c).dot(x));
+                    // Arc from start to end along the curve direction (full circle if closed).
+                    let (from, sweep) = match (p1, p2) {
+                        (Some(a), Some(b)) if v1 != v2 && a.distance(b) > 1e-9 => {
+                            let (s0, s1) =
+                                if e.params.get(4).and_then(Param::as_bool).unwrap_or(true) {
+                                    (a, b)
+                                } else {
+                                    (b, a)
+                                };
+                            (angle(s0), (angle(s1) - angle(s0)).rem_euclid(TAU))
+                        }
+                        _ => (0.0, TAU),
+                    };
+                    for k in 1..ARC_SAMPLES {
+                        let t = from + sweep * k as f64 / ARC_SAMPLES as f64;
+                        out.push(c + (x * t.cos() + y * t.sin()) * r);
+                    }
                 }
+                "B_SPLINE_CURVE_WITH_KNOTS" | "B_SPLINE_CURVE" => {
+                    // Control points bound the curve (convex hull property).
+                    let points = curve.params.get(2).and_then(Param::as_list).unwrap_or(&[]);
+                    out.extend(
+                        points
+                            .iter()
+                            .filter_map(Param::as_ref)
+                            .filter_map(|id| self.point(id)),
+                    );
+                }
+                _ => {}
             }
         }
         out
@@ -732,5 +843,60 @@ mod tests {
         let mut quarter = [0.0, 0.5, 1.0, std::f64::consts::FRAC_PI_2];
         assert!((coverage_from_angles(&mut quarter) - std::f64::consts::FRAC_PI_2).abs() < 1e-9);
         assert_eq!(coverage_from_angles(&mut [1.0]), 0.0);
+    }
+
+    fn step(data: &str) -> Vec<u8> {
+        format!("ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\n{data}\nENDSEC;\nEND-ISO-10303-21;\n")
+            .into_bytes()
+    }
+
+    #[test]
+    fn inch_files_use_the_unit_of_their_context() {
+        // The plain metre (#2) comes first; the context (#9) uses the inch (#4).
+        let file = parse(&step(
+            "#2=( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT($,.METRE.) );
+             #3=LENGTH_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.0254),#2);
+             #4=( CONVERSION_BASED_UNIT('INCH',#3) LENGTH_UNIT() NAMED_UNIT(#5) );
+             #5=DIMENSIONAL_EXPONENTS(1.,0.,0.,0.,0.,0.,0.);
+             #6=( NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.) );
+             #9=( GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNIT_ASSIGNED_CONTEXT((#4,#6)) REPRESENTATION_CONTEXT('NONE','WORKSPACE') );
+             #10=ADVANCED_BREP_SHAPE_REPRESENTATION('part',(),#9);",
+        ))
+        .unwrap();
+        assert!((length_scale_to_mm(&file) - 25.4).abs() < 1e-9);
+    }
+
+    #[test]
+    fn millimetre_prefix_is_read_from_the_context() {
+        let file = parse(&step(
+            "#2=( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT($,.METRE.) );
+             #3=( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );
+             #9=( GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNIT_ASSIGNED_CONTEXT((#3)) REPRESENTATION_CONTEXT('NONE','WORKSPACE') );",
+        ))
+        .unwrap();
+        assert_eq!(length_scale_to_mm(&file), 1.0);
+    }
+
+    #[test]
+    fn surface_model_shells_count_as_bodies() {
+        // 11-6050_New: exported as a SHELL_BASED_SURFACE_MODEL of open shells.
+        let g = geometry(include_bytes!("../../tests/fixtures/11-6050_New.STEP"));
+        assert!(g.solids.len() >= 4, "{} bodies", g.solids.len());
+        assert!(
+            (g.bounds_min.x + 4.0).abs() < 0.05 && (g.bounds_max.z - 8.0).abs() < 0.05,
+            "{:?} {:?}",
+            g.bounds_min,
+            g.bounds_max
+        );
+    }
+
+    #[test]
+    fn extraction_is_deterministic() {
+        // Each HashMap gets new hash keys, so any order dependence shows up here.
+        let file = parse(include_bytes!("../../tests/fixtures/11-7050.STEP")).unwrap();
+        let first = extract(&file).unwrap();
+        for _ in 0..8 {
+            assert_eq!(extract(&file).unwrap(), first);
+        }
     }
 }

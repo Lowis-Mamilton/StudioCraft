@@ -8,7 +8,7 @@ MATRIX-BOM-GENERATOR 已經有 `products.json`（313 個商品，含代號、名
 
 ## 決定
 
-StudioCraft 不另存商品資料：執行時從 BOM 產生器的 GitHub Pages 讀取 `products.json`、`categories.json` 與商品圖片，再以商品代號跟 `parts/index.json`（3D 與接點）合併。
+StudioCraft 不另存商品資料：執行時從 BOM 產生器的 GitHub Pages 讀取 `products.json`、`categories.json` 與商品圖片，再以商品代號跟 `public/parts/index.json`（3D 與接點）合併。
 
 ## 影響
 

@@ -6,7 +6,16 @@ import { defineConfig } from "vitest/config";
 // project path (https://<user>.github.io/StudioCraft/).
 export default defineConfig({
   base: "./",
+  // Generated part files and kits live in the repo-root public/ (ADR 0002).
+  publicDir: resolve(import.meta.dirname, "../../public"),
   plugins: [react()],
+  worker: { format: "es" },
+  // Pre-bundle the conversion worker's dependencies at startup; discovered
+  // later, they make the dev server reload the page mid-conversion.
+  optimizeDeps: {
+    entries: ["index.html", "admin.html", "src/admin/convertWorker.ts"],
+    include: ["occt-import-js", "@gltf-transform/core", "@gltf-transform/extensions", "@gltf-transform/functions", "meshoptimizer"],
+  },
   build: {
     target: "es2023",
     rollupOptions: {

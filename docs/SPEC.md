@@ -46,9 +46,9 @@ StudioCraft 是一套**只給 MATRIX 零件用**的網頁建模工具：打開�
 ## 5. 資料來源
 
 - **商品目錄**：共用 MATRIX-BOM-GENERATOR 的 `products.json` 與 `categories.json`（313 個商品、30 個分類），執行時從它的 GitHub Pages 讀取。StudioCraft 不另存一份商品資料。
-- **3D 與接點**：STEP 檔（目前在 `MATRIX-BOM-GENERATOR/cad/`）經 admin 頁轉換後，產出 `parts/<code>.glb`、`parts/<code>.json`，並記錄在 `parts/index.json`，隨網站一起發布。
+- **3D 與接點**：STEP 檔（目前在 `MATRIX-BOM-GENERATOR/cad/`）經 admin 頁轉換後，產出 `public/parts/<id>.glb`（另有低精度 `<id>.lod.glb`）、`public/parts/<id>.json`，並記錄在 `public/parts/index.json`，隨網站一起發布。零件 ID 取自 STEP 檔名（一個商品可以有多個 STEP，例如左右版本），再對應到商品代號。
 - **驗收答案**：`MATRIX-Studio2.0-parts/connectivity/*.conn`（164 個零件），解碼後用來量測自動抓接點的準確率。
-- **套件**：從 Studio 零件面板檔（如 `MATRIX Mission Go Set`）轉成 `kits/kits.json`。
+- **套件**：從 Studio 零件面板檔（如 `MATRIX Mission Go Set`）轉成 `public/kits/kits.json`。
 
 ## 6. 功能與完成標準
 
