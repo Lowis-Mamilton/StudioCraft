@@ -1,0 +1,11 @@
+[package]
+name = "studiocraft-oracle"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Measures connector recognition against Studio .conn ground truth."
+publish = false
+
+[dependencies]
+studiocraft-core = { path = "../core" }
+glam = "0.34.4"

@@ -9,4 +9,7 @@ description = "Geometry core for StudioCraft: STEP feature recognition, connecto
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+glam = { version = "0.34.4", features = ["serde"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 wasm-bindgen = "0.2"
