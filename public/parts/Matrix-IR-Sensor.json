@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "id": "Matrix-IR-Sensor",
+  "productCode": null,
+  "name": "Matrix IR Sensor",
+  "units": "mm",
+  "source": {
+    "file": "Matrix IR Sensor.STEP",
+    "sha256": "5bd1ef37d2b7411b970e9a0d89ebac25c87a4d22d767b40caddcee1b5aaafcf3",
+    "bytes": 840494
+  },
+  "bounds": {
+    "min": [
+      -37.65373229980469,
+      6.616863250732422,
+      -12
+    ],
+    "max": [
+      -13.653733253479004,
+      16.636720657348633,
+      12
+    ]
+  },
+  "solids": 5,
+  "mesh": {
+    "glb": "Matrix-IR-Sensor.glb",
+    "lod": "Matrix-IR-Sensor.lod.glb",
+    "triangles": 3824,
+    "lodTriangles": 2374,
+    "colors": [
+      "#97a3da",
+      "#b3b3b3"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -33.653732912723434,
+        9.616720430107524,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -17.65373291272343,
+        9.616720430107524,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

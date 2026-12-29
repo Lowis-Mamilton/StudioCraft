@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "id": "DC-Motor-Encorder-logo",
+  "productCode": null,
+  "name": "DC-Motor-Encorder-logo",
+  "units": "mm",
+  "source": {
+    "file": "DC-Motor-Encorder-logo.STEP",
+    "sha256": "f71aae752869e3e868445d304531216f5ef92de509e37bb1f7d839eb085362fa",
+    "bytes": 7777149
+  },
+  "bounds": {
+    "min": [
+      -63.613243103027344,
+      -18.353633880615234,
+      -21.866153717041016
+    ],
+    "max": [
+      16.285757064819336,
+      18.353635787963867,
+      3.3334224224090576
+    ]
+  },
+  "solids": 63,
+  "mesh": {
+    "glb": "DC-Motor-Encorder-logo.glb",
+    "lod": "DC-Motor-Encorder-logo.lod.glb",
+    "triangles": 12519,
+    "lodTriangles": 9074,
+    "colors": [
+      "#b3b3b3"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        -23.9772563251512,
+        3.3463658420135496,
+        -18.624464173489695
+      ],
+      "axis": [
+        -4.358492733391724e-16,
+        -1,
+        -4.358492733391724e-16
+      ],
+      "length": 4,
+      "radius": 0.9950248756218847
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        -23.9772563251512,
+        3.34636584201355,
+        0.09173248945807433
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4.000000000000002,
+      "radius": 0.9950248756218855
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        -23.591087223075,
+        -0.9055949423001535,
+        -9.26636584097028
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 9,
+      "radius": 0.9999999999999957
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        -61.299402545311,
+        -2.05363415798644,
+        -9.26636584277685
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2.800000000000001,
+      "radius": 1.4925373134328477
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        -27.4824874207437,
+        7.44638587508132,
+        -18.034401133567197
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 16.700020033067776,
+      "radius": 1.5422885572139307
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        -27.4824874207437,
+        7.44638587508132,
+        -0.4983305504645871
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 16.700020033067776,
+      "radius": 1.542288557213934
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

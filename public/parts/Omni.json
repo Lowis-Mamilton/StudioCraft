@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "id": "Omni",
+  "productCode": null,
+  "name": "Omni",
+  "units": "mm",
+  "source": {
+    "file": "Omni.step",
+    "sha256": "47d0ed90e18b8b56e435bfba28ebb0d35fbfca7c73e248d762adb1bc8ceeb595",
+    "bytes": 235015
+  },
+  "bounds": {
+    "min": [
+      0,
+      -41.71330642700195,
+      -44.5
+    ],
+    "max": [
+      17.5,
+      41.71330642700195,
+      44.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Omni.glb",
+    "lod": "Omni.lod.glb",
+    "triangles": 4636,
+    "lodTriangles": 1158,
+    "colors": [
+      "#03136d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        -11.313708498984724,
+        -2.1684043449710089e-13
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 17.5,
+      "radius": 2.0500000000000007
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        -9.62771529167128e-14,
+        11.313708498984685
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 17.5,
+      "radius": 2.049999999999998
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        1.3704315460216776e-13,
+        -11.313708498984886
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 17.5,
+      "radius": 2.050000000000005
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        11.313708498984763,
+        1.951563910473908e-14
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 17.5,
+      "radius": 2.0500000000000003
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

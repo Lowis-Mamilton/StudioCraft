@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "Fastener4",
+  "productCode": null,
+  "name": "Fastener4",
+  "units": "mm",
+  "source": {
+    "file": "Fastener4.step",
+    "sha256": "624484e628cff8658e687bdd5be085e0e9806cb8caec4b05694b0414bcbb40c5",
+    "bytes": 104207
+  },
+  "bounds": {
+    "min": [
+      -2.25,
+      -4.699999809265137,
+      -2.75
+    ],
+    "max": [
+      3.25,
+      3.299999952316284,
+      2.75
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Fastener4.glb",
+    "lod": "Fastener4.lod.glb",
+    "triangles": 4768,
+    "lodTriangles": 1704,
+    "colors": [
+      "#ffffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

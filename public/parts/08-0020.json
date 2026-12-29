@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "id": "08-0020",
+  "productCode": "08-0020",
+  "name": "4mm to 6mm Adaptor with M4 set screw",
+  "units": "mm",
+  "source": {
+    "file": "08-0020.step",
+    "sha256": "eb4121e957645fbca34dc00f1906b22d87830126d433d59f08a2fccf9f501c27",
+    "bytes": 1535246
+  },
+  "bounds": {
+    "min": [
+      -6,
+      -5.994985580444336,
+      0
+    ],
+    "max": [
+      6,
+      6,
+      16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0020.glb",
+    "lod": "08-0020.lod.glb",
+    "triangles": 7646,
+    "lodTriangles": 2704,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        0,
+        15.800000000000008
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 7.800000000000008,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        5.769789008446486,
+        12
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.9914095033907753,
+      "radius": 2
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        5.8822085144519445,
+        4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2153360082516116,
+      "radius": 2
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        0,
+        8
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 7.800000000000004,
+      "radius": 3.05
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

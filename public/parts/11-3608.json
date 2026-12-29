@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-3608",
+  "productCode": "11-3608",
+  "name": "M3 Cylinder Head Screw - 8mm",
+  "units": "mm",
+  "source": {
+    "file": "11-3608.STEP",
+    "sha256": "ca1f59dd9d5d74a8d489c406232fa7862d87a02db992760d6e4b53b2ce5c9298",
+    "bytes": 613070
+  },
+  "bounds": {
+    "min": [
+      -2.75,
+      -2.75,
+      -15
+    ],
+    "max": [
+      2.75,
+      2.75,
+      -4
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-3608.glb",
+    "lod": "11-3608.lod.glb",
+    "triangles": 23104,
+    "lodTriangles": 5776,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        0,
+        -12
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 7.5947482167885,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

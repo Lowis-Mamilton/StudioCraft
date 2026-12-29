@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "id": "08-0032",
+  "productCode": "08-0032",
+  "name": "6mm axle collar with M4 set screw",
+  "units": "mm",
+  "source": {
+    "file": "08-0032.step",
+    "sha256": "51b4c61ab2ae0d748fbd3b2d08b4cde73c58c791e191e9d8ac894c5f046fd22a",
+    "bytes": 1568614
+  },
+  "bounds": {
+    "min": [
+      -6,
+      -5.994593620300293,
+      0
+    ],
+    "max": [
+      6,
+      5.99983549118042,
+      7.650000095367432
+    ]
+  },
+  "solids": 5,
+  "mesh": {
+    "glb": "08-0032.glb",
+    "lod": "08-0032.lod.glb",
+    "triangles": 7954,
+    "lodTriangles": 2870,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -1.734723475976807e-15,
+        2.6828125393636766,
+        3.825
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3.0824810801909512,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        0,
+        7.550000000000001
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 7.45,
+      "radius": 3.0000000000000004
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

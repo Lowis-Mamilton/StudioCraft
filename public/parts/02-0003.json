@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "id": "02-0003",
+  "productCode": "02-0003",
+  "name": "Flat Beam - 3 Hole",
+  "units": "mm",
+  "source": {
+    "file": "02-0003.step",
+    "sha256": "5527d24eb6e281f7fc620be67898cd317ce19e0e16ecee9dcb4db90c4f5c9436",
+    "bytes": 31199
+  },
+  "bounds": {
+    "min": [
+      -4.849999904632568,
+      0,
+      -4.849999904632568
+    ],
+    "max": [
+      20.850000381469727,
+      1.600000023841858,
+      4.849999904632568
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "02-0003.glb",
+    "lod": "02-0003.lod.glb",
+    "triangles": 776,
+    "lodTriangles": 350,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

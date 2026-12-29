@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "id": "A025032",
+  "productCode": "A025032",
+  "name": "25A Chain Gear - 32 Tooth",
+  "units": "mm",
+  "source": {
+    "file": "A025032.STEP",
+    "sha256": "c1a45b23c84988744b1ee4908755a3017f1ca760e8318e162c4b6ef1b73cda7d",
+    "bytes": 1553484
+  },
+  "bounds": {
+    "min": [
+      -34.17145538330078,
+      0,
+      -34.17145538330078
+    ],
+    "max": [
+      34.17145538330078,
+      3,
+      34.17169189453125
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "A025032.glb",
+    "lod": "A025032.lod.glb",
+    "triangles": 6692,
+    "lodTriangles": 2212,
+    "colors": [
+      "#ffe2ce"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -7.999999999999998,
+        2.1999999999999944,
+        -8.37955521322352e-14
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.3999999999999742,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -5.5863701421490134e-14,
+        2.1999999999999944,
+        8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.3999999999999742,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        2.1999999999999944,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.3999999999999928,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        2.1999999999999944,
+        2.7931850710745067e-14
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.3999999999999742,
+      "radius": 2.1000000000000005
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

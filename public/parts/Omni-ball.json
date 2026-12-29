@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "Omni-ball",
+  "productCode": null,
+  "name": "Omni ball",
+  "units": "mm",
+  "source": {
+    "file": "Omni ball.step",
+    "sha256": "b48d861fe5811acfeabde8c5abd1e1f8c65a14b80f207e614648d242b03f0809",
+    "bytes": 9225
+  },
+  "bounds": {
+    "min": [
+      -6,
+      -6,
+      -6
+    ],
+    "max": [
+      6,
+      6,
+      6
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Omni-ball.glb",
+    "lod": "Omni-ball.lod.glb",
+    "triangles": 5010,
+    "lodTriangles": 2724,
+    "colors": [
+      "#ffffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

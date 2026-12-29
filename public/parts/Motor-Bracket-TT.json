@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "id": "Motor-Bracket-TT",
+  "productCode": null,
+  "name": "Motor Bracket(TT)",
+  "units": "mm",
+  "source": {
+    "file": "Motor Bracket(TT).step",
+    "sha256": "b33b0996c97a08f9a4eb60731d7cb00cbf04953e915609bd98acd25c225b55b0",
+    "bytes": 1023495
+  },
+  "bounds": {
+    "min": [
+      3.469446951953614e-15,
+      4.21634174512449e-17,
+      0
+    ],
+    "max": [
+      15,
+      22.399999618530273,
+      4.800000190734863
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Motor-Bracket-TT.glb",
+    "lod": "Motor-Bracket-TT.lod.glb",
+    "triangles": 10732,
+    "lodTriangles": 2740,
+    "colors": [
+      "#48484e"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        3.2125055810321035,
+        18.4,
+        2.4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 4,
+      "radius": 1.5000000000000009
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        11.212505581032104,
+        18.304811464726725,
+        2.4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 4.09518853527328,
+      "radius": 1.4999999999999987
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

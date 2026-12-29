@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "id": "MS10",
+  "productCode": null,
+  "name": "MS10",
+  "units": "mm",
+  "source": {
+    "file": "MS10.STEP",
+    "sha256": "18ec8818255dc8ba865a9142590d76c9430173379823f4efe652bac83798a24d",
+    "bytes": 857891
+  },
+  "bounds": {
+    "min": [
+      -12,
+      -6.900000095367432,
+      -22
+    ],
+    "max": [
+      12.100000381469727,
+      9.630000114440918,
+      22
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "MS10.glb",
+    "lod": "MS10.lod.glb",
+    "triangles": 3344,
+    "lodTriangles": 1648,
+    "colors": [
+      "#030303",
+      "#c6c6c6",
+      "#ffdc04",
+      "#ffffff",
+      "#121212",
+      "#908880",
+      "#ff7403"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -7.999999999999995,
+        1.6,
+        18
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8.000000000000005,
+        1.6,
+        17.999999999999996
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000001
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

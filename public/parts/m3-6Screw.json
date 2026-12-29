@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "m3-6Screw",
+  "productCode": null,
+  "name": "m3-6Screw",
+  "units": "mm",
+  "source": {
+    "file": "m3-6Screw.step",
+    "sha256": "414aee3594d09fb2fce119b99227f94e0f00873b15d0f31e9f95ec2f056ee1d8",
+    "bytes": 552977
+  },
+  "bounds": {
+    "min": [
+      -2.5,
+      0.41886118054389954,
+      -2.5
+    ],
+    "max": [
+      2.5,
+      11.01969051361084,
+      2.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "m3-6Screw.glb",
+    "lod": "m3-6Screw.lod.glb",
+    "triangles": 63466,
+    "lodTriangles": 15866,
+    "colors": [
+      "#868686"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        10.731015125383966,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 9.312153955468156,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

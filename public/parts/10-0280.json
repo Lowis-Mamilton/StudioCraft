@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-0280",
+  "productCode": "10-0280",
+  "name": "4mm D Shaft - 280mm",
+  "units": "mm",
+  "source": {
+    "file": "10-0280.step",
+    "sha256": "891b222026ff8682ac49776d97effe9cfcfffe27f404d360136e75daf226d9b6",
+    "bytes": 31192
+  },
+  "bounds": {
+    "min": [
+      -2,
+      -1.9854177236557007,
+      4.370587572410933e-11
+    ],
+    "max": [
+      2,
+      1.5,
+      280
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-0280.glb",
+    "lod": "10-0280.lod.glb",
+    "triangles": 172,
+    "lodTriangles": 42,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d4",
+      "position": [
+        0,
+        0,
+        279.8000000000058
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 279.6000000000058,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

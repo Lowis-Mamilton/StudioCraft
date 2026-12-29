@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "id": "19-0036",
+  "productCode": "19-0036",
+  "name": "Ball & Socket Linkage - 36mm",
+  "units": "mm",
+  "source": {
+    "file": "19-0036.STEP",
+    "sha256": "dd56edcfb316774735f6e4f43341e254db088dd425a84ec69b78c51b49470754",
+    "bytes": 1596809
+  },
+  "bounds": {
+    "min": [
+      -4.8393988609313965,
+      -14.699999809265137,
+      -33.5
+    ],
+    "max": [
+      4.8393988609313965,
+      3.5,
+      39.5
+    ]
+  },
+  "solids": 3,
+  "mesh": {
+    "glb": "19-0036.glb",
+    "lod": "19-0036.lod.glb",
+    "triangles": 15446,
+    "lodTriangles": 3860,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        -1.1795604777376066e-13,
+        -13.950000000000015,
+        34.65
+      ],
+      "axis": [
+        6.93889390390723e-15,
+        1,
+        7.74263395170289e-30
+      ],
+      "length": 6.65000000000003,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        -1.0590259519146109e-13,
+        -13.950000000000015,
+        -28.65
+      ],
+      "axis": [
+        6.93889390390723e-15,
+        1,
+        -9.108981119650462e-31
+      ],
+      "length": 6.550000000000029,
+      "radius": 2
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        -4.171782658031921e-14,
+        -4.7000000000000135,
+        -28.65
+      ],
+      "axis": [
+        6.93889390390723e-15,
+        1,
+        -9.108981119650462e-31
+      ],
+      "length": 1.3277186767309974,
+      "radius": 2
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        0,
+        -4.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 4.5,
+      "radius": 2
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        0,
+        6
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 4.50000000000022,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

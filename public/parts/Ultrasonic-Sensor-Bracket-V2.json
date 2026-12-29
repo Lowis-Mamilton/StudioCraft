@@ -1,0 +1,197 @@
+{
+  "formatVersion": 1,
+  "id": "Ultrasonic-Sensor-Bracket-V2",
+  "productCode": null,
+  "name": "Ultrasonic Sensor Bracket V2",
+  "units": "mm",
+  "source": {
+    "file": "Ultrasonic Sensor Bracket V2.step",
+    "sha256": "40b3d9b61860c7dee181b14fb3b8c59c6ba5ae2b62f60c2b732c112ca32ae42d",
+    "bytes": 136985
+  },
+  "bounds": {
+    "min": [
+      72.74812316894531,
+      16.317922592163086,
+      -12.699999809265137
+    ],
+    "max": [
+      120.74812316894531,
+      43.48942184448242,
+      1.600000023841858
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Ultrasonic-Sensor-Bracket-V2.glb",
+    "lod": "Ultrasonic-Sensor-Bracket-V2.lod.glb",
+    "triangles": 1976,
+    "lodTriangles": 884,
+    "colors": [
+      "#c6ced8"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        80.74811955819827,
+        17.917923069265044,
+        -6.400000000000112
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        88.74811955819828,
+        17.917923069265044,
+        -6.400000000000055
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.0999999999999917
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        96.74811955819827,
+        17.917923069265044,
+        -6.4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.1000000000000036
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        104.74811955819827,
+        17.917923069265044,
+        -6.4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.100000000000018
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        112.74811955819827,
+        17.917923069265044,
+        -6.4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.1000000000000036
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        75.34811955819828,
+        22.51792306926504,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.0000000000000009
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        75.34811955819828,
+        40.017923069265045,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.0000000000000009
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        118.14811955819826,
+        22.51792306926504,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.0000000000000009
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        118.14811955819826,
+        40.017923069265045,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.0000000000000009
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

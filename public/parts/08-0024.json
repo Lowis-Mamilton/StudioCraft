@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "id": "08-0024",
+  "productCode": "08-0024",
+  "name": "4mm Omni Thin Wheel with M4 set screw",
+  "units": "mm",
+  "source": {
+    "file": "08-0024.STEP",
+    "sha256": "01f70c77aa4dc20b1c2e4ba47cff9d3844eb5901527451f5f23a7c35b7da43a7",
+    "bytes": 836448
+  },
+  "bounds": {
+    "min": [
+      -15.987024307250977,
+      0,
+      -16
+    ],
+    "max": [
+      15.987024307250977,
+      8.800000190734863,
+      16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0024.glb",
+    "lod": "08-0024.lod.glb",
+    "triangles": 7764,
+    "lodTriangles": 2338,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8,
+        2.4,
+        -7.999999999999889
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8,
+        2.4,
+        8.00000000000011
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        8.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8.399999999999999,
+      "radius": 2.0500000000000003
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        2.4,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        2.4,
+        8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        5.6,
+        -1.860627249182894
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 5.070338103366737,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

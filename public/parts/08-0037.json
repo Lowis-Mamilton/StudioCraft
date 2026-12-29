@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "id": "08-0037",
+  "productCode": "08-0037",
+  "name": "4mm to TT Adapter",
+  "units": "mm",
+  "source": {
+    "file": "08-0037.STEP",
+    "sha256": "24470465820860890d845fbf893e2fdafe0726598c81c5530ea0381fa3cedc9c",
+    "bytes": 1445641
+  },
+  "bounds": {
+    "min": [
+      -6,
+      -5.994985580444336,
+      0
+    ],
+    "max": [
+      6,
+      5.999903202056885,
+      16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0037.glb",
+    "lod": "08-0037.lod.glb",
+    "triangles": 8230,
+    "lodTriangles": 3228,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        0,
+        15.8
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 8,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        5.970508814822409,
+        4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4.034875000265796,
+      "radius": 1.5
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        5.970508814822409,
+        12
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4.062243847264185,
+      "radius": 1.4999999999999996
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

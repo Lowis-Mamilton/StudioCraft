@@ -1,0 +1,435 @@
+{
+  "formatVersion": 1,
+  "id": "17-0709",
+  "productCode": "17-0709",
+  "name": "Triangle Plate 6-8-10 Hole",
+  "units": "mm",
+  "source": {
+    "file": "17-0709.step",
+    "sha256": "29267ff93de1713d7287b9e33ddf459851657229ef431bf997193e05c69f0a40",
+    "bytes": 147786
+  },
+  "bounds": {
+    "min": [
+      -4,
+      0,
+      -68
+    ],
+    "max": [
+      51.996864318847656,
+      1.600000023841858,
+      4
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "17-0709.glb",
+    "lod": "17-0709.lod.glb",
+    "triangles": 2620,
+    "lodTriangles": 1058,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -1.675911042644704e-13,
+        1.6,
+        -48
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -1.3965925355372533e-13,
+        1.6,
+        -40
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -1.1172740284298027e-13,
+        1.6,
+        -32
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8.37955521322352e-14,
+        1.6,
+        -24
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -5.5863701421490134e-14,
+        1.6,
+        -16
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -2.7931850710745067e-14,
+        1.6,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        1.6,
+        -64
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        1.6,
+        -40
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c10",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c11",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        9.600000000000001,
+        1.6,
+        -51.2
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c12",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        14.4,
+        1.6,
+        -44.8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c13",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        1.6,
+        -16
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c14",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c15",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        19.200000000000003,
+        1.6,
+        -38.4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c16",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        24,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c17",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        24.000000000000004,
+        1.6,
+        -31.999999999999993
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c18",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        28.800000000000008,
+        1.6,
+        -25.599999999999998
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c19",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        32,
+        1.6,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c20",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        32,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.0999999999999974
+    },
+    {
+      "id": "c21",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        33.6,
+        1.6,
+        -19.199999999999996
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c22",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        38.400000000000006,
+        1.6,
+        -12.799999999999995
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c23",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.0999999999999974
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

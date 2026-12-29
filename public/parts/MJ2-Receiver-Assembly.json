@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "id": "MJ2-Receiver-Assembly",
+  "productCode": null,
+  "name": "MJ2 Receiver Assembly",
+  "units": "mm",
+  "source": {
+    "file": "MJ2 Receiver Assembly.STEP",
+    "sha256": "52dbdafddee66b33b0302ab905eb1f7f1e602d199b6b9913f0c227bcddc3ef05",
+    "bytes": 818344
+  },
+  "bounds": {
+    "min": [
+      652.4573974609375,
+      866.7412109375,
+      1273.42626953125
+    ],
+    "max": [
+      698.4573974609375,
+      925.2508544921875,
+      1300.461181640625
+    ]
+  },
+  "solids": 2,
+  "mesh": {
+    "glb": "MJ2-Receiver-Assembly.glb",
+    "lod": "MJ2-Receiver-Assembly.lod.glb",
+    "triangles": 5355,
+    "lodTriangles": 1872,
+    "colors": [
+      "#030303",
+      "#021450"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

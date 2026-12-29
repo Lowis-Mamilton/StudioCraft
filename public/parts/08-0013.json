@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "id": "08-0013",
+  "productCode": "08-0013",
+  "name": "6mm Omni thin Wheel",
+  "units": "mm",
+  "source": {
+    "file": "08-0013.step",
+    "sha256": "bfe2f8276b6dcf676e570396ae65469be2d52937527ce4749ec2e142a58a4a7c",
+    "bytes": 554833
+  },
+  "bounds": {
+    "min": [
+      -15.987024307250977,
+      0,
+      -16
+    ],
+    "max": [
+      15.987024307250977,
+      8.800000190734863,
+      16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0013.glb",
+    "lod": "08-0013.lod.glb",
+    "triangles": 7458,
+    "lodTriangles": 2148,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8.000000000000055,
+        2.4,
+        -7.999999999999889
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8,
+        2.4,
+        8.000000000000112
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.1
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        7.999999999999945,
+        2.4,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        2.4,
+        8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        5.6,
+        -2.8717829487759268
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 4.059182403773697,
+      "radius": 1.5000000000000002
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        8.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8.399999999999999,
+      "radius": 3.05
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "08-0019-screw",
+  "productCode": null,
+  "name": "08-0019(screw)",
+  "units": "mm",
+  "source": {
+    "file": "08-0019(screw).step",
+    "sha256": "dc32d8e6ff7778534338c45b61b284a9b5f15e440b68e74a8c946ed60ac1e058",
+    "bytes": 430741
+  },
+  "bounds": {
+    "min": [
+      -2.75,
+      -2.5,
+      -2.75
+    ],
+    "max": [
+      2.75,
+      5,
+      2.75
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0019-screw.glb",
+    "lod": "08-0019-screw.lod.glb",
+    "triangles": 10930,
+    "lodTriangles": 3476,
+    "colors": [
+      "#60574e"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        4.80000000000011,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4.800000000000001,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "formatVersion": 1,
+  "id": "Ultrasonic-Sensor-Bracket",
+  "productCode": null,
+  "name": "Ultrasonic Sensor Bracket",
+  "units": "mm",
+  "source": {
+    "file": "Ultrasonic Sensor Bracket.step",
+    "sha256": "89238a4c851d86d8548d7cf165ae0903553842ba2509dea82c58147f7bea6e3e",
+    "bytes": 147230
+  },
+  "bounds": {
+    "min": [
+      64.74812316894531,
+      19.51792335510254,
+      -12.399999618530273
+    ],
+    "max": [
+      128.7481231689453,
+      43.517921447753906,
+      1.600000023841858
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Ultrasonic-Sensor-Bracket.glb",
+    "lod": "Ultrasonic-Sensor-Bracket.lod.glb",
+    "triangles": 1988,
+    "lodTriangles": 846,
+    "colors": [
+      "#c6ced8"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        66.34811955819829,
+        23.517923069265045,
+        -6.4
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 1.6000000000000085,
+      "radius": 2.1
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        66.34811955819829,
+        31.51792306926504,
+        -6.400000000000028
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 1.6000000000000085,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        66.34811955819829,
+        39.51792306926504,
+        -6.400000000000055
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 1.6000000000000085,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        128.74811955819828,
+        23.517923069265045,
+        -6.4
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 1.59999999999998,
+      "radius": 2.1
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        128.74811955819828,
+        31.51792306926504,
+        -6.400000000000028
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 1.59999999999998,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        128.74811955819828,
+        39.51792306926504,
+        -6.400000000000055
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 1.59999999999998,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        75.34811955819828,
+        23.01792306926504,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.0000000000000009
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        75.34811955819828,
+        40.017923069265045,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.0000000000000009
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        118.14811955819826,
+        23.01792306926504,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.0000000000000009
+    },
+    {
+      "id": "c10",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        118.14811955819826,
+        40.017923069265045,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.0000000000000009
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "Wheel-Frame",
+  "productCode": null,
+  "name": "Wheel Frame",
+  "units": "mm",
+  "source": {
+    "file": "Wheel Frame.step",
+    "sha256": "96ff7e5ab9d5de24d134b5ff3c416c2bf6783ad3ded85f8098bc005799eda071",
+    "bytes": 369203
+  },
+  "bounds": {
+    "min": [
+      0,
+      -25,
+      -25
+    ],
+    "max": [
+      30,
+      25,
+      25
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Wheel-Frame.glb",
+    "lod": "Wheel-Frame.lod.glb",
+    "triangles": 6770,
+    "lodTriangles": 3300,
+    "colors": [
+      "#030303"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

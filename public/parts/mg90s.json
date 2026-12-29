@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "id": "mg90s",
+  "productCode": null,
+  "name": "mg90s",
+  "units": "mm",
+  "source": {
+    "file": "mg90s.step",
+    "sha256": "c64faca8389f1453e4b608b48a41d024fdddd9f31a3da0f5050048ba548b50d7",
+    "bytes": 137514
+  },
+  "bounds": {
+    "min": [
+      -2.2289438247680664,
+      2.8351504802703857,
+      0
+    ],
+    "max": [
+      30.171056747436523,
+      35.58515167236328,
+      12
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "mg90s.glb",
+    "lod": "mg90s.lod.glb",
+    "triangles": 736,
+    "lodTriangles": 495,
+    "colors": [
+      "#97a3da",
+      "#111212",
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

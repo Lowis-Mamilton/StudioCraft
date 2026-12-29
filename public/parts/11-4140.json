@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-4140",
+  "productCode": "11-4140",
+  "name": "M4 Button Head Screw - 40mm",
+  "units": "mm",
+  "source": {
+    "file": "11-4140.step",
+    "sha256": "4be59f0fa030681dfecc7c9d455900b8aa80f8a5180c9811950d78412218cd33",
+    "bytes": 1786392
+  },
+  "bounds": {
+    "min": [
+      -3.799999952316284,
+      -40,
+      -3.799999952316284
+    ],
+    "max": [
+      3.799999952316284,
+      2.200000047683716,
+      3.799999952316284
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4140.glb",
+    "lod": "11-4140.lod.glb",
+    "triangles": 113514,
+    "lodTriangles": 28378,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        -40,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 40,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

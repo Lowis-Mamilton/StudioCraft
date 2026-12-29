@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "11-6070_New",
+  "productCode": "11-6070-XXP",
+  "name": "MATRIX Quick Connector - 7mm",
+  "units": "mm",
+  "source": {
+    "file": "11-6070_New.STEP",
+    "sha256": "24487ddee2fc12021e4507163607e339fb974ad1c6b115cbd73beae41ecd42ee",
+    "bytes": 441586
+  },
+  "bounds": {
+    "min": [
+      -4,
+      -4,
+      -1.8962101936340332
+    ],
+    "max": [
+      4,
+      4,
+      9.800000190734863
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-6070_New.glb",
+    "lod": "11-6070_New.lod.glb",
+    "triangles": 6416,
+    "lodTriangles": 1866,
+    "colors": [
+      "#ffffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

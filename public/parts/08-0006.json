@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "id": "08-0006",
+  "productCode": "08-0006",
+  "name": "4mm Omni Flat Wheel Nut",
+  "units": "mm",
+  "source": {
+    "file": "08-0006.step",
+    "sha256": "99bbc27e3b060d772768a6cc985c5219d3d32ec35ae1164d45389dfb9dd2f0dc",
+    "bytes": 1087788
+  },
+  "bounds": {
+    "min": [
+      -15.988259315490723,
+      -2.901012763345534e-12,
+      -16
+    ],
+    "max": [
+      15.988259315490723,
+      2.4000000953674316,
+      16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0006.glb",
+    "lod": "08-0006.lod.glb",
+    "triangles": 6944,
+    "lodTriangles": 2200,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8.000000000000055,
+        2.400000000003906,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.400000000003906,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8,
+        2.4000000000039066,
+        8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4000000000039066,
+      "radius": 2
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -2.7755575615628914e-14,
+        2.4,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.0000000000000004
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        7.999999999999945,
+        2.4000000000039066,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4000000000039066,
+      "radius": 2
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        2.400000000003906,
+        8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.400000000003906,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

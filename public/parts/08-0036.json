@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "id": "08-0036",
+  "productCode": "08-0036",
+  "name": "4mm TT Shaft Adapter with M4 set screw",
+  "units": "mm",
+  "source": {
+    "file": "08-0036.STEP",
+    "sha256": "b2deea4b8c1298a0ce938d7aefc31b9211665fcbb920ec73262e097433e85246",
+    "bytes": 840904
+  },
+  "bounds": {
+    "min": [
+      0,
+      -5.993204116821289,
+      -6
+    ],
+    "max": [
+      17.299999237060547,
+      6,
+      6
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0036.glb",
+    "lod": "08-0036.lod.glb",
+    "triangles": 3294,
+    "lodTriangles": 1564,
+    "colors": [
+      "#c6c6c6"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        0,
+        0
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 7.999999999999999,
+      "radius": 2.05
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        4,
+        1.7511297809467332,
+        1.9189252455414283e-16
+      ],
+      "axis": [
+        0,
+        1,
+        1.0958212614624016e-16
+      ],
+      "length": 4.090086095325094,
+      "radius": 1.4999999999999996
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

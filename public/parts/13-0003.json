@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "13-0003",
+  "productCode": "13-0003",
+  "name": "Caster Wheel - 48mm",
+  "units": "mm",
+  "source": {
+    "file": "13-0003.STEP",
+    "sha256": "15757da0a9450e2283cc3da7b3c2c2b243cc452a315cffe7fce825ea2c1aae21",
+    "bytes": 284813
+  },
+  "bounds": {
+    "min": [
+      -7.5,
+      -23.98082733154297,
+      -23.98082733154297
+    ],
+    "max": [
+      7.5,
+      23.98082733154297,
+      23.98082733154297
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "13-0003.glb",
+    "lod": "13-0003.lod.glb",
+    "triangles": 4400,
+    "lodTriangles": 2538,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        7.499999999999999,
+        0,
+        0
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 15,
+      "radius": 2.1
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

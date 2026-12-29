@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "TT-TIRE_OR",
+  "productCode": "TT-TIRE_OR",
+  "name": "MATRIX TT Wheel (Off-Road)",
+  "units": "mm",
+  "source": {
+    "file": "TT-TIRE_OR.STEP",
+    "sha256": "cafcf0b148bf00e1e04c8b1417e02bbed51d9eb1a3d41349889872f6bba7fdf6",
+    "bytes": 5635362
+  },
+  "bounds": {
+    "min": [
+      -26.294939041137695,
+      -39.85542297363281,
+      -7.5489044189453125
+    ],
+    "max": [
+      3.7050600051879883,
+      25.242385864257812,
+      57.54890441894531
+    ]
+  },
+  "solids": 2,
+  "mesh": {
+    "glb": "TT-TIRE_OR.glb",
+    "lod": "TT-TIRE_OR.lod.glb",
+    "triangles": 23024,
+    "lodTriangles": 8782,
+    "colors": [
+      "#030303"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

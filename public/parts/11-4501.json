@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-4501",
+  "productCode": "11-4501",
+  "name": "M4 Hex Nut",
+  "units": "mm",
+  "source": {
+    "file": "11-4501.step",
+    "sha256": "841dbd343b17bc10202069607ca5c85d46115d20dfc151736d953e76c3b6a7d5",
+    "bytes": 209570
+  },
+  "bounds": {
+    "min": [
+      -3.810511827468872,
+      -1.6137824854645794e-13,
+      -3.299999952316284
+    ],
+    "max": [
+      3.810511827468872,
+      3,
+      3.299999952316284
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4501.glb",
+    "lod": "11-4501.lod.glb",
+    "triangles": 4356,
+    "lodTriangles": 1204,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

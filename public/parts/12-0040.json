@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "id": "12-0040",
+  "productCode": "12-0040",
+  "name": "M4 Gear - 40 Tooth",
+  "units": "mm",
+  "source": {
+    "file": "12-0040.step",
+    "sha256": "413dbcf9494e8e9cf721f4ade8f8d1d9a9a29ac3f8dbad60773c8d15d0afe4b2",
+    "bytes": 993904
+  },
+  "bounds": {
+    "min": [
+      -20.899999618530273,
+      -20.899761199951172,
+      -0.5
+    ],
+    "max": [
+      20.899761199951172,
+      20.899761199951172,
+      15.300000190734863
+    ]
+  },
+  "solids": 3,
+  "mesh": {
+    "glb": "12-0040.glb",
+    "lod": "12-0040.lod.glb",
+    "triangles": 4528,
+    "lodTriangles": 2910,
+    "colors": [
+      "#c6d0d8",
+      "#353535",
+      "#3e4343"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4.718076614230802e-15,
+        0,
+        15.299999999999997
+      ],
+      "axis": [
+        -1.22464679914735e-16,
+        0,
+        -1
+      ],
+      "length": 15.799999999999997,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        5.849999999999998,
+        10.299999999999999
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4.349999999999998,
+      "radius": 1.4999999999999996
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "m3-nut",
+  "productCode": null,
+  "name": "m3 nut",
+  "units": "mm",
+  "source": {
+    "file": "m3 nut.step",
+    "sha256": "fde887e67faeeefcb17652838e42d846c5fa7ed3f63e424280fd496a040989fd",
+    "bytes": 291207
+  },
+  "bounds": {
+    "min": [
+      -4.271355628967285,
+      -3.375,
+      -5.405378361166176e-14
+    ],
+    "max": [
+      1.9330871105194092,
+      2.0250000953674316,
+      2.4000000953674316
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "m3-nut.glb",
+    "lod": "m3-nut.lod.glb",
+    "triangles": 6512,
+    "lodTriangles": 1628,
+    "colors": [
+      "#60574e"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -1.1691342951089905,
+        -0.6749999999999994,
+        2.4
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 2.4,
+      "radius": 1.4999999999999998
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

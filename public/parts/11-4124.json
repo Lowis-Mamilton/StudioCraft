@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-4124",
+  "productCode": "11-4124",
+  "name": "M4 Button Head Screw - 24mm",
+  "units": "mm",
+  "source": {
+    "file": "11-4124.STEP",
+    "sha256": "098b745013f290312ad7254cbf294b38c5a14495de32bc0b7f2a8d7026acf859",
+    "bytes": 1142231
+  },
+  "bounds": {
+    "min": [
+      -3.799999952316284,
+      -24,
+      -3.799999952316284
+    ],
+    "max": [
+      3.799999952316284,
+      2.200000047683716,
+      3.799999952316284
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4124.glb",
+    "lod": "11-4124.lod.glb",
+    "triangles": 50866,
+    "lodTriangles": 12716,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        -24.00000000329058,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 24.00000000329058,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

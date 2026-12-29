@@ -1,0 +1,163 @@
+{
+  "formatVersion": 1,
+  "id": "02-0007",
+  "productCode": "02-0007",
+  "name": "Flat Beam - 7 Hole",
+  "units": "mm",
+  "source": {
+    "file": "02-0007.STEP",
+    "sha256": "57a34240775a61ddf6d17a766b93353a281c9f0a3521d6a3dfa702a691933c19",
+    "bytes": 73437
+  },
+  "bounds": {
+    "min": [
+      -4.838693618774414,
+      0,
+      -4.849999904632568
+    ],
+    "max": [
+      52.83869171142578,
+      1.600000023841858,
+      4.849999904632568
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "02-0007.glb",
+    "lod": "02-0007.lod.glb",
+    "triangles": 1112,
+    "lodTriangles": 400,
+    "colors": [
+      "#c8d2d8"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        24,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        32,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000004
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        40,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.0999999999999974
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000004
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

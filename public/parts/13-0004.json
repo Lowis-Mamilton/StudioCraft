@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "13-0004",
+  "productCode": "13-0004",
+  "name": "Spacer - 8mm",
+  "units": "mm",
+  "source": {
+    "file": "13-0004.step",
+    "sha256": "0ab99f6bb958869ba1c7271a2028482f3e0add2d39eb9cddcb6489e5d1ea6a4f",
+    "bytes": 14636
+  },
+  "bounds": {
+    "min": [
+      -6,
+      0,
+      -6
+    ],
+    "max": [
+      6,
+      8,
+      6
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "13-0004.glb",
+    "lod": "13-0004.lod.glb",
+    "triangles": 480,
+    "lodTriangles": 324,
+    "colors": [
+      "#000037"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        8,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8,
+      "radius": 2.0500000000000003
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

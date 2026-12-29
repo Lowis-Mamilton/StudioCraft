@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "id": "13-0008",
+  "productCode": "13-0008",
+  "name": "Single Omni Wheel-94mm (1pcs)",
+  "units": "mm",
+  "source": {
+    "file": "13-0008.STEP",
+    "sha256": "cf4b5e6315a6c000de0bdf2b831efbbe0a179aac8b7b287852b3576196fbec4a",
+    "bytes": 298152
+  },
+  "bounds": {
+    "min": [
+      -14.421615600585938,
+      -40.70950698852539,
+      -1.7307761907577515
+    ],
+    "max": [
+      3.5783843994140625,
+      52.71430206298828,
+      90.73082733154297
+    ]
+  },
+  "solids": 7,
+  "mesh": {
+    "glb": "13-0008.glb",
+    "lod": "13-0008.lod.glb",
+    "triangles": 15976,
+    "lodTriangles": 3994,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -14.171615645566435,
+        -5.309915747937002,
+        44.50002500000007
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 17.5,
+      "radius": 2.0500000000000003
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -14.171615645566435,
+        6.00379275104762,
+        55.81373349898499
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 17.5,
+      "radius": 2.05
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -14.171615645566435,
+        6.003792751047853,
+        33.18631650101541
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 17.5,
+      "radius": 2.05
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -14.171615645566435,
+        17.317501250032475,
+        44.50002500000031
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 17.5,
+      "radius": 2.0500000000000003
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "id": "MMRC-MG90S",
+  "productCode": "MMRC-MG90S",
+  "name": "MATRIX Micro Servo with metal gear box",
+  "units": "mm",
+  "source": {
+    "file": "MMRC-MG90S.STEP",
+    "sha256": "15d7d75e54c52e32af286f630ed78e68fff37c4befdd7fe13d2f04772c154ddb",
+    "bytes": 138062
+  },
+  "bounds": {
+    "min": [
+      -2.2289438247680664,
+      2.8351504802703857,
+      0
+    ],
+    "max": [
+      30.171056747436523,
+      35.58515167236328,
+      12
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "MMRC-MG90S.glb",
+    "lod": "MMRC-MG90S.lod.glb",
+    "triangles": 736,
+    "lodTriangles": 479,
+    "colors": [
+      "#111212",
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "id": "25-1X480-1",
+  "productCode": null,
+  "name": "25-1X480-1",
+  "units": "mm",
+  "source": {
+    "file": "25-1X480-1.STEP",
+    "sha256": "470080c2872d099c1351600a690ad23668cfbb6ca03bddec6c8ad2dad947e55b",
+    "bytes": 107286
+  },
+  "bounds": {
+    "min": [
+      -2.946213722229004,
+      -0.800000011920929,
+      -2.950000047683716
+    ],
+    "max": [
+      9.29621410369873,
+      3.9000000953674316,
+      2.950000047683716
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "25-1X480-1.glb",
+    "lod": "25-1X480-1.lod.glb",
+    "triangles": 1592,
+    "lodTriangles": 744,
+    "colors": [
+      "#000000"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d6",
+      "position": [
+        0,
+        3.9,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 0.7999999999999998,
+      "radius": 2.95
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "shaft_d6",
+      "position": [
+        6.35,
+        -0.8,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.8,
+      "radius": 2.95
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "shaft_d6",
+      "position": [
+        6.35,
+        3.9,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 0.7999999999999998,
+      "radius": 2.95
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

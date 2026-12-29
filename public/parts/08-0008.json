@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "id": "08-0008",
+  "productCode": "08-0008",
+  "name": "6mm hub with M4 set screw",
+  "units": "mm",
+  "source": {
+    "file": "08-0008.step",
+    "sha256": "4941a96b70b21f04a84148bd8beb2db9f6d26be3303dfdb5c7688da7436130bc",
+    "bytes": 3683594
+  },
+  "bounds": {
+    "min": [
+      -10.5,
+      -9.364624960900292e-13,
+      -10.5
+    ],
+    "max": [
+      10.5,
+      8.800000190734863,
+      10.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0008.glb",
+    "lod": "08-0008.lod.glb",
+    "triangles": 20062,
+    "lodTriangles": 7368,
+    "colors": [
+      "#555555"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -5.656854249492351,
+        7,
+        -5.656854249492332
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7.000000000000936,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -5.656854249492233,
+        7,
+        5.656854249492411
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7.000000000000936,
+      "radius": 2
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        3.5,
+        2.7969434226779755
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 7.703056577322027,
+      "radius": 2
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        5.656854249492429,
+        7,
+        -5.65685424949245
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7.000000000000936,
+      "radius": 2
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        5.6568542494925484,
+        7.000000000000001,
+        5.656854249492292
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7.000000000000937,
+      "radius": 2
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        8.8,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8.8,
+      "radius": 3.05
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

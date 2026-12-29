@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "id": "4mm-hub",
+  "productCode": null,
+  "name": "4mm hub",
+  "units": "mm",
+  "source": {
+    "file": "4mm hub.step",
+    "sha256": "63596d90136d7a59c1750c246270517c4984ff07cc7f2a31050f547486f1c636",
+    "bytes": 43030
+  },
+  "bounds": {
+    "min": [
+      0,
+      -15.488625526428223,
+      -15.5
+    ],
+    "max": [
+      8.800000190734863,
+      15.488625526428223,
+      15.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "4mm-hub.glb",
+    "lod": "4mm-hub.lod.glb",
+    "triangles": 1168,
+    "lodTriangles": 562,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        2.4,
+        -8.000000000000112,
+        7.999999999999834
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        2.4,
+        -8,
+        -8.000000000000169
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        2.4,
+        7.999999999999889,
+        8
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        2.4,
+        8,
+        -8
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8.8,
+        0,
+        0
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 8.8,
+      "radius": 2.1
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

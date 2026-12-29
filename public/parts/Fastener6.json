@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "Fastener6",
+  "productCode": null,
+  "name": "Fastener6",
+  "units": "mm",
+  "source": {
+    "file": "Fastener6.step",
+    "sha256": "d2729891b9fd6ebc341e34814d7af151719bc3fb599b7d38e8c2e28a90c8530a",
+    "bytes": 131942
+  },
+  "bounds": {
+    "min": [
+      -2.245966911315918,
+      -4.699999809265137,
+      -2.75
+    ],
+    "max": [
+      3.245966911315918,
+      8.300000190734863,
+      2.75
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Fastener6.glb",
+    "lod": "Fastener6.lod.glb",
+    "triangles": 3988,
+    "lodTriangles": 996,
+    "colors": [
+      "#0c0c0c"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

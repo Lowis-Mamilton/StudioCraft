@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-4402",
+  "productCode": "11-4402",
+  "name": "M4 Nylon Washer",
+  "units": "mm",
+  "source": {
+    "file": "11-4402.step",
+    "sha256": "c20e24524b5f290d9e4e5191461a11c8aaf2e08c925fd3f03c9cf3c2b8cbcf7a",
+    "bytes": 15931
+  },
+  "bounds": {
+    "min": [
+      -0.20000000298023224,
+      -3.4976649284362793,
+      -3.5
+    ],
+    "max": [
+      0,
+      3.4976649284362793,
+      3.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4402.glb",
+    "lod": "11-4402.lod.glb",
+    "triangles": 608,
+    "lodTriangles": 272,
+    "colors": [
+      "#caffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 0.20000000000000018,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-6080",
+  "productCode": "10-6080",
+  "name": "6mm D Shaft - 80mm",
+  "units": "mm",
+  "source": {
+    "file": "10-6080.STEP",
+    "sha256": "968086751775e4693da03b58af10c380c6280ddc9eab3f8cf29ed7bb8fd7fdc0",
+    "bytes": 19955
+  },
+  "bounds": {
+    "min": [
+      -2.999046802520752,
+      0,
+      -2.200000047683716
+    ],
+    "max": [
+      2.999046802520752,
+      80,
+      3
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-6080.glb",
+    "lod": "10-6080.lod.glb",
+    "triangles": 194,
+    "lodTriangles": 80,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d6",
+      "position": [
+        0,
+        79.79999999999998,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 79.59999999999997,
+      "radius": 3
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

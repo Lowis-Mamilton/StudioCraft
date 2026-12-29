@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-3204",
+  "productCode": "11-3204",
+  "name": "M3 Flat Point set screw - 4.5mm",
+  "units": "mm",
+  "source": {
+    "file": "11-3204.STEP",
+    "sha256": "c8b25a6f8b0f5b6835e69fc84d2112ab5210478331f3f991d07cc01ad61d833e",
+    "bytes": 352826
+  },
+  "bounds": {
+    "min": [
+      -1.5,
+      4,
+      -1.5
+    ],
+    "max": [
+      1.499404788017273,
+      8.5,
+      1.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-3204.glb",
+    "lod": "11-3204.lod.glb",
+    "triangles": 6574,
+    "lodTriangles": 2294,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        8.32679491924311,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4.02679491924311,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

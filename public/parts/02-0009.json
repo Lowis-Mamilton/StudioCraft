@@ -1,0 +1,197 @@
+{
+  "formatVersion": 1,
+  "id": "02-0009",
+  "productCode": "02-0009",
+  "name": "Flat Beam - 9 Hole",
+  "units": "mm",
+  "source": {
+    "file": "02-0009.step",
+    "sha256": "a8c295704ce0c852dea747065dbe48c6d0c0a818a73c3966900de05c3a88893a",
+    "bytes": 63271
+  },
+  "bounds": {
+    "min": [
+      -4.836438179016113,
+      0,
+      -4.849999904632568
+    ],
+    "max": [
+      68.83644104003906,
+      1.600000023841858,
+      4.849999904632568
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "02-0009.glb",
+    "lod": "02-0009.lod.glb",
+    "triangles": 1216,
+    "lodTriangles": 412,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        24,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        32,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.0999999999999974
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        40,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.0999999999999974
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.0999999999999974
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        56,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.0999999999999974
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        64,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.100000000000004
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

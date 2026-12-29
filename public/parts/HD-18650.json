@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "id": "HD-18650",
+  "productCode": "18650-HD",
+  "name": "18650 Battery Box",
+  "units": "mm",
+  "source": {
+    "file": "HD-18650.STEP",
+    "sha256": "ee6e0d76d6ee1a15faf8b41675134d59659f74e73d96c578842f9bb39517eedf",
+    "bytes": 1261879
+  },
+  "bounds": {
+    "min": [
+      -45.099998474121094,
+      0,
+      -21
+    ],
+    "max": [
+      45.70000076293945,
+      22,
+      21
+    ]
+  },
+  "solids": 9,
+  "mesh": {
+    "glb": "HD-18650.glb",
+    "lod": "HD-18650.lod.glb",
+    "triangles": 20672,
+    "lodTriangles": 5168,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -25.5,
+        0,
+        -12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.29999999999999594,
+      "radius": 2.149999999999999
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -25.5,
+        0,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.29999999999997995,
+      "radius": 2.149999999999999
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        14.5,
+        0,
+        -12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.29999999999999594,
+      "radius": 2.149999999999999
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        14.5,
+        0,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.29999999999997995,
+      "radius": 2.149999999999999
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        29.7,
+        17.8,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 16.6,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

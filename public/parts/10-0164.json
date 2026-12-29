@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-0164",
+  "productCode": "10-0164",
+  "name": "4mm D Shaft - 164mm",
+  "units": "mm",
+  "source": {
+    "file": "10-0164.step",
+    "sha256": "bcaa61e7a04f3bc3a74d5b2d35ec54f16a8911001a6b98c874d593f58fc3bf3e",
+    "bytes": 31194
+  },
+  "bounds": {
+    "min": [
+      -2,
+      -1.9854177236557007,
+      4.3960245166285716e-11
+    ],
+    "max": [
+      2,
+      1.5,
+      164
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-0164.glb",
+    "lod": "10-0164.lod.glb",
+    "triangles": 172,
+    "lodTriangles": 48,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d4",
+      "position": [
+        0,
+        0,
+        163.8000000000001
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 163.60000000000008,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

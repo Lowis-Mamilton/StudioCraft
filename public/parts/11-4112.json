@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-4112",
+  "productCode": "11-4112",
+  "name": "M4 Button Head Screw - 12mm",
+  "units": "mm",
+  "source": {
+    "file": "11-4112.STEP",
+    "sha256": "5baf54c50b54cf09947780ffb3d0e1b912c90e43390b76d19661e279c504c436",
+    "bytes": 766842
+  },
+  "bounds": {
+    "min": [
+      -3.585880756378174,
+      3.9991025924682617,
+      -3.585880756378174
+    ],
+    "max": [
+      3.585880756378174,
+      18,
+      3.585880756378174
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4112.glb",
+    "lod": "11-4112.lod.glb",
+    "triangles": 10616,
+    "lodTriangles": 3510,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        16.00024614174875,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 12.001143547892264,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

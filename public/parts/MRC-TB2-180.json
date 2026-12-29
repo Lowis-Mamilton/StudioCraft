@@ -1,0 +1,402 @@
+{
+  "formatVersion": 1,
+  "id": "MRC-TB2-180",
+  "productCode": null,
+  "name": "MRC-TB2-180",
+  "units": "mm",
+  "source": {
+    "file": "MRC-TB2-180.STEP",
+    "sha256": "ef3f299cb7cd3fd754e89ca620ceaf1fa51f9ad69437b9eac653fb4127ce028d",
+    "bytes": 1369063
+  },
+  "bounds": {
+    "min": [
+      -20,
+      0,
+      -12
+    ],
+    "max": [
+      20,
+      40,
+      12
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "MRC-TB2-180.glb",
+    "lod": "MRC-TB2-180.lod.glb",
+    "triangles": 14168,
+    "lodTriangles": 6450,
+    "colors": [
+      "#0037ff",
+      "#ffffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        -16.000000000000004,
+        0.5,
+        1.5407439555097887e-30
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 7,
+      "radius": 2.4999999999999987
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        -16.000000000000004,
+        39.5,
+        1.5407439555097887e-30
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7,
+      "radius": 2.4999999999999987
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        0,
+        0.5,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 7,
+      "radius": 2.5
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        0,
+        39.5,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7,
+      "radius": 2.5
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        8,
+        0.5,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 7,
+      "radius": 2.5
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        8,
+        39.5,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7,
+      "radius": 2.5
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        -16.000000000000004,
+        0.5,
+        1.5407439555097887e-30
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.199999999999998
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        -16.000000000000004,
+        7.5,
+        1.5407439555097887e-30
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.199999999999998
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        -16.000000000000004,
+        32.5,
+        1.5407439555097887e-30
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.199999999999998
+    },
+    {
+      "id": "c10",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        -16.000000000000004,
+        39.5,
+        1.5407439555097887e-30
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.199999999999998
+    },
+    {
+      "id": "c11",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        -8.000000000000004,
+        8,
+        7.703719777548943e-31
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8,
+      "radius": 3.2
+    },
+    {
+      "id": "c12",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        -8.000000000000004,
+        32,
+        7.703719777548943e-31
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 8,
+      "radius": 3.2
+    },
+    {
+      "id": "c13",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        -8,
+        39.5,
+        -8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.1999999999999997
+    },
+    {
+      "id": "c14",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        0.5,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.2
+    },
+    {
+      "id": "c15",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        7.5,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.2
+    },
+    {
+      "id": "c16",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        32.5,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.2
+    },
+    {
+      "id": "c17",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        39.5,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.2
+    },
+    {
+      "id": "c18",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        8,
+        0.5,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.2
+    },
+    {
+      "id": "c19",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        8,
+        7.5,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.2
+    },
+    {
+      "id": "c20",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        8,
+        32.5,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.2
+    },
+    {
+      "id": "c21",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        8,
+        39.5,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 0.5,
+      "radius": 3.2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

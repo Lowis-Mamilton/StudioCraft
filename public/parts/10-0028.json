@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-0028",
+  "productCode": "10-0028",
+  "name": "4mm D Shaft - 28mm",
+  "units": "mm",
+  "source": {
+    "file": "10-0028.step",
+    "sha256": "70930ba6295c8e1b900e69dd81fe5b679c21b3150bcfed4409f544d5fbccca28",
+    "bytes": 31200
+  },
+  "bounds": {
+    "min": [
+      -2,
+      -1.9944076538085938,
+      4.396020353292229e-11
+    ],
+    "max": [
+      2,
+      1.5,
+      28
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-0028.glb",
+    "lod": "10-0028.lod.glb",
+    "triangles": 256,
+    "lodTriangles": 108,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d4",
+      "position": [
+        0,
+        0,
+        27.799999999999997
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 27.599999999999998,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

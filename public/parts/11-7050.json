@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "id": "11-7050",
+  "productCode": "11-7050",
+  "name": "MATRIX Quick Connector - TB Link",
+  "units": "mm",
+  "source": {
+    "file": "11-7050.STEP",
+    "sha256": "37d335de761dfc095d1f52cc462ef421468cc0a5e1a634b993256176237d86d5",
+    "bytes": 357483
+  },
+  "bounds": {
+    "min": [
+      -4.6786417961120605,
+      -4.036649703979492,
+      1.0743484497070312
+    ],
+    "max": [
+      1.1204499006271362,
+      1.7624424695968628,
+      18.116697311401367
+    ]
+  },
+  "solids": 2,
+  "mesh": {
+    "glb": "11-7050.glb",
+    "lod": "11-7050.lod.glb",
+    "triangles": 9932,
+    "lodTriangles": 3788,
+    "colors": [
+      "#0c0c0c",
+      "#c6c6c6"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

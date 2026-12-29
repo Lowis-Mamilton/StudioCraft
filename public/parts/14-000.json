@@ -1,0 +1,234 @@
+{
+  "formatVersion": 1,
+  "id": "14-000",
+  "productCode": null,
+  "name": "14-000",
+  "units": "mm",
+  "source": {
+    "file": "14-000.step",
+    "sha256": "967ea7b5d1b415eb6fbf10498607c40dec0208980b429d0609aaa322f379d261",
+    "bytes": 407290
+  },
+  "bounds": {
+    "min": [
+      9.75,
+      0,
+      -96.25
+    ],
+    "max": [
+      96.25,
+      29,
+      9.75
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "14-000.glb",
+    "lod": "14-000.lod.glb",
+    "triangles": 2832,
+    "lodTriangles": 1365,
+    "colors": [
+      "#98a4dc",
+      "#0d1950",
+      "#ff0000",
+      "#0d0d0d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        20.999999999999826,
+        3,
+        -91.24999999999977
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.3999999999999995
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        21.000000000000824,
+        3,
+        4.7500000000002265
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.4000000000000044
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        36.99999999999982,
+        3,
+        -91.25
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.3999999999999995
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        37.000000000000824,
+        3,
+        4.750000000000004
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.400000000000003
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        52.99999999999982,
+        3,
+        -91.25000000000021
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.3999999999999995
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        53.00000000000083,
+        3,
+        4.749999999999782
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.400000000000003
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        68.99999999999983,
+        3,
+        -91.25000000000044
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.3999999999999995
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        69.00000000000084,
+        3,
+        4.74999999999956
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.4000000000000044
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        84.99999999999983,
+        3,
+        -91.25000000000067
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.3999999999999995
+    },
+    {
+      "id": "c10",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        85.00000000000082,
+        3,
+        4.749999999999338
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.4000000000000044
+    },
+    {
+      "id": "c11",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        63.74999999999997,
+        20.999999999999996,
+        -51.499999999999986
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2.0000000000000036,
+      "radius": 3.0000000000000098
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

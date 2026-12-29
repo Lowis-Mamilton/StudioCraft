@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "id": "Slide-Rail",
+  "productCode": null,
+  "name": "Slide Rail",
+  "units": "mm",
+  "source": {
+    "file": "Slide Rail.step",
+    "sha256": "952a54b138d26c679319d8988cf96377a9b05328b212a29c46eca71784548299",
+    "bytes": 384424
+  },
+  "bounds": {
+    "min": [
+      0,
+      -2.710505431213761e-17,
+      0
+    ],
+    "max": [
+      12,
+      24,
+      11.100000381469727
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Slide-Rail.glb",
+    "lod": "Slide-Rail.lod.glb",
+    "triangles": 3376,
+    "lodTriangles": 843,
+    "colors": [
+      "#002867"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4,
+        4,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 3,
+      "radius": 2.1
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4,
+        12,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 3,
+      "radius": 2.1
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4,
+        20,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 3,
+      "radius": 2.1
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

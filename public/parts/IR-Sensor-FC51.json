@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "id": "IR-Sensor-FC51",
+  "productCode": null,
+  "name": "IR Sensor (FC51)",
+  "units": "mm",
+  "source": {
+    "file": "IR Sensor (FC51).step",
+    "sha256": "66fb2b781f8504d83aace3bb37044df49adb65bfa3318a4637688c823bedf226",
+    "bytes": 1612440
+  },
+  "bounds": {
+    "min": [
+      -7.111999988555908,
+      -20.31999969482422,
+      -2.0320000648498535
+    ],
+    "max": [
+      7.111999988555908,
+      26.288999557495117,
+      5.5879998207092285
+    ]
+  },
+  "solids": 3,
+  "mesh": {
+    "glb": "IR-Sensor-FC51.glb",
+    "lod": "IR-Sensor-FC51.lod.glb",
+    "triangles": 4068,
+    "lodTriangles": 2040,
+    "colors": [
+      "#97a3da",
+      "#ffffff",
+      "#121212",
+      "#1451ff",
+      "#6d543d",
+      "#0d0d0d",
+      "#ff9d36",
+      "#330c00",
+      "#98a4dc"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        8.673617379884035e-16,
+        -8.508999999999997,
+        -0.7620000000000002
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 1.5240000000000005,
+      "radius": 1.5239999999999998
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-6300",
+  "productCode": "10-6300",
+  "name": "6mm D Shaft - 300mm",
+  "units": "mm",
+  "source": {
+    "file": "10-6300.STEP",
+    "sha256": "655067f07148ca846228465cd9a72b425ac7af51059ec52978719a1b4481a900",
+    "bytes": 19953
+  },
+  "bounds": {
+    "min": [
+      -2.9834747314453125,
+      0,
+      -2.200000047683716
+    ],
+    "max": [
+      2.9834747314453125,
+      300,
+      3
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-6300.glb",
+    "lod": "10-6300.lod.glb",
+    "triangles": 162,
+    "lodTriangles": 42,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d6",
+      "position": [
+        0,
+        299.80000000000007,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 299.6,
+      "radius": 3
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

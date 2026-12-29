@@ -1,0 +1,231 @@
+{
+  "formatVersion": 1,
+  "id": "07-0008-L",
+  "productCode": "07-0008",
+  "name": "TT motor shared bracket (set of left and right) with M3 screw (07-0008 L)",
+  "units": "mm",
+  "source": {
+    "file": "07-0008 L.STEP",
+    "sha256": "74d8d8a6bb76728d308dee9f1249f07f9fe7638d2a4165736c505d0fd3996a23",
+    "bytes": 107573
+  },
+  "bounds": {
+    "min": [
+      -3.25,
+      -1,
+      0
+    ],
+    "max": [
+      44.75,
+      29,
+      14
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "07-0008-L.glb",
+    "lod": "07-0008-L.lod.glb",
+    "triangles": 1676,
+    "lodTriangles": 790,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4.75,
+        27.400000000000006,
+        8.00000000000017
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.5999999999999943,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        12.75,
+        27.400000000000006,
+        8.00000000000011
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.5999999999999943,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        20.75,
+        27.400000000000006,
+        8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.5999999999999943,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        28.75,
+        27.400000000000006,
+        8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.5999999999999943,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        36.75,
+        27.400000000000006,
+        8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.5999999999999943,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        10.5,
+        3,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999994
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        10.5,
+        23,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999994
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        32.75,
+        4.25,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999994
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        32.75,
+        21.75,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999994
+    },
+    {
+      "id": "c10",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        40.5,
+        3,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5500000000000027
+    },
+    {
+      "id": "c11",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        40.5,
+        23,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5500000000000027
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

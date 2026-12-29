@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-0036",
+  "productCode": null,
+  "name": "10-0036",
+  "units": "mm",
+  "source": {
+    "file": "10-0036.step",
+    "sha256": "7f79d28dca509866714cd1116a41452bd56237442779d5faef68db518f22f72d",
+    "bytes": 31188
+  },
+  "bounds": {
+    "min": [
+      -2,
+      -1.9931689500808716,
+      4.396020353292229e-11
+    ],
+    "max": [
+      2,
+      1.5,
+      36
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-0036.glb",
+    "lod": "10-0036.lod.glb",
+    "triangles": 232,
+    "lodTriangles": 92,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d4",
+      "position": [
+        0,
+        0,
+        35.79999999999999
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 35.599999999999994,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

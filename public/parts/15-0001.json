@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "15-0001",
+  "productCode": "15-0001",
+  "name": "MATRIX Quick Connector Staple",
+  "units": "mm",
+  "source": {
+    "file": "15-0001.STEP",
+    "sha256": "eaa7c97c6c80a4c2bdd65d6249fb0885567f71983963eba3dd88b3a238985739",
+    "bytes": 970427
+  },
+  "bounds": {
+    "min": [
+      -4.8962202072143555,
+      -2.9376182556152344,
+      -46.121437072753906
+    ],
+    "max": [
+      4.8948140144348145,
+      6.143157958984375,
+      89.99938201904297
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "15-0001.glb",
+    "lod": "15-0001.lod.glb",
+    "triangles": 5092,
+    "lodTriangles": 1272,
+    "colors": [
+      "#002aa4"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

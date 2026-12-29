@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "id": "07-0006",
+  "productCode": "07-0006",
+  "name": "Servo Horn Wheel Brace - Short",
+  "units": "mm",
+  "source": {
+    "file": "07-0006 .step",
+    "sha256": "106a121e8a861991cfa9b28b8c5cb34de761bbba54f0dfad3bd0d0b390161137",
+    "bytes": 37619
+  },
+  "bounds": {
+    "min": [
+      -82.77069091796875,
+      0,
+      -15.764084815979004
+    ],
+    "max": [
+      -42.7801628112793,
+      9.600000381469727,
+      -7.764085292816162
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "07-0006.glb",
+    "lod": "07-0006.lod.glb",
+    "triangles": 504,
+    "lodTriangles": 244,
+    "colors": [
+      "#c8d2d8"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -78.77069294873418,
+        4.8,
+        -9.364085100718786
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.1000000000000045
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -46.77069294873418,
+        4.8,
+        -15.764085100718788
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.099999999999998
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

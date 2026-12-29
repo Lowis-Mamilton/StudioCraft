@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-4108",
+  "productCode": "11-4108",
+  "name": "M4 Button Head Screw - 8mm",
+  "units": "mm",
+  "source": {
+    "file": "11-4108.step",
+    "sha256": "c1eda3d298ca2258f61a5bf6829bf3c2573d72c9724409f5b869dc972c1ec8e6",
+    "bytes": 646226
+  },
+  "bounds": {
+    "min": [
+      -3.585880756378174,
+      -1.4134829103614605e-13,
+      -3.585880756378174
+    ],
+    "max": [
+      3.585880756378174,
+      10,
+      3.585880756378174
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4108.glb",
+    "lod": "11-4108.lod.glb",
+    "triangles": 12562,
+    "lodTriangles": 3228,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        8.000000000009281,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8.000000000009281,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

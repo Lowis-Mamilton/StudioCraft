@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "11-6050_New",
+  "productCode": "11-6050-XXP",
+  "name": "MATRIX Quick Connector - 5mm",
+  "units": "mm",
+  "source": {
+    "file": "11-6050_New.STEP",
+    "sha256": "4829c60716b11c3e2768b9115e8daf0d2802f773054c63b3440f5cd4b0a9e743",
+    "bytes": 740218
+  },
+  "bounds": {
+    "min": [
+      -4,
+      -3.995469331741333,
+      -1.9261469841003418
+    ],
+    "max": [
+      4,
+      3.995469331741333,
+      8.00000286102295
+    ]
+  },
+  "solids": 5,
+  "mesh": {
+    "glb": "11-6050_New.glb",
+    "lod": "11-6050_New.lod.glb",
+    "triangles": 8044,
+    "lodTriangles": 2511,
+    "colors": [
+      "#b3b3b3"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

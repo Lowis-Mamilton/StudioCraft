@@ -1,0 +1,265 @@
+{
+  "formatVersion": 1,
+  "id": "13-0002",
+  "productCode": "R2-13-0002",
+  "name": "Servo Horn Wheel",
+  "units": "mm",
+  "source": {
+    "file": "13-0002.step",
+    "sha256": "571c1606a449fcc2155e22df26ff756d70e9e604b769ecd205fb07d04205814a",
+    "bytes": 96204
+  },
+  "bounds": {
+    "min": [
+      -23.482755661010742,
+      -7.5,
+      -23.5
+    ],
+    "max": [
+      23.482755661010742,
+      3.200000047683716,
+      23.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "13-0002.glb",
+    "lod": "13-0002.lod.glb",
+    "triangles": 2112,
+    "lodTriangles": 1022,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -16,
+        3.2,
+        -7.99999999999978
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -16,
+        3.2,
+        2.220446049250315e-13
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.1
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -16,
+        3.2,
+        8.00000000000022
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8,
+        3.2,
+        -16
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -7.999999999999719,
+        3.2,
+        16
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -5.5511151231257795e-14,
+        3.2,
+        -16
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        2.81025203108243e-13,
+        3.2,
+        16
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        3.2,
+        -16
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8.000000000000279,
+        3.2,
+        16
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c10",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        3.2,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c11",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        3.2,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.1
+    },
+    {
+      "id": "c12",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        3.2,
+        8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.2,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c13",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        -4,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.1999999999999993,
+      "radius": 1.6
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

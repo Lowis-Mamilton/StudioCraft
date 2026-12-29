@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "id": "25-1X480-2",
+  "productCode": null,
+  "name": "25-1X480-2",
+  "units": "mm",
+  "source": {
+    "file": "25-1X480-2.STEP",
+    "sha256": "cded96a9de3cd3e6d42c0bbe002c87f4182b3477835471dad6669cdfbde7f0fd",
+    "bytes": 128493
+  },
+  "bounds": {
+    "min": [
+      -2.5250000953674316,
+      -3.9000000953674316,
+      -2.5250000953674316
+    ],
+    "max": [
+      8.875,
+      3.9000000953674316,
+      2.5250000953674316
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "25-1X480-2.glb",
+    "lod": "25-1X480-2.lod.glb",
+    "triangles": 2240,
+    "lodTriangles": 1167,
+    "colors": [
+      "#908880",
+      "#000000"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

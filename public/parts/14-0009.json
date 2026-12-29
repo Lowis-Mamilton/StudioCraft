@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "id": "14-0009",
+  "productCode": "14-0009",
+  "name": "MATRIX 9V DC HT Motor",
+  "units": "mm",
+  "source": {
+    "file": "14-0009.step",
+    "sha256": "72e4eb6907147ad13473a8f56dc10f19f851c712f21f89ff01b999a6b1e46659",
+    "bytes": 146289
+  },
+  "bounds": {
+    "min": [
+      -15.5,
+      -83.5,
+      -15.5
+    ],
+    "max": [
+      15.5,
+      25.5,
+      15.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "14-0009.glb",
+    "lod": "14-0009.lod.glb",
+    "triangles": 2952,
+    "lodTriangles": 1920,
+    "colors": [
+      "#020202",
+      "#0c23ca",
+      "#c8c8c8",
+      "#555555"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -13,
+        -4.500000000000001,
+        2.3880612583373275e-15
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 10,
+      "radius": 1.6000000000000019
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        -4.500000000000001,
+        -13
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 10,
+      "radius": 1.6000000000000008
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        1.5178830414797062e-15,
+        -4.500000000000001,
+        13
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 10,
+      "radius": 1.6000000000000008
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        13,
+        -4.500000000000001,
+        -8.673617379884035e-16
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 10,
+      "radius": 1.6
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        25.500000000000004,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 17.000000000000004,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

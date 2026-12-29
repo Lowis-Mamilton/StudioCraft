@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "id": "2GT-36T",
+  "productCode": "2GT-36T",
+  "name": "2GT Synchronous Wheel - 36 Tooth",
+  "units": "mm",
+  "source": {
+    "file": "2GT-36T.STEP",
+    "sha256": "a1c905b2bf27e38d37d0f4326acf3ccffd219379eb7aee31748f9198ac054816",
+    "bytes": 1221096
+  },
+  "bounds": {
+    "min": [
+      0,
+      -13.923178672790527,
+      -13.923178672790527
+    ],
+    "max": [
+      17.5,
+      13.923178672790527,
+      13.923178672790527
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "2GT-36T.glb",
+    "lod": "2GT-36T.lod.glb",
+    "triangles": 6718,
+    "lodTriangles": 2828,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        5,
+        0,
+        9.718700090526195
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 5.718700090526195,
+      "radius": 2.0000000000000004
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        5,
+        9.718700090526195,
+        1.0179798001165585e-13
+      ],
+      "axis": [
+        0,
+        -1,
+        -1.04744440165294e-14
+      ],
+      "length": 5.718700090526195,
+      "radius": 2.0000000000000004
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

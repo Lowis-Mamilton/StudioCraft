@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-3106",
+  "productCode": "11-3106",
+  "name": "M3 Button Head Screw - 6mm",
+  "units": "mm",
+  "source": {
+    "file": "11-3106.step",
+    "sha256": "46945419e5ea3f6ff3a0fd105e393bdcc327532b51bd3b9b81935dc351990ec2",
+    "bytes": 420996
+  },
+  "bounds": {
+    "min": [
+      -2.6992502212524414,
+      -1.2541478137039971e-14,
+      -2.702719211578369
+    ],
+    "max": [
+      2.6992502212524414,
+      7.550000190734863,
+      2.702719211578369
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-3106.glb",
+    "lod": "11-3106.lod.glb",
+    "triangles": 12176,
+    "lodTriangles": 3150,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        6.0000000000000036,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 6.0000000000000036,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

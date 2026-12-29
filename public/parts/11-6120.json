@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-6120",
+  "productCode": "11-6120",
+  "name": "MATRIX Quick Connector - 12mm",
+  "units": "mm",
+  "source": {
+    "file": "11-6120.STEP",
+    "sha256": "0f18b0966f951fbe6ce3f8dfd52414acf63013959ceb688c4d43bada642372e0",
+    "bytes": 155812
+  },
+  "bounds": {
+    "min": [
+      -4,
+      -4,
+      -2
+    ],
+    "max": [
+      4,
+      4,
+      14
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-6120.glb",
+    "lod": "11-6120.lod.glb",
+    "triangles": 4886,
+    "lodTriangles": 1220,
+    "colors": [
+      "#121212"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        0,
+        8.25
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 8.25,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

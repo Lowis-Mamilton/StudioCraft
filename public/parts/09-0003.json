@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "09-0003",
+  "productCode": "09-0003",
+  "name": "M4 Standoff Spacer 16mm",
+  "units": "mm",
+  "source": {
+    "file": "09-0003.step",
+    "sha256": "72f305e827a39cfe41cc5cf162b7a5218e19ef50cc12cae173e7f698bdb3b94a",
+    "bytes": 1246450
+  },
+  "bounds": {
+    "min": [
+      -2.020725965499878,
+      0,
+      -7
+    ],
+    "max": [
+      6.062177658081055,
+      16,
+      -6.723068850155649e-16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "09-0003.glb",
+    "lod": "09-0003.lod.glb",
+    "triangles": 73760,
+    "lodTriangles": 18440,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        2.0207259421636907,
+        15.455216673245761,
+        -3.500000000000003
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 14.955216673245761,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-4403",
+  "productCode": "11-4403",
+  "name": "M4 Nylon Shoulder Washer",
+  "units": "mm",
+  "source": {
+    "file": "11-4403.step",
+    "sha256": "62cb2602d6a8f20d562d169707c89c1fdfd8810cf8c9e8e823cb12dc2bf12c14",
+    "bytes": 21741
+  },
+  "bounds": {
+    "min": [
+      -0.20000000298023224,
+      -3.497161388397217,
+      -3.5
+    ],
+    "max": [
+      3.4000000953674316,
+      3.497161388397217,
+      3.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4403.glb",
+    "lod": "11-4403.lod.glb",
+    "triangles": 800,
+    "lodTriangles": 532,
+    "colors": [
+      "#caffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        3.4,
+        0,
+        0
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "length": 3.6,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "08-0018",
+  "productCode": "08-0018",
+  "name": "6mm x 15mm bearing tube",
+  "units": "mm",
+  "source": {
+    "file": "08-0018.STEP",
+    "sha256": "79201133f510f2256a463941ba7a2e828b22d6ae475231454f602e2e49363c05",
+    "bytes": 14668
+  },
+  "bounds": {
+    "min": [
+      -5.094223499298096,
+      0,
+      -5.099999904632568
+    ],
+    "max": [
+      5.094223499298096,
+      15,
+      5.099999904632568
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0018.glb",
+    "lod": "08-0018.lod.glb",
+    "triangles": 472,
+    "lodTriangles": 308,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        15,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 15,
+      "radius": 3.0999999999999996
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

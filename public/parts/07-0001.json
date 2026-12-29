@@ -1,0 +1,180 @@
+{
+  "formatVersion": 1,
+  "id": "07-0001",
+  "productCode": "07-0001",
+  "name": "Micro Servo Flanged Plate",
+  "units": "mm",
+  "source": {
+    "file": "07-0001.STEP",
+    "sha256": "614db6cc73231aac1f474caeab5f492fc4d23b2b53b6bc9f71022651fd0ce01a",
+    "bytes": 99493
+  },
+  "bounds": {
+    "min": [
+      -14.5,
+      5.311205863952637,
+      -12.399999618530273
+    ],
+    "max": [
+      33.5,
+      29.311206817626953,
+      1.600000023841858
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "07-0001.glb",
+    "lod": "07-0001.lod.glb",
+    "triangles": 1192,
+    "lodTriangles": 566,
+    "colors": [
+      "#c8d2d8"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -14.5,
+        9.311205870829971,
+        -6.40000000000008
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.1
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -14.5,
+        17.311205870829948,
+        -6.4
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.1
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -14.5,
+        25.311205870829948,
+        -6.4
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.1
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        31.900000000000006,
+        9.311205870829971,
+        -6.40000000000008
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 1.5999999999999943,
+      "radius": 2.1
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        31.900000000000006,
+        17.311205870829948,
+        -6.4
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 1.5999999999999943,
+      "radius": 2.1
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        31.900000000000006,
+        25.311205870829948,
+        -6.4
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 1.5999999999999943,
+      "radius": 2.1
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        -2.1,
+        17.311205870829948,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.05
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        25.5,
+        17.311205870829948,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.049999999999999
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

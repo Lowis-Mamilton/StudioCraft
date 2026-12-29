@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "id": "09-0004",
+  "productCode": "09-0004",
+  "name": "M4 Joiner Block - 3 Hole",
+  "units": "mm",
+  "source": {
+    "file": "09-0004.step",
+    "sha256": "92c69edb7a6d7a2e555c57a6c2e38d2e6e1e9ff57243abf6c57aaf6e389d213c",
+    "bytes": 2225858
+  },
+  "bounds": {
+    "min": [
+      0,
+      -1.406882943477683e-11,
+      -12
+    ],
+    "max": [
+      28,
+      8,
+      1.2336833282917438e-14
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "09-0004.glb",
+    "lod": "09-0004.lod.glb",
+    "triangles": 11892,
+    "lodTriangles": 3690,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        6,
+        0.20000000000000906,
+        -6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 7.6000000000000005,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        14,
+        -1.4068746168049984e-11,
+        -6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 8.000000000014321,
+      "radius": 2.0000000000000018
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        22,
+        0.20000000000000906,
+        -6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 7.6000000000000005,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        6,
+        4,
+        -4.07778436946603
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 4.07778436946603,
+      "radius": 1.4999999999999996
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        22,
+        4,
+        -4.077784369466031
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 4.077784369466031,
+      "radius": 1.5000000000000013
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

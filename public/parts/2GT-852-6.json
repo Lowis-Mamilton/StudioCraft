@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "2GT-852-6",
+  "productCode": "2GT-852-6",
+  "name": "2GT Synchronous Belt - 852 x 6mm",
+  "units": "mm",
+  "source": {
+    "file": "2GT-852-6.STEP",
+    "sha256": "5169e99f2181943ee3f6ab1252ba41833450deb2c27654b79182504b5c2a870e",
+    "bytes": 5840957
+  },
+  "bounds": {
+    "min": [
+      0,
+      -50,
+      -320
+    ],
+    "max": [
+      6,
+      50,
+      50
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "2GT-852-6.glb",
+    "lod": "2GT-852-6.lod.glb",
+    "triangles": 34036,
+    "lodTriangles": 8508,
+    "colors": [
+      "#000000"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

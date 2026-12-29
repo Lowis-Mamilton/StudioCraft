@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "id": "A025016",
+  "productCode": "A025016",
+  "name": "25A Chain Gear - 16 Tooth",
+  "units": "mm",
+  "source": {
+    "file": "A025016.STEP",
+    "sha256": "cc4f4bd641e00af631f7c7f823dc3c4a8cf894b00decfae9aaab3a53a60c59dd",
+    "bytes": 822027
+  },
+  "bounds": {
+    "min": [
+      -17.926401138305664,
+      0,
+      -17.9270076751709
+    ],
+    "max": [
+      17.926401138305664,
+      3,
+      17.926401138305664
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "A025016.glb",
+    "lod": "A025016.lod.glb",
+    "triangles": 5698,
+    "lodTriangles": 1638,
+    "colors": [
+      "#ffe2ce"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -7.999999999999998,
+        2.1999999999999877,
+        -8.37955521322352e-14
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.3999999999999746,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -5.5863701421490134e-14,
+        2.1999999999999877,
+        8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.3999999999999746,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        2.1999999999999877,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.3999999999999861,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        2.1999999999999877,
+        2.7931850710745067e-14
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.3999999999999746,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        2.1999999999999997,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.399999999999984,
+      "radius": 3.0000000000000004
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

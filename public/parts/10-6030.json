@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-6030",
+  "productCode": "10-6030",
+  "name": "6mm D Shaft - 30mm",
+  "units": "mm",
+  "source": {
+    "file": "10-6030.STEP",
+    "sha256": "c7d5369bdc24301dc3d99611b3ecbe68d90c409c12c5b8297dfb67a48d8fb2be",
+    "bytes": 19949
+  },
+  "bounds": {
+    "min": [
+      -2.999046802520752,
+      0,
+      -2.200000047683716
+    ],
+    "max": [
+      2.999046802520752,
+      30,
+      3
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-6030.glb",
+    "lod": "10-6030.lod.glb",
+    "triangles": 284,
+    "lodTriangles": 122,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d6",
+      "position": [
+        0,
+        29.799999999999997,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 29.6,
+      "radius": 3
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

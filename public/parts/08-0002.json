@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "id": "08-0002",
+  "productCode": null,
+  "name": "08-0002",
+  "units": "mm",
+  "source": {
+    "file": "08-0002.step",
+    "sha256": "6223a0fd36364eef2a59753d547979fa351ccb06eaeb1ab3363a6fe7f911ae90",
+    "bytes": 1628446
+  },
+  "bounds": {
+    "min": [
+      -6,
+      -5.994985580444336,
+      0
+    ],
+    "max": [
+      6,
+      5.999912738800049,
+      16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0002.glb",
+    "lod": "08-0002.lod.glb",
+    "triangles": 8052,
+    "lodTriangles": 3042,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        0,
+        15.8
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 15.599999999999998,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        5.970508814822408,
+        4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4.062243847264182,
+      "radius": 1.5
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        5.970508814822408,
+        12
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4.062243847264182,
+      "radius": 1.4999999999999996
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

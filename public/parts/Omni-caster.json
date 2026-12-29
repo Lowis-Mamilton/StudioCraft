@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "Omni-caster",
+  "productCode": null,
+  "name": "Omni caster",
+  "units": "mm",
+  "source": {
+    "file": "Omni caster.step",
+    "sha256": "551a57d0e27549e8783860717c684c96fbec5d2bd2f2389c2c4ee9f286a56f1b",
+    "bytes": 191731
+  },
+  "bounds": {
+    "min": [
+      -6.1866336706351e-12,
+      0,
+      -24
+    ],
+    "max": [
+      16,
+      14.199999809265137,
+      0
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Omni-caster.glb",
+    "lod": "Omni-caster.lod.glb",
+    "triangles": 3310,
+    "lodTriangles": 1302,
+    "colors": [
+      "#868686"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "bore_d4",
+      "position": [
+        8,
+        3,
+        -20.006406249999998
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.099999999999998
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

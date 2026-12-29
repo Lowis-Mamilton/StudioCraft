@@ -1,0 +1,180 @@
+{
+  "formatVersion": 1,
+  "id": "13-0040",
+  "productCode": "13-0040",
+  "name": "Metal Gear - 40 Tooth",
+  "units": "mm",
+  "source": {
+    "file": "13-0040.step",
+    "sha256": "bdf74c7d0263f33417266577d72658d03005e79261b15e9d18e6c9877628b0eb",
+    "bytes": 491605
+  },
+  "bounds": {
+    "min": [
+      0,
+      -20.957189559936523,
+      -20.957189559936523
+    ],
+    "max": [
+      7,
+      20.957189559936523,
+      20.957189559936523
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "13-0040.glb",
+    "lod": "13-0040.lod.glb",
+    "triangles": 3028,
+    "lodTriangles": 1346,
+    "colors": [
+      "#ffffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        -8.000000000000112,
+        7.999999999999608
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        -8,
+        -8.000000000000394
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        -8,
+        -4.5278791600782836e-13
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.0000000000004863
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        -2.2737367544323206e-13,
+        7.999999999999774
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.0000000000003624
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        2.2639395800391418e-13,
+        -8.000000000000226
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.000000000000177
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        7.999999999999889,
+        7.999999999999774
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        8,
+        -8.000000000000226
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        8,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

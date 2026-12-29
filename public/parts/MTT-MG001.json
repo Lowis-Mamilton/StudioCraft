@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "id": "MTT-MG001",
+  "productCode": "MTT-MG001",
+  "name": "MATRIX TT Motor with metal gear box",
+  "units": "mm",
+  "source": {
+    "file": "MTT-MG001.STEP",
+    "sha256": "9bd548aeaae44d3f6d63b036c375af71431707f72325e387a78663b76a27ba40",
+    "bytes": 218763
+  },
+  "bounds": {
+    "min": [
+      -18.635000228881836,
+      -12.050000190734863,
+      -40.13999938964844
+    ],
+    "max": [
+      17.764999389648438,
+      12.050000190734863,
+      27
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "MTT-MG001.glb",
+    "lod": "MTT-MG001.lod.glb",
+    "triangles": 3144,
+    "lodTriangles": 1435,
+    "colors": [
+      "#908880",
+      "#000ca4",
+      "#c8d4d8"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        -9.999999999999998,
+        -38.089999999999996
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5000000000000013
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        -9.999999999999998,
+        -32.14
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5000000000000013
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        -9.999999999999998,
+        -2.05
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        9.999999999999998,
+        -38.089999999999996
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5000000000000013
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        9.999999999999998,
+        -32.14
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5000000000000013
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        9.999999999999998,
+        -2.05
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

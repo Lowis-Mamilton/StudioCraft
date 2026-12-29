@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-6050",
+  "productCode": "10-6050",
+  "name": "6mm D Shaft - 50mm",
+  "units": "mm",
+  "source": {
+    "file": "10-6050.STEP",
+    "sha256": "9f36123c4c93c4b30f2304ea053e1f8f284e5b8cca086e28e27008c1adfba993",
+    "bytes": 19949
+  },
+  "bounds": {
+    "min": [
+      -2.999046802520752,
+      0,
+      -2.200000047683716
+    ],
+    "max": [
+      2.999046802520752,
+      50,
+      3
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-6050.glb",
+    "lod": "10-6050.lod.glb",
+    "triangles": 236,
+    "lodTriangles": 98,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d6",
+      "position": [
+        0,
+        49.79999999999999,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 49.6,
+      "radius": 3
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

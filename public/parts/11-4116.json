@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-4116",
+  "productCode": "11-4116",
+  "name": "M4 Button Head Screw - 16mm",
+  "units": "mm",
+  "source": {
+    "file": "11-4116.step",
+    "sha256": "a302603d5dd8783801ee26dfc76d3d1b10260e07d482143ff85667bfe82f4048",
+    "bytes": 856051
+  },
+  "bounds": {
+    "min": [
+      -3.5798139572143555,
+      -1.492537511768241e-13,
+      -3.585880756378174
+    ],
+    "max": [
+      3.5798139572143555,
+      18,
+      3.585880756378174
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4116.glb",
+    "lod": "11-4116.lod.glb",
+    "triangles": 11392,
+    "lodTriangles": 4092,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        16.000246141748725,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 16.000246141748725,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-0132",
+  "productCode": "10-0132",
+  "name": "4mm D Shaft - 132mm",
+  "units": "mm",
+  "source": {
+    "file": "10-0132.step",
+    "sha256": "b71f38664efc017b1edcdf047b3c04f032dde15b5221ef83adf376abd11ed50d",
+    "bytes": 30104
+  },
+  "bounds": {
+    "min": [
+      -2,
+      -2,
+      -6.574122970202982e-18
+    ],
+    "max": [
+      2,
+      1.5,
+      132
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-0132.glb",
+    "lod": "10-0132.lod.glb",
+    "triangles": 172,
+    "lodTriangles": 48,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d4",
+      "position": [
+        0,
+        0,
+        131.79999999999998
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 131.59999999999994,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

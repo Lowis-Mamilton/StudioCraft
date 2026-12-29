@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "18-0128",
+  "productCode": "18-0128",
+  "name": "128mm Leadscrew",
+  "units": "mm",
+  "source": {
+    "file": "18-0128.STEP",
+    "sha256": "b9831827bc0fba5687bb03dd5af09c24e5a242c297af59131bfa5596110197f5",
+    "bytes": 17897521
+  },
+  "bounds": {
+    "min": [
+      -1.9995747804641724,
+      0,
+      -2
+    ],
+    "max": [
+      2,
+      138,
+      2
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "18-0128.glb",
+    "lod": "18-0128.lod.glb",
+    "triangles": 26294,
+    "lodTriangles": 6572,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        138.00000006539324,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 138.00000006539324,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

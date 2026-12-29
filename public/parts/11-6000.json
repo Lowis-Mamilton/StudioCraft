@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-6000",
+  "productCode": "11-6000",
+  "name": "MATRIX Quick Connector – Battery Box",
+  "units": "mm",
+  "source": {
+    "file": "11-6000.STEP",
+    "sha256": "6524b717ac7b4026f54201fe43cc7713a17f908205a0b96a18ed4a7928ed2df2",
+    "bytes": 159848
+  },
+  "bounds": {
+    "min": [
+      666.77880859375,
+      860.3172607421875,
+      1270.736572265625
+    ],
+    "max": [
+      673.0916748046875,
+      870.2328491210938,
+      1277.0565185546875
+    ]
+  },
+  "solids": 2,
+  "mesh": {
+    "glb": "11-6000.glb",
+    "lod": "11-6000.lod.glb",
+    "triangles": 2626,
+    "lodTriangles": 762,
+    "colors": [
+      "#c6c6c6"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        669.9352530971021,
+        866.817268719157,
+        1273.8965434662184
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 6.099999999999999,
+      "radius": 1.9750000000000005
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

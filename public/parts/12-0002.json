@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "id": "12-0002",
+  "productCode": "12-0002",
+  "name": "Linear Slide - 3 Hole",
+  "units": "mm",
+  "source": {
+    "file": "12-0002.STEP",
+    "sha256": "fe3f0cd73d19a1bfdcab97b5f6ebc9de3245e6767d28e84536b0993822b42035",
+    "bytes": 381962
+  },
+  "bounds": {
+    "min": [
+      0,
+      -2.710505431213761e-17,
+      0
+    ],
+    "max": [
+      12,
+      24,
+      11.100000381469727
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "12-0002.glb",
+    "lod": "12-0002.lod.glb",
+    "triangles": 3352,
+    "lodTriangles": 838,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4,
+        4,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 3,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4,
+        12,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 3,
+      "radius": 2.0999999999999996
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4,
+        20,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 3,
+      "radius": 2.0999999999999996
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

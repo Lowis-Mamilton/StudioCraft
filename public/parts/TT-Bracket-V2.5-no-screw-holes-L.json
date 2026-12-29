@@ -1,0 +1,231 @@
+{
+  "formatVersion": 1,
+  "id": "TT-Bracket-V2.5-no-screw-holes-L",
+  "productCode": null,
+  "name": "TT Bracket V2.5(no screw holes L)",
+  "units": "mm",
+  "source": {
+    "file": "TT Bracket V2.5(no screw holes L).step",
+    "sha256": "b1a64f8dc902360c3cb4b512436a6d6673fd4020b7223f83df7d6ad29657d448",
+    "bytes": 107055
+  },
+  "bounds": {
+    "min": [
+      -3.25,
+      -1,
+      0
+    ],
+    "max": [
+      44.75,
+      29,
+      14
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "TT-Bracket-V2.5-no-screw-holes-L.glb",
+    "lod": "TT-Bracket-V2.5-no-screw-holes-L.lod.glb",
+    "triangles": 1676,
+    "lodTriangles": 782,
+    "colors": [
+      "#868686"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4.750000000000001,
+        27.4,
+        8.000000000000169
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.0999999999999943
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        12.749999999999998,
+        27.4,
+        8.000000000000112
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.0999999999999943
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        20.749999999999996,
+        27.4,
+        8.000000000000055
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.0999999999999943
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        28.749999999999993,
+        27.4,
+        8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.0999999999999943
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        36.74999999999999,
+        27.4,
+        8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        1.0000000000000009,
+        3.0000000000000138,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5500000000000012
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        1.0000000000000702,
+        23.000000000000004,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5500000000000007
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        8.75,
+        4.250000000000014,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.549999999999994
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        8.75,
+        21.750000000000007,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.549999999999994
+    },
+    {
+      "id": "c10",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        31,
+        3.0000000000000138,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999958
+    },
+    {
+      "id": "c11",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        31.000000000000068,
+        23.000000000000004,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999958
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

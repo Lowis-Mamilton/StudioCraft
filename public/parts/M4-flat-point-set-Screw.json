@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "M4-flat-point-set-Screw",
+  "productCode": null,
+  "name": "M4 flat point set Screw",
+  "units": "mm",
+  "source": {
+    "file": "M4 flat point set Screw.step",
+    "sha256": "ef019cfb458aab75c367b29cec70ef1f606353cfd074db64f004bb3259aae507",
+    "bytes": 387662
+  },
+  "bounds": {
+    "min": [
+      -1.5,
+      -2,
+      -1.9984705448150635
+    ],
+    "max": [
+      2.5,
+      2,
+      1.9995019435882568
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "M4-flat-point-set-Screw.glb",
+    "lod": "M4-flat-point-set-Screw.lod.glb",
+    "triangles": 5068,
+    "lodTriangles": 1858,
+    "colors": [
+      "#60574e"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        -0.9226497309061013,
+        1.7676253975817654e-17,
+        0
+      ],
+      "axis": [
+        1,
+        3.0616169978683855e-17,
+        0
+      ],
+      "length": 3.172649730906101,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

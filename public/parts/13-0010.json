@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "13-0010",
+  "productCode": "13-0010",
+  "name": "MATRIX Steel Ball Caster",
+  "units": "mm",
+  "source": {
+    "file": "13-0010.STEP",
+    "sha256": "acd946857c161e15488384ded58c25bf6221459268d4a5636f32362cd0c24096",
+    "bytes": 250783
+  },
+  "bounds": {
+    "min": [
+      672.7454833984375,
+      865.5726928710938,
+      1264.0216064453125
+    ],
+    "max": [
+      688.7454833984375,
+      882.1651000976562,
+      1288.0216064453125
+    ]
+  },
+  "solids": 2,
+  "mesh": {
+    "glb": "13-0010.glb",
+    "lod": "13-0010.lod.glb",
+    "triangles": 6440,
+    "lodTriangles": 2622,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "bore_d4",
+      "position": [
+        680.7454600365149,
+        868.572689820843,
+        1284.0280117608881
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2.0999999999999996
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

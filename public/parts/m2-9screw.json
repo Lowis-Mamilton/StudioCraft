@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "m2-9screw",
+  "productCode": null,
+  "name": "m2-9screw",
+  "units": "mm",
+  "source": {
+    "file": "m2-9screw.step",
+    "sha256": "072015477b538890c2b3899cf59533c431dc8f2989d03fc55ab7904d96fe2dba",
+    "bytes": 637573
+  },
+  "bounds": {
+    "min": [
+      -1.75,
+      -0.75,
+      -1.75
+    ],
+    "max": [
+      1.75,
+      9,
+      1.75
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "m2-9screw.glb",
+    "lod": "m2-9screw.lod.glb",
+    "triangles": 65764,
+    "lodTriangles": 16440,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

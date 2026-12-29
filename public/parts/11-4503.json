@@ -1,0 +1,79 @@
+{
+  "formatVersion": 1,
+  "id": "11-4503",
+  "productCode": "11-4503",
+  "name": "M4 Hex Nut With Nylon Lock",
+  "units": "mm",
+  "source": {
+    "file": "11-4503.step",
+    "sha256": "1dceab847e38b4b6f2f2d06d1e706ddb385a30ad9942f595019544d2d126bf2a",
+    "bytes": 242320
+  },
+  "bounds": {
+    "min": [
+      -3.810511827468872,
+      -1.5736913996314966e-13,
+      -3.299999952316284
+    ],
+    "max": [
+      3.810511827468872,
+      5.300000190734863,
+      3.299999952316284
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4503.glb",
+    "lod": "11-4503.lod.glb",
+    "triangles": 7616,
+    "lodTriangles": 2361,
+    "colors": [
+      "#ffffff",
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        5,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2,
+      "radius": 2.2200000000000006
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

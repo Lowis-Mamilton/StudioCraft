@@ -1,0 +1,122 @@
+{
+  "formatVersion": 1,
+  "id": "MS-018V2",
+  "productCode": null,
+  "name": "MS-018V2",
+  "units": "mm",
+  "source": {
+    "file": "MS-018V2.STEP",
+    "sha256": "09571602556d5ea30a2c341e1fbe0592655b2c46756371d993aba7b364ac63b1",
+    "bytes": 6373568
+  },
+  "bounds": {
+    "min": [
+      -4,
+      -4,
+      -1.0114798545837402
+    ],
+    "max": [
+      52,
+      28,
+      6.150000095367432
+    ]
+  },
+  "solids": 484,
+  "mesh": {
+    "glb": "MS-018V2.glb",
+    "lod": "MS-018V2.lod.glb",
+    "triangles": 157944,
+    "lodTriangles": 50313,
+    "colors": [
+      "#003700",
+      "#c6c6c6",
+      "#006700",
+      "#af0000",
+      "#924803",
+      "#9a9a9a",
+      "#868686",
+      "#121212",
+      "#b3b3b3",
+      "#97a3da",
+      "#8d8d8d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 0.41147999999999996,
+      "radius": 2.1
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 0.41147999999999996,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        32,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 0.41147999999999996,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        48,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 0.41147999999999996,
+      "radius": 2.099999999999998
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

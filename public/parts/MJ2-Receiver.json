@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "id": "MJ2-Receiver",
+  "productCode": null,
+  "name": "MJ2 Receiver",
+  "units": "mm",
+  "source": {
+    "file": "MJ2 Receiver.STEP",
+    "sha256": "78f7d540e83d5b629348cfc3e1168da22945bfa0ac517ca57982dfbde2a1dfe9",
+    "bytes": 818301
+  },
+  "bounds": {
+    "min": [
+      653.4295654296875,
+      845.4826049804688,
+      1272.1021728515625
+    ],
+    "max": [
+      699.4295654296875,
+      904.91748046875,
+      1299.1370849609375
+    ]
+  },
+  "solids": 2,
+  "mesh": {
+    "glb": "MJ2-Receiver.glb",
+    "lod": "MJ2-Receiver.lod.glb",
+    "triangles": 4955,
+    "lodTriangles": 1772,
+    "colors": [
+      "#021450",
+      "#c6c6c6"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

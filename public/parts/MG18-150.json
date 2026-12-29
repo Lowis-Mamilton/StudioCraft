@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "id": "MG18-150",
+  "productCode": null,
+  "name": "MG18-150",
+  "units": "mm",
+  "source": {
+    "file": "MG18-150.STEP",
+    "sha256": "1beb92c9be9979d0dbaa4019e560ebed9db621d98da44a0b724bf395e19669a5",
+    "bytes": 1554873
+  },
+  "bounds": {
+    "min": [
+      -27.139999389648438,
+      -30.200000762939453,
+      -10
+    ],
+    "max": [
+      27.139999389648438,
+      14.15999984741211,
+      10
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "MG18-150.glb",
+    "lod": "MG18-150.lod.glb",
+    "triangles": 8514,
+    "lodTriangles": 4744,
+    "colors": [
+      "#030303",
+      "#5d676b",
+      "#00b1ff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

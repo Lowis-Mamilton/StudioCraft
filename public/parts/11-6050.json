@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-6050",
+  "productCode": "11-6050",
+  "name": "MATRIX Quick Connector - 5mm",
+  "units": "mm",
+  "source": {
+    "file": "11-6050.STEP",
+    "sha256": "7a6be3c022e5073b9e9c61fb053d31d265535d18b71532471dbde777134da4c4",
+    "bytes": 155795
+  },
+  "bounds": {
+    "min": [
+      -4,
+      -4,
+      -2
+    ],
+    "max": [
+      4,
+      4,
+      6.800000190734863
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-6050.glb",
+    "lod": "11-6050.lod.glb",
+    "triangles": 6578,
+    "lodTriangles": 1854,
+    "colors": [
+      "#121212"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        0,
+        1.25
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.25,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

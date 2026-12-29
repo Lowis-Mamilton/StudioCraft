@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "M3-4.5mm-Set-Screw",
+  "productCode": null,
+  "name": "M3 4.5mm Set Screw",
+  "units": "mm",
+  "source": {
+    "file": "M3 4.5mm Set Screw.step",
+    "sha256": "16c10284de2b97c1e7c7fd2c6fca329192570baa7ea759e9612d03030c48a102",
+    "bytes": 342312
+  },
+  "bounds": {
+    "min": [
+      -1.5,
+      4,
+      -1.5
+    ],
+    "max": [
+      1.499402642250061,
+      8.5,
+      1.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "M3-4.5mm-Set-Screw.glb",
+    "lod": "M3-4.5mm-Set-Screw.lod.glb",
+    "triangles": 7960,
+    "lodTriangles": 2282,
+    "colors": [
+      "#60574e"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        8.326794919243113,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4.026794919243113,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "id": "TT-Motor---Blue",
+  "productCode": null,
+  "name": "TT Motor - Blue",
+  "units": "mm",
+  "source": {
+    "file": "TT Motor - Blue.STEP",
+    "sha256": "e4b2fc244d9c4097327b0b0534db1397c227fc3baed49289a73f8e5657bb0ad1",
+    "bytes": 147153
+  },
+  "bounds": {
+    "min": [
+      -18.635000228881836,
+      -12.050000190734863,
+      -40.13999938964844
+    ],
+    "max": [
+      17.764999389648438,
+      12.050000190734863,
+      27
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "TT-Motor---Blue.glb",
+    "lod": "TT-Motor---Blue.lod.glb",
+    "triangles": 3144,
+    "lodTriangles": 850,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        -9.999999999999998,
+        -38.089999999999996
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5000000000000013
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        -9.999999999999998,
+        -32.14
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5000000000000013
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        -9.999999999999998,
+        -2.05
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        9.999999999999998,
+        -38.089999999999996
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5000000000000013
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        9.999999999999998,
+        -32.14
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5000000000000013
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -9.935,
+        9.999999999999998,
+        -2.05
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 19,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

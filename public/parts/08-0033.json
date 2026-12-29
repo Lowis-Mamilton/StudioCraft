@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "id": "08-0033",
+  "productCode": "08-0033",
+  "name": "6mm to 6mm coupling with M4 set screw",
+  "units": "mm",
+  "source": {
+    "file": "08-0033.STEP",
+    "sha256": "8e3ef08e9e3425074428a591721918ce9a4c4abd152bee1f872733b2c014a687",
+    "bytes": 1142808
+  },
+  "bounds": {
+    "min": [
+      -6,
+      -5.994985580444336,
+      0
+    ],
+    "max": [
+      6,
+      5.999903202056885,
+      16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0033.glb",
+    "lod": "08-0033.lod.glb",
+    "triangles": 6842,
+    "lodTriangles": 2530,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        5.970508814822409,
+        4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.0468718907905092,
+      "radius": 1.5
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        5.970508814822409,
+        12
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.046871890790511,
+      "radius": 1.4999999999999996
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        0,
+        15.8
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 15.600000000000001,
+      "radius": 3.0500000000000003
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

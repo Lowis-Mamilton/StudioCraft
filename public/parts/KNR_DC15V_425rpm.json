@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "id": "KNR_DC15V_425rpm",
+  "productCode": null,
+  "name": "KNR_DC15V_425rpm",
+  "units": "mm",
+  "source": {
+    "file": "KNR_DC15V_425rpm.step",
+    "sha256": "eeae5d577d32421e46a796e86c997fd4a7c4a613e96fd2065493b42ccb50a88a",
+    "bytes": 130825
+  },
+  "bounds": {
+    "min": [
+      -26,
+      -16.5,
+      -2.3129647052218217e-15
+    ],
+    "max": [
+      19,
+      16.5,
+      102
+    ]
+  },
+  "solids": 4,
+  "mesh": {
+    "glb": "KNR_DC15V_425rpm.glb",
+    "lod": "KNR_DC15V_425rpm.lod.glb",
+    "triangles": 1880,
+    "lodTriangles": 1048,
+    "colors": [
+      "#040404",
+      "#67728b"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft6",
+      "position": [
+        -9.905871719183297,
+        0,
+        102.00000000000001
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 18.000000000000014,
+      "radius": 3.000000000000001
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "id": "08-0005",
+  "productCode": null,
+  "name": "08-0005",
+  "units": "mm",
+  "source": {
+    "file": "08-0005.step",
+    "sha256": "7c169e83ed9228ac88c64f3168f1f06c1f0072bab860b46f37e8537d46ae1407",
+    "bytes": 812985
+  },
+  "bounds": {
+    "min": [
+      -15.987024307250977,
+      0,
+      -16
+    ],
+    "max": [
+      15.987024307250977,
+      8.800000190734863,
+      16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0005.glb",
+    "lod": "08-0005.lod.glb",
+    "triangles": 7770,
+    "lodTriangles": 2326,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8.000000000000055,
+        2.4,
+        -7.999999999999889
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -8,
+        2.4,
+        8.000000000000112
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.1
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        8.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8.399999999999999,
+      "radius": 2.05
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        7.999999999999945,
+        2.4,
+        -8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        2.4,
+        8
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 2.4,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        5.6,
+        -1.860627249182894
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 5.07033810336673,
+      "radius": 1.5000000000000002
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

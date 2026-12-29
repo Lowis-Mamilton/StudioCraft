@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "id": "02-0005",
+  "productCode": "02-0005",
+  "name": "Flat Beam - 5 Hole",
+  "units": "mm",
+  "source": {
+    "file": "02-0005.step",
+    "sha256": "79c60e2d31a827c89c722829977475e3f8627558513345a62a0d3c921ae72260",
+    "bytes": 41876
+  },
+  "bounds": {
+    "min": [
+      -4.841794490814209,
+      0,
+      -4.849999904632568
+    ],
+    "max": [
+      36.841793060302734,
+      1.600000023841858,
+      4.849999904632568
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "02-0005.glb",
+    "lod": "02-0005.lod.glb",
+    "triangles": 960,
+    "lodTriangles": 344,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        8,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        16,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        24,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.1000000000000005
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        32,
+        1.6,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 1.6,
+      "radius": 2.0999999999999974
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

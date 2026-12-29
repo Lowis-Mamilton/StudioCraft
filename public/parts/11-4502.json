@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-4502",
+  "productCode": "11-4502",
+  "name": "M4 Hex Nut With Tooth Washer",
+  "units": "mm",
+  "source": {
+    "file": "11-4502.step",
+    "sha256": "423227cf9e38570518c6a56ba752ac9774211fe07264a32be84fba0846492fcd",
+    "bytes": 362521
+  },
+  "bounds": {
+    "min": [
+      -3.810511827468872,
+      -1,
+      -3.8030221462249756
+    ],
+    "max": [
+      3.810511827468872,
+      3,
+      3.8027303218841553
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4502.glb",
+    "lod": "11-4502.lod.glb",
+    "triangles": 7532,
+    "lodTriangles": 2152,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        3,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 3.5,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

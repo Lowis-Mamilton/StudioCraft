@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "2GT-172-6",
+  "productCode": "2GT-172-6",
+  "name": "2GT Synchronous Belt - 172 x 6mm",
+  "units": "mm",
+  "source": {
+    "file": "2GT-172-6.STEP",
+    "sha256": "43c8510d1e2bab2f01fe93c661ac759d4d94ed18c4ab4ba910821bb1b427edfe",
+    "bytes": 2275124
+  },
+  "bounds": {
+    "min": [
+      -46.6220817565918,
+      -20.324167251586914,
+      -3
+    ],
+    "max": [
+      20.583133697509766,
+      18.64795684814453,
+      3
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "2GT-172-6.glb",
+    "lod": "2GT-172-6.lod.glb",
+    "triangles": 10804,
+    "lodTriangles": 3066,
+    "colors": [
+      "#080808"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

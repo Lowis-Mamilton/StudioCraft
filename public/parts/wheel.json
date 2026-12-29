@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "wheel",
+  "productCode": null,
+  "name": "wheel",
+  "units": "mm",
+  "source": {
+    "file": "wheel.step",
+    "sha256": "0448b46a68a3534a61ecc167c79cf6f089a0b7bed27959e80cdb556d35d9b044",
+    "bytes": 13117
+  },
+  "bounds": {
+    "min": [
+      -3.469446951953614e-15,
+      -9,
+      -9
+    ],
+    "max": [
+      29,
+      9,
+      9
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "wheel.glb",
+    "lod": "wheel.lod.glb",
+    "triangles": 4220,
+    "lodTriangles": 1054,
+    "colors": [
+      "#030303"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

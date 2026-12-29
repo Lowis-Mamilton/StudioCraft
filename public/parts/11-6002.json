@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-6002",
+  "productCode": null,
+  "name": "11-6002",
+  "units": "mm",
+  "source": {
+    "file": "11-6002.step",
+    "sha256": "1783bec5904d3a65e5187e72aab89bc323e08be2a57571c4b893052a215368b5",
+    "bytes": 163809
+  },
+  "bounds": {
+    "min": [
+      -4,
+      -4,
+      -2
+    ],
+    "max": [
+      4,
+      4,
+      9
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-6002.glb",
+    "lod": "11-6002.lod.glb",
+    "triangles": 6024,
+    "lodTriangles": 1534,
+    "colors": [
+      "#ffffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        0,
+        3.249999999999999
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 3.249999999999999,
+      "radius": 2.000000000000001
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-6160",
+  "productCode": "10-6160",
+  "name": "6mm D Shaft - 160mm",
+  "units": "mm",
+  "source": {
+    "file": "10-6160.STEP",
+    "sha256": "4715f125ad977e7187e5e2e46cc8578e2185a8179e2c6e4554c45583043a49ce",
+    "bytes": 19956
+  },
+  "bounds": {
+    "min": [
+      -2.9834747314453125,
+      0,
+      -2.200000047683716
+    ],
+    "max": [
+      2.9834747314453125,
+      160,
+      3
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-6160.glb",
+    "lod": "10-6160.lod.glb",
+    "triangles": 162,
+    "lodTriangles": 62,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d6",
+      "position": [
+        0,
+        159.8,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 159.59999999999997,
+      "radius": 3
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

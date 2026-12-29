@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "m3-7.5screw",
+  "productCode": null,
+  "name": "m3-7.5screw",
+  "units": "mm",
+  "source": {
+    "file": "m3-7.5screw.step",
+    "sha256": "c9cc64fbbce07ce352c2550ce1f3b89b651575adffd65dcea60d93a0e0df9764",
+    "bytes": 480086
+  },
+  "bounds": {
+    "min": [
+      -2.496791362762451,
+      -1,
+      -2.5
+    ],
+    "max": [
+      2.496791362762451,
+      8.5,
+      2.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "m3-7.5screw.glb",
+    "lod": "m3-7.5screw.lod.glb",
+    "triangles": 20376,
+    "lodTriangles": 5094,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        8.442264973081043,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7.442264973081043,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

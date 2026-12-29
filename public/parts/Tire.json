@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "Tire",
+  "productCode": null,
+  "name": "Tire",
+  "units": "mm",
+  "source": {
+    "file": "Tire.step",
+    "sha256": "a9d900e1312af861286c30c806cb76c5bda8b9fcb9dc9d1f97a5f89387c8c6c3",
+    "bytes": 3277496
+  },
+  "bounds": {
+    "min": [
+      0,
+      -32.5,
+      -32.5
+    ],
+    "max": [
+      26,
+      32.5,
+      32.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Tire.glb",
+    "lod": "Tire.lod.glb",
+    "triangles": 16120,
+    "lodTriangles": 5994,
+    "colors": [
+      "#030303"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

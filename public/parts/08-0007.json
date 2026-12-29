@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "id": "08-0007",
+  "productCode": "08-0007",
+  "name": "4mm hub with M4 set screw",
+  "units": "mm",
+  "source": {
+    "file": "08-0007.step",
+    "sha256": "f5d3e3d251596a12da8e45af66bc6be7e9f765462a5611e219dcc6372fc294a4",
+    "bytes": 4105987
+  },
+  "bounds": {
+    "min": [
+      -10.5,
+      -9.364624960900292e-13,
+      -10.5
+    ],
+    "max": [
+      10.5,
+      8.800000190734863,
+      10.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0007.glb",
+    "lod": "08-0007.lod.glb",
+    "triangles": 22102,
+    "lodTriangles": 7706,
+    "colors": [
+      "#555555"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -5.656854249492351,
+        7,
+        -5.656854249492332
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7.000000000000936,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        -5.656854249492233,
+        7,
+        5.656854249492411
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7.000000000000936,
+      "radius": 2
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        3.5,
+        1.7385170438814002
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 8.761482956118602,
+      "radius": 2
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        8.8,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8.8,
+      "radius": 2.05
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        5.656854249492429,
+        7,
+        -5.65685424949245
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7.000000000000936,
+      "radius": 2
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        5.6568542494925484,
+        7.000000000000001,
+        5.656854249492292
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 7.000000000000937,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "Lego-Washer",
+  "productCode": null,
+  "name": "Lego Washer",
+  "units": "mm",
+  "source": {
+    "file": "Lego Washer.step",
+    "sha256": "53f1720c1b4df0337dbe9f0378c24b27862dd7343dd3033013f874c86d2bc911",
+    "bytes": 21896
+  },
+  "bounds": {
+    "min": [
+      1.734723475976807e-15,
+      -1.486905881928314e-15,
+      -5
+    ],
+    "max": [
+      10,
+      7,
+      5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "Lego-Washer.glb",
+    "lod": "Lego-Washer.lod.glb",
+    "triangles": 712,
+    "lodTriangles": 494,
+    "colors": [
+      "#ffffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        5.000000000000001,
+        0,
+        0
+      ],
+      "axis": [
+        -1.239088197126291e-16,
+        1,
+        0
+      ],
+      "length": 6.999999999999999,
+      "radius": 1.9999999999999996
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

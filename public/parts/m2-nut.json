@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "m2-nut",
+  "productCode": null,
+  "name": "m2 nut",
+  "units": "mm",
+  "source": {
+    "file": "m2 nut.step",
+    "sha256": "c115fdcf5c6c31f8068217d9a09bbc70c632b89466f12791301b4b3af87d16d6",
+    "bytes": 225509
+  },
+  "bounds": {
+    "min": [
+      -2.1784610748291016,
+      12.482292175292969,
+      -1.1012633133970079e-13
+    ],
+    "max": [
+      2.1784610748291016,
+      16.282291412353516,
+      1.600000023841858
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "m2-nut.glb",
+    "lod": "m2-nut.lod.glb",
+    "triangles": 3798,
+    "lodTriangles": 1124,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        0,
+        14.38229213300316,
+        -4.3368086899420177e-16
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 1.6000000000000008,
+      "radius": 1.0000000000000009
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

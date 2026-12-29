@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-3104",
+  "productCode": "11-3104",
+  "name": "M3 Button Head Screw - 4mm",
+  "units": "mm",
+  "source": {
+    "file": "11-3104.step",
+    "sha256": "3f149199df7bb68c51b8165112f9066946b0b99823b14882d046cc1587fb8c27",
+    "bytes": 308255
+  },
+  "bounds": {
+    "min": [
+      -2.702719211578369,
+      -3.2554328281734845e-17,
+      -2.702719211578369
+    ],
+    "max": [
+      2.702719211578369,
+      5.550000190734863,
+      2.702719211578369
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-3104.glb",
+    "lod": "11-3104.lod.glb",
+    "triangles": 8868,
+    "lodTriangles": 3370,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        4,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "08-0015",
+  "productCode": "08-0015",
+  "name": "4mm x 15mm bearing tube",
+  "units": "mm",
+  "source": {
+    "file": "08-0015.step",
+    "sha256": "17b7cdadd084c6668f4c24da0f828bbd480069e5416c8600c65392b16404f966",
+    "bytes": 23312
+  },
+  "bounds": {
+    "min": [
+      -3.5,
+      0,
+      -3.5
+    ],
+    "max": [
+      3.5,
+      15,
+      3.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0015.glb",
+    "lod": "08-0015.lod.glb",
+    "triangles": 616,
+    "lodTriangles": 306,
+    "colors": [
+      "#603b00"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        14.799999999999997,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 14.599999999999996,
+      "radius": 2.05
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

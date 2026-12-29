@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "id": "11-4604",
+  "productCode": "11-4604",
+  "name": "M4 Cylinder Head Screw - 4mm",
+  "units": "mm",
+  "source": {
+    "file": "11-4604.STEP",
+    "sha256": "85045f8ef00932f7cdab7ae0852129f751275b6e9e4da3fb6633f68f0b21e52f",
+    "bytes": 264852
+  },
+  "bounds": {
+    "min": [
+      -3.5,
+      -3.4964756965637207,
+      -9
+    ],
+    "max": [
+      3.5,
+      3.4964756965637207,
+      -1
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-4604.glb",
+    "lod": "11-4604.lod.glb",
+    "triangles": 4962,
+    "lodTriangles": 1776,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        0,
+        -5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "length": 3.7497958348513585,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        0,
+        -1
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 4,
+      "radius": 1.54533666301317
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

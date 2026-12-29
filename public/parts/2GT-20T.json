@@ -1,0 +1,62 @@
+{
+  "formatVersion": 1,
+  "id": "2GT-20T",
+  "productCode": "2GT-20T",
+  "name": "2GT Synchronous Wheel - 20 Tooth",
+  "units": "mm",
+  "source": {
+    "file": "2GT-20T.STEP",
+    "sha256": "8ff153b93d5babff806573a3c5752846ad638d2b42dd32133774db0eb52f9b37",
+    "bytes": 719754
+  },
+  "bounds": {
+    "min": [
+      0,
+      -8,
+      -8
+    ],
+    "max": [
+      16,
+      8,
+      8
+    ]
+  },
+  "solids": 3,
+  "mesh": {
+    "glb": "2GT-20T.glb",
+    "lod": "2GT-20T.lod.glb",
+    "triangles": 5202,
+    "lodTriangles": 2634,
+    "colors": [
+      "#030303",
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_pin",
+      "position": [
+        0.3,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 15.399999999999999,
+      "radius": 2.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

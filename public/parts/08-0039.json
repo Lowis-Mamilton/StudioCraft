@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "08-0039",
+  "productCode": "08-0039",
+  "name": "6mm Flanged Ball Bearing",
+  "units": "mm",
+  "source": {
+    "file": "08-0039.STEP",
+    "sha256": "950166d4eb71434f8efde946ee5994eaba60bbd8e3e5c32a6812d487d3e79e5a",
+    "bytes": 162717
+  },
+  "bounds": {
+    "min": [
+      -7.5,
+      -6.776263578034403e-18,
+      -7.5
+    ],
+    "max": [
+      7.5,
+      5,
+      7.5
+    ]
+  },
+  "solids": 3,
+  "mesh": {
+    "glb": "08-0039.glb",
+    "lod": "08-0039.lod.glb",
+    "triangles": 17548,
+    "lodTriangles": 4386,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        0.254000000000004,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 4.491999999999996,
+      "radius": 3
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

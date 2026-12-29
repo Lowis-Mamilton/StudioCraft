@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "id": "08-0003",
+  "productCode": null,
+  "name": "08-0003",
+  "units": "mm",
+  "source": {
+    "file": "08-0003.step",
+    "sha256": "0c9fb30254545a505266ed876cf2b87ed15fba9b98210f571d117d06b0b245ab",
+    "bytes": 639651
+  },
+  "bounds": {
+    "min": [
+      -6,
+      -5.994593620300293,
+      0
+    ],
+    "max": [
+      6,
+      5.999973773956299,
+      7.650000095367432
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0003.glb",
+    "lod": "08-0003.lod.glb",
+    "triangles": 7206,
+    "lodTriangles": 2252,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        0,
+        7.550000000000001
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 7.45,
+      "radius": 1.9999999999999996
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        -1.734723475976807e-15,
+        1.908264967558046,
+        3.825
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 4.062243847264991,
+      "radius": 1.5000000000000004
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

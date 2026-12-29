@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "08-0017",
+  "productCode": "08-0017",
+  "name": "6mm x 30mm bearing tube",
+  "units": "mm",
+  "source": {
+    "file": "08-0017.STEP",
+    "sha256": "977fd7498bc87898dda847dd38153ee16ecb7740aa083b69180c23a9be0ab384",
+    "bytes": 14656
+  },
+  "bounds": {
+    "min": [
+      -5.099999904632568,
+      0,
+      -5.099999904632568
+    ],
+    "max": [
+      5.099999904632568,
+      30,
+      5.099999904632568
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0017.glb",
+    "lod": "08-0017.lod.glb",
+    "triangles": 400,
+    "lodTriangles": 180,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "bore6",
+      "position": [
+        0,
+        30,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 30,
+      "radius": 3.0999999999999996
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

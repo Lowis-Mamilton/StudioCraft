@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "id": "13-0024",
+  "productCode": "13-0024",
+  "name": "Metal Gear - 24 Tooth",
+  "units": "mm",
+  "source": {
+    "file": "13-0024.step",
+    "sha256": "0b2bf3e0f2036e43d7ff58a895bb8569da26c271e5aa7b91e2fd97e136cb8252",
+    "bytes": 299447
+  },
+  "bounds": {
+    "min": [
+      0,
+      -12.921918869018555,
+      -12.921918869018555
+    ],
+    "max": [
+      7,
+      12.921918869018555,
+      12.921918869018555
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "13-0024.glb",
+    "lod": "13-0024.lod.glb",
+    "triangles": 2108,
+    "lodTriangles": 1026,
+    "colors": [
+      "#c8d2d8"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        -8,
+        -4.5278791600782836e-13
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.0000000000004863
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        -2.2737367544323206e-13,
+        7.999999999999774
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.0000000000003624
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        2.2639395800391418e-13,
+        -8.000000000000226
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2.000000000000177
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        8,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "length": 7,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

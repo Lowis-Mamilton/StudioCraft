@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "soft",
+  "productCode": null,
+  "name": "soft",
+  "units": "mm",
+  "source": {
+    "file": "soft.step",
+    "sha256": "1c6d7b946fd8534ac898b73fa2fc0f74e7aa445fed35a71bdc22077a34d988f9",
+    "bytes": 19864
+  },
+  "bounds": {
+    "min": [
+      0,
+      6.024369716644287,
+      0
+    ],
+    "max": [
+      14.223999977111816,
+      37.2663688659668,
+      2
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "soft.glb",
+    "lod": "soft.lod.glb",
+    "triangles": 144,
+    "lodTriangles": 64,
+    "colors": [
+      "#030303"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        7.112,
+        13.136369529983801,
+        2
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 2,
+      "radius": 1.5240000000000002
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

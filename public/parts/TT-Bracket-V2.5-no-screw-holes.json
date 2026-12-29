@@ -1,0 +1,231 @@
+{
+  "formatVersion": 1,
+  "id": "TT-Bracket-V2.5-no-screw-holes",
+  "productCode": null,
+  "name": "TT Bracket V2.5(no screw holes)",
+  "units": "mm",
+  "source": {
+    "file": "TT Bracket V2.5(no screw holes).step",
+    "sha256": "0415eaa885520791bf275f48551ca63a9e3458f0c3040e6f168a182146c2307c",
+    "bytes": 109654
+  },
+  "bounds": {
+    "min": [
+      -3.25,
+      -1,
+      0
+    ],
+    "max": [
+      44.75,
+      29,
+      14
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "TT-Bracket-V2.5-no-screw-holes.glb",
+    "lod": "TT-Bracket-V2.5-no-screw-holes.lod.glb",
+    "triangles": 1676,
+    "lodTriangles": 768,
+    "colors": [
+      "#60574e"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4.750000000000001,
+        27.4,
+        8.000000000000169
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.0999999999999943
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        12.749999999999998,
+        27.4,
+        8.000000000000112
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.0999999999999943
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        20.749999999999996,
+        27.4,
+        8.000000000000055
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.0999999999999943
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        28.749999999999993,
+        27.4,
+        8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.0999999999999943
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        36.74999999999999,
+        27.4,
+        8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 1.6000000000000014,
+      "radius": 2.099999999999998
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        10.49999999999993,
+        23,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999994
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        10.5,
+        3,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999994
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        32.75,
+        4.25,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999958
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        32.75,
+        21.750000000000004,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5499999999999958
+    },
+    {
+      "id": "c10",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        40.49999999999993,
+        23,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5500000000000027
+    },
+    {
+      "id": "c11",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        40.5,
+        3,
+        1.6
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 1.6,
+      "radius": 1.5500000000000027
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

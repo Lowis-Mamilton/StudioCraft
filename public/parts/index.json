@@ -1,0 +1,5791 @@
+{
+  "formatVersion": 1,
+  "parts": [
+    {
+      "id": "01-0003",
+      "productCode": "01-0003",
+      "name": "L Shaped Beam - 3 Hole",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 1180,
+      "glb": "01-0003.glb",
+      "lod": "01-0003.lod.glb",
+      "bounds": {
+        "min": [
+          -1.754129000798403e-16,
+          -1.600000023841858,
+          -14.300000190734863
+        ],
+        "max": [
+          24,
+          12.699999809265137,
+          0
+        ]
+      }
+    },
+    {
+      "id": "01-0005",
+      "productCode": "01-0005",
+      "name": "L Shaped Beam - 5 Hole",
+      "status": "auto",
+      "connectors": 10,
+      "triangles": 1592,
+      "glb": "01-0005.glb",
+      "lod": "01-0005.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -1.600000023841858,
+          -14.300000190734863
+        ],
+        "max": [
+          40,
+          12.699999809265137,
+          0
+        ]
+      }
+    },
+    {
+      "id": "01-0007",
+      "productCode": "01-0007",
+      "name": "L Shaped Beam - 7 Hole",
+      "status": "auto",
+      "connectors": 14,
+      "triangles": 1880,
+      "glb": "01-0007.glb",
+      "lod": "01-0007.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -1.600000023841858,
+          -14.300000190734863
+        ],
+        "max": [
+          56,
+          12.699999809265137,
+          0
+        ]
+      }
+    },
+    {
+      "id": "01-0009",
+      "productCode": "01-0009",
+      "name": "L Shaped Beam - 9 Hole",
+      "status": "auto",
+      "connectors": 18,
+      "triangles": 2180,
+      "glb": "01-0009.glb",
+      "lod": "01-0009.lod.glb",
+      "bounds": {
+        "min": [
+          -1.736531097225807e-16,
+          -1.600000023841858,
+          -14.300000190734863
+        ],
+        "max": [
+          72,
+          12.699999809265137,
+          0
+        ]
+      }
+    },
+    {
+      "id": "01-0021",
+      "productCode": "01-0021",
+      "name": "L Shaped Beam - 21 Hole",
+      "status": "auto",
+      "connectors": 42,
+      "triangles": 4724,
+      "glb": "01-0021.glb",
+      "lod": "01-0021.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -1.600000023841858,
+          -14.300000190734863
+        ],
+        "max": [
+          168,
+          12.699999809265137,
+          4.3368086899420177e-16
+        ]
+      }
+    },
+    {
+      "id": "01-0029",
+      "productCode": "01-0029",
+      "name": "L Shaped Beam - 29 Hole",
+      "status": "auto",
+      "connectors": 58,
+      "triangles": 6452,
+      "glb": "01-0029.glb",
+      "lod": "01-0029.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -1.600000023841858,
+          -14.300000190734863
+        ],
+        "max": [
+          232,
+          12.699999809265137,
+          4.3368086899420177e-16
+        ]
+      }
+    },
+    {
+      "id": "01-0037",
+      "productCode": "01-0037",
+      "name": "L Shaped Beam - 37 Hole",
+      "status": "auto",
+      "connectors": 74,
+      "triangles": 8180,
+      "glb": "01-0037.glb",
+      "lod": "01-0037.lod.glb",
+      "bounds": {
+        "min": [
+          -1.7811893211830139e-16,
+          -1.600000023841858,
+          -14.300000190734863
+        ],
+        "max": [
+          296,
+          12.699999809265137,
+          0
+        ]
+      }
+    },
+    {
+      "id": "01-0313",
+      "productCode": "01-0313",
+      "name": "L Shaped Beam XL - 13 Hole",
+      "status": "auto",
+      "connectors": 78,
+      "triangles": 8628,
+      "glb": "01-0313.glb",
+      "lod": "01-0313.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          288
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "01-0317",
+      "productCode": "01-0317",
+      "name": "L Shaped Beam XL - 17 Hole",
+      "status": "auto",
+      "connectors": 102,
+      "triangles": 11204,
+      "glb": "01-0317.glb",
+      "lod": "01-0317.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          256
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "01-0321",
+      "productCode": "01-0321",
+      "name": "L Shaped Beam XL - 21 Hole",
+      "status": "auto",
+      "connectors": 126,
+      "triangles": 13796,
+      "glb": "01-0321.glb",
+      "lod": "01-0321.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          224
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "01-0329",
+      "productCode": "01-0329",
+      "name": "L Shaped Beam XL - 29 Hole",
+      "status": "auto",
+      "connectors": 174,
+      "triangles": 18980,
+      "glb": "01-0329.glb",
+      "lod": "01-0329.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          160
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "01-0337",
+      "productCode": "01-0337",
+      "name": "L Shaped Beam XL - 37 Hole",
+      "status": "auto",
+      "connectors": 222,
+      "triangles": 24164,
+      "glb": "01-0337.glb",
+      "lod": "01-0337.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          96
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "01-0349",
+      "productCode": "01-0349",
+      "name": "L Shaped Beam XL - 49 Hole",
+      "status": "auto",
+      "connectors": 294,
+      "triangles": 31940,
+      "glb": "01-0349.glb",
+      "lod": "01-0349.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          0
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "02-0003",
+      "productCode": "02-0003",
+      "name": "Flat Beam - 3 Hole",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 776,
+      "glb": "02-0003.glb",
+      "lod": "02-0003.lod.glb",
+      "bounds": {
+        "min": [
+          -4.849999904632568,
+          0,
+          -4.849999904632568
+        ],
+        "max": [
+          20.850000381469727,
+          1.600000023841858,
+          4.849999904632568
+        ]
+      }
+    },
+    {
+      "id": "02-0005",
+      "productCode": "02-0005",
+      "name": "Flat Beam - 5 Hole",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 960,
+      "glb": "02-0005.glb",
+      "lod": "02-0005.lod.glb",
+      "bounds": {
+        "min": [
+          -4.841794490814209,
+          0,
+          -4.849999904632568
+        ],
+        "max": [
+          36.841793060302734,
+          1.600000023841858,
+          4.849999904632568
+        ]
+      }
+    },
+    {
+      "id": "02-0007",
+      "productCode": "02-0007",
+      "name": "Flat Beam - 7 Hole",
+      "status": "auto",
+      "connectors": 7,
+      "triangles": 1112,
+      "glb": "02-0007.glb",
+      "lod": "02-0007.lod.glb",
+      "bounds": {
+        "min": [
+          -4.838693618774414,
+          0,
+          -4.849999904632568
+        ],
+        "max": [
+          52.83869171142578,
+          1.600000023841858,
+          4.849999904632568
+        ]
+      }
+    },
+    {
+      "id": "02-0009",
+      "productCode": "02-0009",
+      "name": "Flat Beam - 9 Hole",
+      "status": "auto",
+      "connectors": 9,
+      "triangles": 1216,
+      "glb": "02-0009.glb",
+      "lod": "02-0009.lod.glb",
+      "bounds": {
+        "min": [
+          -4.836438179016113,
+          0,
+          -4.849999904632568
+        ],
+        "max": [
+          68.83644104003906,
+          1.600000023841858,
+          4.849999904632568
+        ]
+      }
+    },
+    {
+      "id": "02-0011",
+      "productCode": "02-0011",
+      "name": "Flat Beam - 11 Hole",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 1344,
+      "glb": "02-0011.glb",
+      "lod": "02-0011.lod.glb",
+      "bounds": {
+        "min": [
+          -4.833434581756592,
+          0,
+          -4.849999904632568
+        ],
+        "max": [
+          84.83343505859375,
+          1.600000023841858,
+          4.849999904632568
+        ]
+      }
+    },
+    {
+      "id": "03-0001",
+      "productCode": "03-0001",
+      "name": "Beam Joiner - 1D Straight",
+      "status": "auto",
+      "connectors": 18,
+      "triangles": 2180,
+      "glb": "03-0001.glb",
+      "lod": "03-0001.lod.glb",
+      "bounds": {
+        "min": [
+          -51.05500411987305,
+          -11.199999809265137,
+          -12.79898738861084
+        ],
+        "max": [
+          20.94499397277832,
+          0,
+          -1.598987102508545
+        ]
+      }
+    },
+    {
+      "id": "03-0002",
+      "productCode": "03-0002",
+      "name": "Beam Joiner - 2D Right Angle",
+      "status": "auto",
+      "connectors": 15,
+      "triangles": 2072,
+      "glb": "03-0002.glb",
+      "lod": "03-0002.lod.glb",
+      "bounds": {
+        "min": [
+          -11.855006217956543,
+          -11.199999809265137,
+          -35.998985290527344
+        ],
+        "max": [
+          22.544994354248047,
+          1.734723475976807e-15,
+          -1.598987102508545
+        ]
+      }
+    },
+    {
+      "id": "03-0003",
+      "productCode": "03-0003",
+      "name": "Beam Joiner - 3D Right Angle",
+      "status": "auto",
+      "connectors": 21,
+      "triangles": 2672,
+      "glb": "03-0003.glb",
+      "lod": "03-0003.lod.glb",
+      "bounds": {
+        "min": [
+          -11.855006217956543,
+          -34.400001525878906,
+          -35.998985290527344
+        ],
+        "max": [
+          22.544994354248047,
+          1.5801468452455937e-15,
+          -1.598987102508545
+        ]
+      }
+    },
+    {
+      "id": "03-0004",
+      "productCode": null,
+      "name": "03-0004",
+      "status": "auto",
+      "connectors": 15,
+      "triangles": 2072,
+      "glb": "03-0004.glb",
+      "lod": "03-0004.lod.glb",
+      "bounds": {
+        "min": [
+          -11.855006217956543,
+          -11.199999809265137,
+          -35.998985290527344
+        ],
+        "max": [
+          22.544994354248047,
+          1.734723475976807e-15,
+          -1.598987102508545
+        ]
+      }
+    },
+    {
+      "id": "03-0005",
+      "productCode": null,
+      "name": "03-0005",
+      "status": "auto",
+      "connectors": 21,
+      "triangles": 2672,
+      "glb": "03-0005.glb",
+      "lod": "03-0005.lod.glb",
+      "bounds": {
+        "min": [
+          -11.855006217956543,
+          -34.400001525878906,
+          -35.998985290527344
+        ],
+        "max": [
+          22.544994354248047,
+          1.5801468452455937e-15,
+          -1.598987102508545
+        ]
+      }
+    },
+    {
+      "id": "03-0031",
+      "productCode": null,
+      "name": "03-0031",
+      "status": "auto",
+      "connectors": 54,
+      "triangles": 6052,
+      "glb": "03-0031.glb",
+      "lod": "03-0031.lod.glb",
+      "bounds": {
+        "min": [
+          -68.43352508544922,
+          10.773897171020508,
+          0
+        ],
+        "max": [
+          -41.233524322509766,
+          37.97389602661133,
+          72
+        ]
+      }
+    },
+    {
+      "id": "03-0032",
+      "productCode": null,
+      "name": "03-0032",
+      "status": "auto",
+      "connectors": 99,
+      "triangles": 10968,
+      "glb": "03-0032.glb",
+      "lod": "03-0032.lod.glb",
+      "bounds": {
+        "min": [
+          -72.39413452148438,
+          -27.200000762939453,
+          -46.37510681152344
+        ],
+        "max": [
+          2.0058672428131104,
+          8.673617379884035e-16,
+          28.024892807006836
+        ]
+      }
+    },
+    {
+      "id": "03-0033",
+      "productCode": null,
+      "name": "03-0033",
+      "status": "auto",
+      "connectors": 135,
+      "triangles": 14912,
+      "glb": "03-0033.glb",
+      "lod": "03-0033.lod.glb",
+      "bounds": {
+        "min": [
+          -72.39413452148438,
+          -74.4000015258789,
+          -46.37510681152344
+        ],
+        "max": [
+          2.0058672428131104,
+          8.673617379884035e-16,
+          28.024892807006836
+        ]
+      }
+    },
+    {
+      "id": "03-0301",
+      "productCode": "03-0301",
+      "name": "Beam Joiner XL - 1D Straight",
+      "status": "auto",
+      "connectors": 54,
+      "triangles": 6052,
+      "glb": "03-0301.glb",
+      "lod": "03-0301.lod.glb",
+      "bounds": {
+        "min": [
+          -68.43352508544922,
+          10.773897171020508,
+          0
+        ],
+        "max": [
+          -41.233524322509766,
+          37.97389602661133,
+          72
+        ]
+      }
+    },
+    {
+      "id": "03-0302",
+      "productCode": "03-0302",
+      "name": "Beam Joiner XL - 2D Right Angle",
+      "status": "auto",
+      "connectors": 99,
+      "triangles": 10968,
+      "glb": "03-0302.glb",
+      "lod": "03-0302.lod.glb",
+      "bounds": {
+        "min": [
+          -72.39413452148438,
+          -27.200000762939453,
+          -46.37510681152344
+        ],
+        "max": [
+          2.0058672428131104,
+          8.673617379884035e-16,
+          28.024892807006836
+        ]
+      }
+    },
+    {
+      "id": "03-0303",
+      "productCode": "03-0303",
+      "name": "Beam Joiner XL - 3D Right Angle",
+      "status": "auto",
+      "connectors": 135,
+      "triangles": 14912,
+      "glb": "03-0303.glb",
+      "lod": "03-0303.lod.glb",
+      "bounds": {
+        "min": [
+          -72.39413452148438,
+          -74.4000015258789,
+          -46.37510681152344
+        ],
+        "max": [
+          2.0058672428131104,
+          8.673617379884035e-16,
+          28.024892807006836
+        ]
+      }
+    },
+    {
+      "id": "04-0303",
+      "productCode": "04-0303",
+      "name": "Gusset Plate 3 x 3 Hole",
+      "status": "auto",
+      "connectors": 9,
+      "triangles": 1552,
+      "glb": "04-0303.glb",
+      "lod": "04-0303.lod.glb",
+      "bounds": {
+        "min": [
+          -24.799999237060547,
+          -1.600000023841858,
+          -24.799999237060547
+        ],
+        "max": [
+          -0.800000011920929,
+          0,
+          -0.800000011920929
+        ]
+      }
+    },
+    {
+      "id": "04-0305",
+      "productCode": "04-0305",
+      "name": "Gusset Plate 3 x 5 Hole",
+      "status": "auto",
+      "connectors": 15,
+      "triangles": 2168,
+      "glb": "04-0305.glb",
+      "lod": "04-0305.lod.glb",
+      "bounds": {
+        "min": [
+          -40.79999923706055,
+          -1.600000023841858,
+          -24.799999237060547
+        ],
+        "max": [
+          -0.800000011920929,
+          0,
+          -0.800000011920929
+        ]
+      }
+    },
+    {
+      "id": "04-0307",
+      "productCode": "04-0307",
+      "name": "Gusset Plate 3 x 7 Hole",
+      "status": "auto",
+      "connectors": 21,
+      "triangles": 2608,
+      "glb": "04-0307.glb",
+      "lod": "04-0307.lod.glb",
+      "bounds": {
+        "min": [
+          -56.79999923706055,
+          -1.600000023841858,
+          -24.799999237060547
+        ],
+        "max": [
+          -0.800000011920929,
+          0,
+          -0.800000011920929
+        ]
+      }
+    },
+    {
+      "id": "04-0309",
+      "productCode": "04-0309",
+      "name": "Gusset Plate 3 x 9 Hole",
+      "status": "auto",
+      "connectors": 27,
+      "triangles": 3072,
+      "glb": "04-0309.glb",
+      "lod": "04-0309.lod.glb",
+      "bounds": {
+        "min": [
+          -72.80000305175781,
+          -1.600000023841858,
+          -24.799999237060547
+        ],
+        "max": [
+          -0.800000011920929,
+          0,
+          -0.800000011920929
+        ]
+      }
+    },
+    {
+      "id": "04-0505",
+      "productCode": "04-0505",
+      "name": "Gusset Plate 5 x 5 Hole",
+      "status": "auto",
+      "connectors": 25,
+      "triangles": 3072,
+      "glb": "04-0505.glb",
+      "lod": "04-0505.lod.glb",
+      "bounds": {
+        "min": [
+          -40.79999923706055,
+          -1.600000023841858,
+          -40.79999923706055
+        ],
+        "max": [
+          -0.800000011920929,
+          0,
+          -0.800000011920929
+        ]
+      }
+    },
+    {
+      "id": "04-0921",
+      "productCode": "04-0921",
+      "name": "Gusset Plate 9 x 21 Hole",
+      "status": "auto",
+      "connectors": 189,
+      "triangles": 20536,
+      "glb": "04-0921.glb",
+      "lod": "04-0921.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          -168
+        ],
+        "max": [
+          72,
+          1.600000023841858,
+          0
+        ]
+      }
+    },
+    {
+      "id": "05-0303",
+      "productCode": "05-0303",
+      "name": "Flanged Plate 3 x 3 Hole",
+      "status": "auto",
+      "connectors": 15,
+      "triangles": 2200,
+      "glb": "05-0303.glb",
+      "lod": "05-0303.lod.glb",
+      "bounds": {
+        "min": [
+          -28.799999237060547,
+          -14.300000190734863,
+          -24.799999237060547
+        ],
+        "max": [
+          3.200000047683716,
+          0,
+          -0.800000011920929
+        ]
+      }
+    },
+    {
+      "id": "05-0305",
+      "productCode": "05-0305",
+      "name": "Flanged Plate 3 x 5 Hole",
+      "status": "auto",
+      "connectors": 21,
+      "triangles": 2680,
+      "glb": "05-0305.glb",
+      "lod": "05-0305.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -12.699999809265137,
+          -24
+        ],
+        "max": [
+          48,
+          1.600000023841858,
+          0
+        ]
+      }
+    },
+    {
+      "id": "05-0307",
+      "productCode": "05-0307",
+      "name": "Flanged Plate 3 x 7 Hole",
+      "status": "auto",
+      "connectors": 27,
+      "triangles": 3216,
+      "glb": "05-0307.glb",
+      "lod": "05-0307.lod.glb",
+      "bounds": {
+        "min": [
+          -60.79999923706055,
+          -14.300000190734863,
+          -24.799999237060547
+        ],
+        "max": [
+          3.200000047683716,
+          4.3368086899420177e-16,
+          -0.800000011920929
+        ]
+      }
+    },
+    {
+      "id": "05-0309",
+      "productCode": "05-0309",
+      "name": "Flanged Plate 3 x 9 Hole",
+      "status": "auto",
+      "connectors": 33,
+      "triangles": 3848,
+      "glb": "05-0309.glb",
+      "lod": "05-0309.lod.glb",
+      "bounds": {
+        "min": [
+          -54.36211395263672,
+          -14.300000190734863,
+          17.42545509338379
+        ],
+        "max": [
+          25.637887954711914,
+          8.673617379884035e-16,
+          41.425453186035156
+        ]
+      }
+    },
+    {
+      "id": "06-0005",
+      "productCode": "06-0005",
+      "name": "C Shaped Beam - 5 Hole",
+      "status": "auto",
+      "connectors": 25,
+      "triangles": 3224,
+      "glb": "06-0005.glb",
+      "lod": "06-0005.lod.glb",
+      "bounds": {
+        "min": [
+          -40.79524612426758,
+          -14.300000190734863,
+          -28.799999237060547
+        ],
+        "max": [
+          -0.800000011920929,
+          0,
+          3.200000047683716
+        ]
+      }
+    },
+    {
+      "id": "06-0009",
+      "productCode": "06-0009",
+      "name": "C Shaped Beam - 9 Hole",
+      "status": "auto",
+      "connectors": 45,
+      "triangles": 5144,
+      "glb": "06-0009.glb",
+      "lod": "06-0009.lod.glb",
+      "bounds": {
+        "min": [
+          -58.503482818603516,
+          -7.55690336227417,
+          320
+        ],
+        "max": [
+          -26.50348472595215,
+          6.743096351623535,
+          392
+        ]
+      }
+    },
+    {
+      "id": "06-0013",
+      "productCode": "06-0013",
+      "name": "C Shaped Beam - 13 Hole",
+      "status": "auto",
+      "connectors": 65,
+      "triangles": 7288,
+      "glb": "06-0013.glb",
+      "lod": "06-0013.lod.glb",
+      "bounds": {
+        "min": [
+          -58.503482818603516,
+          -7.55690336227417,
+          288
+        ],
+        "max": [
+          -26.50348472595215,
+          6.743096351623535,
+          392
+        ]
+      }
+    },
+    {
+      "id": "06-0017",
+      "productCode": "06-0017",
+      "name": "C Shaped Beam - 17 Hole",
+      "status": "auto",
+      "connectors": 85,
+      "triangles": 9432,
+      "glb": "06-0017.glb",
+      "lod": "06-0017.lod.glb",
+      "bounds": {
+        "min": [
+          -58.503482818603516,
+          -7.55690336227417,
+          256
+        ],
+        "max": [
+          -26.50348472595215,
+          6.743096351623535,
+          392
+        ]
+      }
+    },
+    {
+      "id": "06-0021",
+      "productCode": "06-0021",
+      "name": "C Shaped Beam - 21 Hole",
+      "status": "auto",
+      "connectors": 105,
+      "triangles": 11592,
+      "glb": "06-0021.glb",
+      "lod": "06-0021.lod.glb",
+      "bounds": {
+        "min": [
+          -58.503482818603516,
+          -7.55690336227417,
+          224
+        ],
+        "max": [
+          -26.50348472595215,
+          6.743096351623535,
+          392
+        ]
+      }
+    },
+    {
+      "id": "06-0029",
+      "productCode": "06-0029",
+      "name": "C Shaped Beam - 29 Hole",
+      "status": "auto",
+      "connectors": 145,
+      "triangles": 15912,
+      "glb": "06-0029.glb",
+      "lod": "06-0029.lod.glb",
+      "bounds": {
+        "min": [
+          -58.503482818603516,
+          -7.55690336227417,
+          160
+        ],
+        "max": [
+          -26.50348472595215,
+          6.743096351623535,
+          392
+        ]
+      }
+    },
+    {
+      "id": "06-0037",
+      "productCode": "06-0037",
+      "name": "C Shaped Beam - 37 Hole",
+      "status": "auto",
+      "connectors": 185,
+      "triangles": 20232,
+      "glb": "06-0037.glb",
+      "lod": "06-0037.lod.glb",
+      "bounds": {
+        "min": [
+          -58.503482818603516,
+          -7.55690336227417,
+          96
+        ],
+        "max": [
+          -26.50348472595215,
+          6.743096351623535,
+          392
+        ]
+      }
+    },
+    {
+      "id": "06-0049",
+      "productCode": "06-0049",
+      "name": "C Shaped Beam - 49 Hole",
+      "status": "auto",
+      "connectors": 245,
+      "triangles": 26712,
+      "glb": "06-0049.glb",
+      "lod": "06-0049.lod.glb",
+      "bounds": {
+        "min": [
+          -58.503482818603516,
+          -7.55690336227417,
+          0
+        ],
+        "max": [
+          -26.50348472595215,
+          6.743096351623535,
+          392
+        ]
+      }
+    },
+    {
+      "id": "06-0302",
+      "productCode": null,
+      "name": "06-0302",
+      "status": "auto",
+      "connectors": 148,
+      "triangles": 17584,
+      "glb": "06-0302.glb",
+      "lod": "06-0302.lod.glb",
+      "bounds": {
+        "min": [
+          -37.606414794921875,
+          -16.979995727539062,
+          0
+        ],
+        "max": [
+          -5.805173873901367,
+          15.020004272460938,
+          216
+        ]
+      }
+    },
+    {
+      "id": "06-0304",
+      "productCode": null,
+      "name": "06-0304",
+      "status": "auto",
+      "connectors": 214,
+      "triangles": 25360,
+      "glb": "06-0304.glb",
+      "lod": "06-0304.lod.glb",
+      "bounds": {
+        "min": [
+          -37.606414794921875,
+          -16.979995727539062,
+          0
+        ],
+        "max": [
+          -5.805173873901367,
+          15.020004272460938,
+          312
+        ]
+      }
+    },
+    {
+      "id": "06-0309",
+      "productCode": null,
+      "name": "06-0309",
+      "status": "auto",
+      "connectors": 280,
+      "triangles": 33136,
+      "glb": "06-0309.glb",
+      "lod": "06-0309.lod.glb",
+      "bounds": {
+        "min": [
+          -37.606414794921875,
+          -16.979995727539062,
+          0
+        ],
+        "max": [
+          -5.805173873901367,
+          15.020004272460938,
+          408
+        ]
+      }
+    },
+    {
+      "id": "06-0339",
+      "productCode": "06-0339",
+      "name": "C Shaped Beam XL - 39 Hole",
+      "status": "auto",
+      "connectors": 351,
+      "triangles": 38160,
+      "glb": "06-0339.glb",
+      "lod": "06-0339.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -1.600000023841858,
+          -32
+        ],
+        "max": [
+          312,
+          28.899999618530273,
+          0
+        ]
+      }
+    },
+    {
+      "id": "06-0347",
+      "productCode": "06-0347",
+      "name": "C Shaped Beam XL - 47 Hole",
+      "status": "auto",
+      "connectors": 423,
+      "triangles": 45936,
+      "glb": "06-0347.glb",
+      "lod": "06-0347.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -1.600000023841858,
+          -32
+        ],
+        "max": [
+          376,
+          28.899999618530273,
+          0
+        ]
+      }
+    },
+    {
+      "id": "06-2216",
+      "productCode": "06-2216",
+      "name": "C Shaped Beam XL2 - 216mm",
+      "status": "auto",
+      "connectors": 148,
+      "triangles": 17584,
+      "glb": "06-2216.glb",
+      "lod": "06-2216.lod.glb",
+      "bounds": {
+        "min": [
+          -37.606414794921875,
+          -16.979995727539062,
+          0
+        ],
+        "max": [
+          -5.805173873901367,
+          15.020004272460938,
+          216
+        ]
+      }
+    },
+    {
+      "id": "06-2232",
+      "productCode": "06-2232",
+      "name": "C Shaped Beam XL2 - 232mm",
+      "status": "auto",
+      "connectors": 282,
+      "triangles": 38552,
+      "glb": "06-2232.glb",
+      "lod": "06-2232.lod.glb",
+      "bounds": {
+        "min": [
+          -20,
+          -2.8406096919120216e-14,
+          -24
+        ],
+        "max": [
+          212,
+          48,
+          24
+        ]
+      }
+    },
+    {
+      "id": "06-2296",
+      "productCode": "06-2296",
+      "name": "C Shaped Beam XL2 - 296mm",
+      "status": "auto",
+      "connectors": 360,
+      "triangles": 49032,
+      "glb": "06-2296.glb",
+      "lod": "06-2296.lod.glb",
+      "bounds": {
+        "min": [
+          -84,
+          -3.621235256101585e-14,
+          -24
+        ],
+        "max": [
+          212,
+          48,
+          24
+        ]
+      }
+    },
+    {
+      "id": "06-2424",
+      "productCode": "06-2424",
+      "name": "C Shaped Beam XL2 - 424mm",
+      "status": "auto",
+      "connectors": 516,
+      "triangles": 69992,
+      "glb": "06-2424.glb",
+      "lod": "06-2424.lod.glb",
+      "bounds": {
+        "min": [
+          -212,
+          0,
+          -24
+        ],
+        "max": [
+          212,
+          48,
+          24
+        ]
+      }
+    },
+    {
+      "id": "07-0001",
+      "productCode": "07-0001",
+      "name": "Micro Servo Flanged Plate",
+      "status": "auto",
+      "connectors": 8,
+      "triangles": 1192,
+      "glb": "07-0001.glb",
+      "lod": "07-0001.lod.glb",
+      "bounds": {
+        "min": [
+          -14.5,
+          5.311205863952637,
+          -12.399999618530273
+        ],
+        "max": [
+          33.5,
+          29.311206817626953,
+          1.600000023841858
+        ]
+      }
+    },
+    {
+      "id": "07-0002",
+      "productCode": "07-0002",
+      "name": "Servo Bracket",
+      "status": "auto",
+      "connectors": 16,
+      "triangles": 2088,
+      "glb": "07-0002.glb",
+      "lod": "07-0002.lod.glb",
+      "bounds": {
+        "min": [
+          -47.951812744140625,
+          -20.799999237060547,
+          20.29800796508789
+        ],
+        "max": [
+          32.048187255859375,
+          0,
+          50.29800796508789
+        ]
+      }
+    },
+    {
+      "id": "07-0004",
+      "productCode": "07-0004",
+      "name": "Bearing Beam - 5 Hole",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 964,
+      "glb": "07-0004.glb",
+      "lod": "07-0004.lod.glb",
+      "bounds": {
+        "min": [
+          -62.44414520263672,
+          0,
+          -1.600000023841858
+        ],
+        "max": [
+          -22.4522647857666,
+          9.600000381469727,
+          0
+        ]
+      }
+    },
+    {
+      "id": "07-0005",
+      "productCode": "07-0005",
+      "name": "Motor Plate - Double Flanged - 5 x 7 Hole",
+      "status": "auto",
+      "connectors": 38,
+      "triangles": 4624,
+      "glb": "07-0005.glb",
+      "lod": "07-0005.lod.glb",
+      "bounds": {
+        "min": [
+          -60.153961181640625,
+          -14.300000190734863,
+          -46.400001525878906
+        ],
+        "max": [
+          3.846038818359375,
+          0,
+          1.600000023841858
+        ]
+      }
+    },
+    {
+      "id": "07-0006",
+      "productCode": "07-0006",
+      "name": "Servo Horn Wheel Brace - Short",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 504,
+      "glb": "07-0006.glb",
+      "lod": "07-0006.lod.glb",
+      "bounds": {
+        "min": [
+          -82.77069091796875,
+          0,
+          -15.764084815979004
+        ],
+        "max": [
+          -42.7801628112793,
+          9.600000381469727,
+          -7.764085292816162
+        ]
+      }
+    },
+    {
+      "id": "07-0007",
+      "productCode": "07-0007",
+      "name": "Servo Horn Wheel Brace - Long",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 1336,
+      "glb": "07-0007.glb",
+      "lod": "07-0007.lod.glb",
+      "bounds": {
+        "min": [
+          -86.23652648925781,
+          0,
+          -32.15288162231445
+        ],
+        "max": [
+          1.7634752988815308,
+          9.600000381469727,
+          17.44711685180664
+        ]
+      }
+    },
+    {
+      "id": "07-0008-L",
+      "productCode": "07-0008",
+      "name": "TT motor shared bracket (set of left and right) with M3 screw (07-0008 L)",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 1676,
+      "glb": "07-0008-L.glb",
+      "lod": "07-0008-L.lod.glb",
+      "bounds": {
+        "min": [
+          -3.25,
+          -1,
+          0
+        ],
+        "max": [
+          44.75,
+          29,
+          14
+        ]
+      }
+    },
+    {
+      "id": "07-0008-R",
+      "productCode": "07-0008",
+      "name": "TT motor shared bracket (set of left and right) with M3 screw (07-0008 R)",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 1676,
+      "glb": "07-0008-R.glb",
+      "lod": "07-0008-R.lod.glb",
+      "bounds": {
+        "min": [
+          -3.25,
+          -1,
+          0
+        ],
+        "max": [
+          44.75,
+          29,
+          14
+        ]
+      }
+    },
+    {
+      "id": "07-0010",
+      "productCode": "07-0010",
+      "name": "DC Motor Hub Bracket (EOL)",
+      "status": "auto",
+      "connectors": 24,
+      "triangles": 24096,
+      "glb": "07-0010.glb",
+      "lod": "07-0010.lod.glb",
+      "bounds": {
+        "min": [
+          -22,
+          -22,
+          -1.825669615281738e-15
+        ],
+        "max": [
+          25,
+          22,
+          8
+        ]
+      }
+    },
+    {
+      "id": "07-0011",
+      "productCode": "07-0011",
+      "name": "DC Motor Hub Bracket",
+      "status": "auto",
+      "connectors": 38,
+      "triangles": 13610,
+      "glb": "07-0011.glb",
+      "lod": "07-0011.lod.glb",
+      "bounds": {
+        "min": [
+          -22,
+          -22,
+          0
+        ],
+        "max": [
+          22,
+          22,
+          12
+        ]
+      }
+    },
+    {
+      "id": "07-2331",
+      "productCode": "07-2331",
+      "name": "Motor Plate - Double Flanged - 23 x 31 Hole",
+      "status": "auto",
+      "connectors": 660,
+      "triangles": 71600,
+      "glb": "07-2331.glb",
+      "lod": "07-2331.lod.glb",
+      "bounds": {
+        "min": [
+          -128,
+          0,
+          -96
+        ],
+        "max": [
+          128,
+          14.199999809265137,
+          96
+        ]
+      }
+    },
+    {
+      "id": "07-AM3103",
+      "productCode": "07-AM3103",
+      "name": "DC Motor Double Flanged Bracket – am3103",
+      "status": "auto",
+      "connectors": 40,
+      "triangles": 4784,
+      "glb": "07-AM3103.glb",
+      "lod": "07-AM3103.lod.glb",
+      "bounds": {
+        "min": [
+          -59.75395965576172,
+          -14.399999618530273,
+          -45.5
+        ],
+        "max": [
+          4.246038913726807,
+          1.3791051634015616e-13,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "07-AM3637",
+      "productCode": "07-AM3637",
+      "name": "DC Motor Double Flanged Bracket – am3637",
+      "status": "auto",
+      "connectors": 38,
+      "triangles": 4584,
+      "glb": "07-AM3637.glb",
+      "lod": "07-AM3637.lod.glb",
+      "bounds": {
+        "min": [
+          -59.75395965576172,
+          -14.399999618530273,
+          -45.5
+        ],
+        "max": [
+          4.246038913726807,
+          1.3791051634015616e-13,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "08-0002",
+      "productCode": null,
+      "name": "08-0002",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 8052,
+      "glb": "08-0002.glb",
+      "lod": "08-0002.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -5.994985580444336,
+          0
+        ],
+        "max": [
+          6,
+          5.999912738800049,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0003",
+      "productCode": null,
+      "name": "08-0003",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 7206,
+      "glb": "08-0003.glb",
+      "lod": "08-0003.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -5.994593620300293,
+          0
+        ],
+        "max": [
+          6,
+          5.999973773956299,
+          7.650000095367432
+        ]
+      }
+    },
+    {
+      "id": "08-0005",
+      "productCode": null,
+      "name": "08-0005",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 7770,
+      "glb": "08-0005.glb",
+      "lod": "08-0005.lod.glb",
+      "bounds": {
+        "min": [
+          -15.987024307250977,
+          0,
+          -16
+        ],
+        "max": [
+          15.987024307250977,
+          8.800000190734863,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0006",
+      "productCode": "08-0006",
+      "name": "4mm Omni Flat Wheel Nut",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 6944,
+      "glb": "08-0006.glb",
+      "lod": "08-0006.lod.glb",
+      "bounds": {
+        "min": [
+          -15.988259315490723,
+          -2.901012763345534e-12,
+          -16
+        ],
+        "max": [
+          15.988259315490723,
+          2.4000000953674316,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0007",
+      "productCode": "08-0007",
+      "name": "4mm hub with M4 set screw",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 22102,
+      "glb": "08-0007.glb",
+      "lod": "08-0007.lod.glb",
+      "bounds": {
+        "min": [
+          -10.5,
+          -9.364624960900292e-13,
+          -10.5
+        ],
+        "max": [
+          10.5,
+          8.800000190734863,
+          10.5
+        ]
+      }
+    },
+    {
+      "id": "08-0008",
+      "productCode": "08-0008",
+      "name": "6mm hub with M4 set screw",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 20062,
+      "glb": "08-0008.glb",
+      "lod": "08-0008.lod.glb",
+      "bounds": {
+        "min": [
+          -10.5,
+          -9.364624960900292e-13,
+          -10.5
+        ],
+        "max": [
+          10.5,
+          8.800000190734863,
+          10.5
+        ]
+      }
+    },
+    {
+      "id": "08-0010",
+      "productCode": null,
+      "name": "08-0010",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 7622,
+      "glb": "08-0010.glb",
+      "lod": "08-0010.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -5.994985580444336,
+          0
+        ],
+        "max": [
+          6,
+          5.999912738800049,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0013",
+      "productCode": "08-0013",
+      "name": "6mm Omni thin Wheel",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 7458,
+      "glb": "08-0013.glb",
+      "lod": "08-0013.lod.glb",
+      "bounds": {
+        "min": [
+          -15.987024307250977,
+          0,
+          -16
+        ],
+        "max": [
+          15.987024307250977,
+          8.800000190734863,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0014",
+      "productCode": "08-0014",
+      "name": "6mm Omni Flat Wheel Nut",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 8436,
+      "glb": "08-0014.glb",
+      "lod": "08-0014.lod.glb",
+      "bounds": {
+        "min": [
+          -15.988259315490723,
+          -2.901012763345534e-12,
+          -16
+        ],
+        "max": [
+          15.988259315490723,
+          2.4000000953674316,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0015",
+      "productCode": "08-0015",
+      "name": "4mm x 15mm bearing tube",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 616,
+      "glb": "08-0015.glb",
+      "lod": "08-0015.lod.glb",
+      "bounds": {
+        "min": [
+          -3.5,
+          0,
+          -3.5
+        ],
+        "max": [
+          3.5,
+          15,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "08-0017",
+      "productCode": "08-0017",
+      "name": "6mm x 30mm bearing tube",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 400,
+      "glb": "08-0017.glb",
+      "lod": "08-0017.lod.glb",
+      "bounds": {
+        "min": [
+          -5.099999904632568,
+          0,
+          -5.099999904632568
+        ],
+        "max": [
+          5.099999904632568,
+          30,
+          5.099999904632568
+        ]
+      }
+    },
+    {
+      "id": "08-0018",
+      "productCode": "08-0018",
+      "name": "6mm x 15mm bearing tube",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 472,
+      "glb": "08-0018.glb",
+      "lod": "08-0018.lod.glb",
+      "bounds": {
+        "min": [
+          -5.094223499298096,
+          0,
+          -5.099999904632568
+        ],
+        "max": [
+          5.094223499298096,
+          15,
+          5.099999904632568
+        ]
+      }
+    },
+    {
+      "id": "08-0019",
+      "productCode": "08-0019",
+      "name": "4mm axle collar with M4 set screw",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 7206,
+      "glb": "08-0019.glb",
+      "lod": "08-0019.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -5.994593620300293,
+          0
+        ],
+        "max": [
+          6,
+          5.999973773956299,
+          7.650000095367432
+        ]
+      }
+    },
+    {
+      "id": "08-0019-screw",
+      "productCode": null,
+      "name": "08-0019(screw)",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 10930,
+      "glb": "08-0019-screw.glb",
+      "lod": "08-0019-screw.lod.glb",
+      "bounds": {
+        "min": [
+          -2.75,
+          -2.5,
+          -2.75
+        ],
+        "max": [
+          2.75,
+          5,
+          2.75
+        ]
+      }
+    },
+    {
+      "id": "08-0020",
+      "productCode": "08-0020",
+      "name": "4mm to 6mm Adaptor with M4 set screw",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 7646,
+      "glb": "08-0020.glb",
+      "lod": "08-0020.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -5.994985580444336,
+          0
+        ],
+        "max": [
+          6,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0021",
+      "productCode": "08-0021",
+      "name": "4mm to 4mm coupling with M4 set screw",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 8040,
+      "glb": "08-0021.glb",
+      "lod": "08-0021.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -5.994985580444336,
+          0
+        ],
+        "max": [
+          6,
+          5.999903202056885,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0024",
+      "productCode": "08-0024",
+      "name": "4mm Omni Thin Wheel with M4 set screw",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 7764,
+      "glb": "08-0024.glb",
+      "lod": "08-0024.lod.glb",
+      "bounds": {
+        "min": [
+          -15.987024307250977,
+          0,
+          -16
+        ],
+        "max": [
+          15.987024307250977,
+          8.800000190734863,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0030",
+      "productCode": "08-0030",
+      "name": "4mm x 30mm bearing tube",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 512,
+      "glb": "08-0030.glb",
+      "lod": "08-0030.lod.glb",
+      "bounds": {
+        "min": [
+          -3.493093490600586,
+          0,
+          -3.5
+        ],
+        "max": [
+          3.493093490600586,
+          30,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "08-0032",
+      "productCode": "08-0032",
+      "name": "6mm axle collar with M4 set screw",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 7954,
+      "glb": "08-0032.glb",
+      "lod": "08-0032.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -5.994593620300293,
+          0
+        ],
+        "max": [
+          6,
+          5.99983549118042,
+          7.650000095367432
+        ]
+      }
+    },
+    {
+      "id": "08-0033",
+      "productCode": "08-0033",
+      "name": "6mm to 6mm coupling with M4 set screw",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 6842,
+      "glb": "08-0033.glb",
+      "lod": "08-0033.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -5.994985580444336,
+          0
+        ],
+        "max": [
+          6,
+          5.999903202056885,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0036",
+      "productCode": "08-0036",
+      "name": "4mm TT Shaft Adapter with M4 set screw",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 3294,
+      "glb": "08-0036.glb",
+      "lod": "08-0036.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -5.993204116821289,
+          -6
+        ],
+        "max": [
+          17.299999237060547,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "id": "08-0037",
+      "productCode": "08-0037",
+      "name": "4mm to TT Adapter",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 8230,
+      "glb": "08-0037.glb",
+      "lod": "08-0037.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -5.994985580444336,
+          0
+        ],
+        "max": [
+          6,
+          5.999903202056885,
+          16
+        ]
+      }
+    },
+    {
+      "id": "08-0039",
+      "productCode": "08-0039",
+      "name": "6mm Flanged Ball Bearing",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 17548,
+      "glb": "08-0039.glb",
+      "lod": "08-0039.lod.glb",
+      "bounds": {
+        "min": [
+          -7.5,
+          -6.776263578034403e-18,
+          -7.5
+        ],
+        "max": [
+          7.5,
+          5,
+          7.5
+        ]
+      }
+    },
+    {
+      "id": "09-0001",
+      "productCode": "09-0001",
+      "name": "M4 Standoff Spacer 32mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 87152,
+      "glb": "09-0001.glb",
+      "lod": "09-0001.lod.glb",
+      "bounds": {
+        "min": [
+          -2.020725965499878,
+          -7.04749543914605e-17,
+          -7
+        ],
+        "max": [
+          6.062177658081055,
+          32,
+          -7.16588020492566e-16
+        ]
+      }
+    },
+    {
+      "id": "09-0003",
+      "productCode": "09-0003",
+      "name": "M4 Standoff Spacer 16mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 73760,
+      "glb": "09-0003.glb",
+      "lod": "09-0003.lod.glb",
+      "bounds": {
+        "min": [
+          -2.020725965499878,
+          0,
+          -7
+        ],
+        "max": [
+          6.062177658081055,
+          16,
+          -6.723068850155649e-16
+        ]
+      }
+    },
+    {
+      "id": "09-0004",
+      "productCode": "09-0004",
+      "name": "M4 Joiner Block - 3 Hole",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 11892,
+      "glb": "09-0004.glb",
+      "lod": "09-0004.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -1.406882943477683e-11,
+          -12
+        ],
+        "max": [
+          28,
+          8,
+          1.2336833282917438e-14
+        ]
+      }
+    },
+    {
+      "id": "10-0028",
+      "productCode": "10-0028",
+      "name": "4mm D Shaft - 28mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 256,
+      "glb": "10-0028.glb",
+      "lod": "10-0028.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -1.9944076538085938,
+          4.396020353292229e-11
+        ],
+        "max": [
+          2,
+          1.5,
+          28
+        ]
+      }
+    },
+    {
+      "id": "10-0036",
+      "productCode": null,
+      "name": "10-0036",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 232,
+      "glb": "10-0036.glb",
+      "lod": "10-0036.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -1.9931689500808716,
+          4.396020353292229e-11
+        ],
+        "max": [
+          2,
+          1.5,
+          36
+        ]
+      }
+    },
+    {
+      "id": "10-0052",
+      "productCode": "10-0052",
+      "name": "4mm D Shaft - 52mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 200,
+      "glb": "10-0052.glb",
+      "lod": "10-0052.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -2,
+          -2.4192816803700334e-13
+        ],
+        "max": [
+          2,
+          1.5,
+          52
+        ]
+      }
+    },
+    {
+      "id": "10-0068",
+      "productCode": null,
+      "name": "10-0068",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 180,
+      "glb": "10-0068.glb",
+      "lod": "10-0068.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -2,
+          4.3960207002369245e-11
+        ],
+        "max": [
+          2,
+          1.5,
+          68
+        ]
+      }
+    },
+    {
+      "id": "10-0080",
+      "productCode": "10-0080",
+      "name": "4mm D Shaft - 80mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 172,
+      "glb": "10-0080.glb",
+      "lod": "10-0080.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -1.9854177236557007,
+          4.396019312458144e-11
+        ],
+        "max": [
+          2,
+          1.5,
+          80
+        ]
+      }
+    },
+    {
+      "id": "10-0132",
+      "productCode": "10-0132",
+      "name": "4mm D Shaft - 132mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 172,
+      "glb": "10-0132.glb",
+      "lod": "10-0132.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -2,
+          -6.574122970202982e-18
+        ],
+        "max": [
+          2,
+          1.5,
+          132
+        ]
+      }
+    },
+    {
+      "id": "10-0152",
+      "productCode": null,
+      "name": "10-0152",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 172,
+      "glb": "10-0152.glb",
+      "lod": "10-0152.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -1.9854177236557007,
+          -5.2475372137872345e-12
+        ],
+        "max": [
+          2,
+          1.5,
+          152
+        ]
+      }
+    },
+    {
+      "id": "10-0160",
+      "productCode": "10-0160",
+      "name": "4mm D Shaft - 160mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 172,
+      "glb": "10-0160.glb",
+      "lod": "10-0160.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -1.9854177236557007,
+          4.3960245166285716e-11
+        ],
+        "max": [
+          2,
+          1.5,
+          164
+        ]
+      }
+    },
+    {
+      "id": "10-0164",
+      "productCode": "10-0164",
+      "name": "4mm D Shaft - 164mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 172,
+      "glb": "10-0164.glb",
+      "lod": "10-0164.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -1.9854177236557007,
+          4.3960245166285716e-11
+        ],
+        "max": [
+          2,
+          1.5,
+          164
+        ]
+      }
+    },
+    {
+      "id": "10-0280",
+      "productCode": "10-0280",
+      "name": "4mm D Shaft - 280mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 172,
+      "glb": "10-0280.glb",
+      "lod": "10-0280.lod.glb",
+      "bounds": {
+        "min": [
+          -2,
+          -1.9854177236557007,
+          4.370587572410933e-11
+        ],
+        "max": [
+          2,
+          1.5,
+          280
+        ]
+      }
+    },
+    {
+      "id": "10-6030",
+      "productCode": "10-6030",
+      "name": "6mm D Shaft - 30mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 284,
+      "glb": "10-6030.glb",
+      "lod": "10-6030.lod.glb",
+      "bounds": {
+        "min": [
+          -2.999046802520752,
+          0,
+          -2.200000047683716
+        ],
+        "max": [
+          2.999046802520752,
+          30,
+          3
+        ]
+      }
+    },
+    {
+      "id": "10-6050",
+      "productCode": "10-6050",
+      "name": "6mm D Shaft - 50mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 236,
+      "glb": "10-6050.glb",
+      "lod": "10-6050.lod.glb",
+      "bounds": {
+        "min": [
+          -2.999046802520752,
+          0,
+          -2.200000047683716
+        ],
+        "max": [
+          2.999046802520752,
+          50,
+          3
+        ]
+      }
+    },
+    {
+      "id": "10-6080",
+      "productCode": "10-6080",
+      "name": "6mm D Shaft - 80mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 194,
+      "glb": "10-6080.glb",
+      "lod": "10-6080.lod.glb",
+      "bounds": {
+        "min": [
+          -2.999046802520752,
+          0,
+          -2.200000047683716
+        ],
+        "max": [
+          2.999046802520752,
+          80,
+          3
+        ]
+      }
+    },
+    {
+      "id": "10-6160",
+      "productCode": "10-6160",
+      "name": "6mm D Shaft - 160mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 162,
+      "glb": "10-6160.glb",
+      "lod": "10-6160.lod.glb",
+      "bounds": {
+        "min": [
+          -2.9834747314453125,
+          0,
+          -2.200000047683716
+        ],
+        "max": [
+          2.9834747314453125,
+          160,
+          3
+        ]
+      }
+    },
+    {
+      "id": "10-6300",
+      "productCode": "10-6300",
+      "name": "6mm D Shaft - 300mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 162,
+      "glb": "10-6300.glb",
+      "lod": "10-6300.lod.glb",
+      "bounds": {
+        "min": [
+          -2.9834747314453125,
+          0,
+          -2.200000047683716
+        ],
+        "max": [
+          2.9834747314453125,
+          300,
+          3
+        ]
+      }
+    },
+    {
+      "id": "11-3104",
+      "productCode": "11-3104",
+      "name": "M3 Button Head Screw - 4mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 8868,
+      "glb": "11-3104.glb",
+      "lod": "11-3104.lod.glb",
+      "bounds": {
+        "min": [
+          -2.702719211578369,
+          -3.2554328281734845e-17,
+          -2.702719211578369
+        ],
+        "max": [
+          2.702719211578369,
+          5.550000190734863,
+          2.702719211578369
+        ]
+      }
+    },
+    {
+      "id": "11-3106",
+      "productCode": "11-3106",
+      "name": "M3 Button Head Screw - 6mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 12176,
+      "glb": "11-3106.glb",
+      "lod": "11-3106.lod.glb",
+      "bounds": {
+        "min": [
+          -2.6992502212524414,
+          -1.2541478137039971e-14,
+          -2.702719211578369
+        ],
+        "max": [
+          2.6992502212524414,
+          7.550000190734863,
+          2.702719211578369
+        ]
+      }
+    },
+    {
+      "id": "11-3204",
+      "productCode": "11-3204",
+      "name": "M3 Flat Point set screw - 4.5mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 6574,
+      "glb": "11-3204.glb",
+      "lod": "11-3204.lod.glb",
+      "bounds": {
+        "min": [
+          -1.5,
+          4,
+          -1.5
+        ],
+        "max": [
+          1.499404788017273,
+          8.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "id": "11-3404",
+      "productCode": "11-3404",
+      "name": "M4 Flat Point set screw - 4mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 5044,
+      "glb": "11-3404.glb",
+      "lod": "11-3404.lod.glb",
+      "bounds": {
+        "min": [
+          -1.9999220371246338,
+          0,
+          -2
+        ],
+        "max": [
+          1.9999041557312012,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "11-3608",
+      "productCode": "11-3608",
+      "name": "M3 Cylinder Head Screw - 8mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 23104,
+      "glb": "11-3608.glb",
+      "lod": "11-3608.lod.glb",
+      "bounds": {
+        "min": [
+          -2.75,
+          -2.75,
+          -15
+        ],
+        "max": [
+          2.75,
+          2.75,
+          -4
+        ]
+      }
+    },
+    {
+      "id": "11-4108",
+      "productCode": "11-4108",
+      "name": "M4 Button Head Screw - 8mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 12562,
+      "glb": "11-4108.glb",
+      "lod": "11-4108.lod.glb",
+      "bounds": {
+        "min": [
+          -3.585880756378174,
+          -1.4134829103614605e-13,
+          -3.585880756378174
+        ],
+        "max": [
+          3.585880756378174,
+          10,
+          3.585880756378174
+        ]
+      }
+    },
+    {
+      "id": "11-4112",
+      "productCode": "11-4112",
+      "name": "M4 Button Head Screw - 12mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 10616,
+      "glb": "11-4112.glb",
+      "lod": "11-4112.lod.glb",
+      "bounds": {
+        "min": [
+          -3.585880756378174,
+          3.9991025924682617,
+          -3.585880756378174
+        ],
+        "max": [
+          3.585880756378174,
+          18,
+          3.585880756378174
+        ]
+      }
+    },
+    {
+      "id": "11-4116",
+      "productCode": "11-4116",
+      "name": "M4 Button Head Screw - 16mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 11392,
+      "glb": "11-4116.glb",
+      "lod": "11-4116.lod.glb",
+      "bounds": {
+        "min": [
+          -3.5798139572143555,
+          -1.492537511768241e-13,
+          -3.585880756378174
+        ],
+        "max": [
+          3.5798139572143555,
+          18,
+          3.585880756378174
+        ]
+      }
+    },
+    {
+      "id": "11-4120",
+      "productCode": "11-4120",
+      "name": "M4 Button Head Screw - 20mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 37534,
+      "glb": "11-4120.glb",
+      "lod": "11-4120.lod.glb",
+      "bounds": {
+        "min": [
+          -3.585880756378174,
+          -1.3661273989221817e-13,
+          -3.585880756378174
+        ],
+        "max": [
+          3.585880756378174,
+          22,
+          3.585880756378174
+        ]
+      }
+    },
+    {
+      "id": "11-4124",
+      "productCode": "11-4124",
+      "name": "M4 Button Head Screw - 24mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 50866,
+      "glb": "11-4124.glb",
+      "lod": "11-4124.lod.glb",
+      "bounds": {
+        "min": [
+          -3.799999952316284,
+          -24,
+          -3.799999952316284
+        ],
+        "max": [
+          3.799999952316284,
+          2.200000047683716,
+          3.799999952316284
+        ]
+      }
+    },
+    {
+      "id": "11-4140",
+      "productCode": "11-4140",
+      "name": "M4 Button Head Screw - 40mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 113514,
+      "glb": "11-4140.glb",
+      "lod": "11-4140.lod.glb",
+      "bounds": {
+        "min": [
+          -3.799999952316284,
+          -40,
+          -3.799999952316284
+        ],
+        "max": [
+          3.799999952316284,
+          2.200000047683716,
+          3.799999952316284
+        ]
+      }
+    },
+    {
+      "id": "11-4402",
+      "productCode": "11-4402",
+      "name": "M4 Nylon Washer",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 608,
+      "glb": "11-4402.glb",
+      "lod": "11-4402.lod.glb",
+      "bounds": {
+        "min": [
+          -0.20000000298023224,
+          -3.4976649284362793,
+          -3.5
+        ],
+        "max": [
+          0,
+          3.4976649284362793,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "11-4403",
+      "productCode": "11-4403",
+      "name": "M4 Nylon Shoulder Washer",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 800,
+      "glb": "11-4403.glb",
+      "lod": "11-4403.lod.glb",
+      "bounds": {
+        "min": [
+          -0.20000000298023224,
+          -3.497161388397217,
+          -3.5
+        ],
+        "max": [
+          3.4000000953674316,
+          3.497161388397217,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "11-4501",
+      "productCode": "11-4501",
+      "name": "M4 Hex Nut",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 4356,
+      "glb": "11-4501.glb",
+      "lod": "11-4501.lod.glb",
+      "bounds": {
+        "min": [
+          -3.810511827468872,
+          -1.6137824854645794e-13,
+          -3.299999952316284
+        ],
+        "max": [
+          3.810511827468872,
+          3,
+          3.299999952316284
+        ]
+      }
+    },
+    {
+      "id": "11-4502",
+      "productCode": "11-4502",
+      "name": "M4 Hex Nut With Tooth Washer",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 7532,
+      "glb": "11-4502.glb",
+      "lod": "11-4502.lod.glb",
+      "bounds": {
+        "min": [
+          -3.810511827468872,
+          -1,
+          -3.8030221462249756
+        ],
+        "max": [
+          3.810511827468872,
+          3,
+          3.8027303218841553
+        ]
+      }
+    },
+    {
+      "id": "11-4503",
+      "productCode": "11-4503",
+      "name": "M4 Hex Nut With Nylon Lock",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 7616,
+      "glb": "11-4503.glb",
+      "lod": "11-4503.lod.glb",
+      "bounds": {
+        "min": [
+          -3.810511827468872,
+          -1.5736913996314966e-13,
+          -3.299999952316284
+        ],
+        "max": [
+          3.810511827468872,
+          5.300000190734863,
+          3.299999952316284
+        ]
+      }
+    },
+    {
+      "id": "11-4604",
+      "productCode": "11-4604",
+      "name": "M4 Cylinder Head Screw - 4mm",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 4962,
+      "glb": "11-4604.glb",
+      "lod": "11-4604.lod.glb",
+      "bounds": {
+        "min": [
+          -3.5,
+          -3.4964756965637207,
+          -9
+        ],
+        "max": [
+          3.5,
+          3.4964756965637207,
+          -1
+        ]
+      }
+    },
+    {
+      "id": "11-6000",
+      "productCode": "11-6000",
+      "name": "MATRIX Quick Connector – Battery Box",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 2626,
+      "glb": "11-6000.glb",
+      "lod": "11-6000.lod.glb",
+      "bounds": {
+        "min": [
+          666.77880859375,
+          860.3172607421875,
+          1270.736572265625
+        ],
+        "max": [
+          673.0916748046875,
+          870.2328491210938,
+          1277.0565185546875
+        ]
+      }
+    },
+    {
+      "id": "11-6001",
+      "productCode": null,
+      "name": "11-6001",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 6526,
+      "glb": "11-6001.glb",
+      "lod": "11-6001.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -4,
+          -2
+        ],
+        "max": [
+          4,
+          4,
+          6.800000190734863
+        ]
+      }
+    },
+    {
+      "id": "11-6002",
+      "productCode": null,
+      "name": "11-6002",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 6024,
+      "glb": "11-6002.glb",
+      "lod": "11-6002.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -4,
+          -2
+        ],
+        "max": [
+          4,
+          4,
+          9
+        ]
+      }
+    },
+    {
+      "id": "11-6003",
+      "productCode": null,
+      "name": "11-6003",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 4896,
+      "glb": "11-6003.glb",
+      "lod": "11-6003.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -4,
+          -2
+        ],
+        "max": [
+          4,
+          4,
+          14
+        ]
+      }
+    },
+    {
+      "id": "11-6050",
+      "productCode": "11-6050",
+      "name": "MATRIX Quick Connector - 5mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 6578,
+      "glb": "11-6050.glb",
+      "lod": "11-6050.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -4,
+          -2
+        ],
+        "max": [
+          4,
+          4,
+          6.800000190734863
+        ]
+      }
+    },
+    {
+      "id": "11-6050_New",
+      "productCode": "11-6050-XXP",
+      "name": "MATRIX Quick Connector - 5mm",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 8044,
+      "glb": "11-6050_New.glb",
+      "lod": "11-6050_New.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -3.995469331741333,
+          -1.9261469841003418
+        ],
+        "max": [
+          4,
+          3.995469331741333,
+          8.00000286102295
+        ]
+      }
+    },
+    {
+      "id": "11-6070",
+      "productCode": "11-6070",
+      "name": "MATRIX Quick Connector - 7mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 6078,
+      "glb": "11-6070.glb",
+      "lod": "11-6070.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -4,
+          -2
+        ],
+        "max": [
+          4,
+          4,
+          9
+        ]
+      }
+    },
+    {
+      "id": "11-6070_New",
+      "productCode": "11-6070-XXP",
+      "name": "MATRIX Quick Connector - 7mm",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 6416,
+      "glb": "11-6070_New.glb",
+      "lod": "11-6070_New.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -4,
+          -1.8962101936340332
+        ],
+        "max": [
+          4,
+          4,
+          9.800000190734863
+        ]
+      }
+    },
+    {
+      "id": "11-6120",
+      "productCode": "11-6120",
+      "name": "MATRIX Quick Connector - 12mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 4886,
+      "glb": "11-6120.glb",
+      "lod": "11-6120.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -4,
+          -2
+        ],
+        "max": [
+          4,
+          4,
+          14
+        ]
+      }
+    },
+    {
+      "id": "11-6120_New",
+      "productCode": "11-6120-XXP",
+      "name": "MATRIX Quick Connector - 12mm",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 5868,
+      "glb": "11-6120_New.glb",
+      "lod": "11-6120_New.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -4,
+          -1.8962101936340332
+        ],
+        "max": [
+          4,
+          4,
+          14.800000190734863
+        ]
+      }
+    },
+    {
+      "id": "11-7050",
+      "productCode": "11-7050",
+      "name": "MATRIX Quick Connector - TB Link",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 9932,
+      "glb": "11-7050.glb",
+      "lod": "11-7050.lod.glb",
+      "bounds": {
+        "min": [
+          -4.6786417961120605,
+          -4.036649703979492,
+          1.0743484497070312
+        ],
+        "max": [
+          1.1204499006271362,
+          1.7624424695968628,
+          18.116697311401367
+        ]
+      }
+    },
+    {
+      "id": "12-0001",
+      "productCode": "12-0001",
+      "name": "Tooth Belt - 7 Hole",
+      "status": "auto",
+      "connectors": 14,
+      "triangles": 2084,
+      "glb": "12-0001.glb",
+      "lod": "12-0001.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          -8
+        ],
+        "max": [
+          56,
+          5.199999809265137,
+          16
+        ]
+      }
+    },
+    {
+      "id": "12-0001-Tooth-Belt",
+      "productCode": null,
+      "name": "12-0001(Tooth Belt)",
+      "status": "auto",
+      "connectors": 14,
+      "triangles": 2084,
+      "glb": "12-0001-Tooth-Belt.glb",
+      "lod": "12-0001-Tooth-Belt.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          -8
+        ],
+        "max": [
+          56,
+          5.199999809265137,
+          16
+        ]
+      }
+    },
+    {
+      "id": "12-0002",
+      "productCode": "12-0002",
+      "name": "Linear Slide - 3 Hole",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 3352,
+      "glb": "12-0002.glb",
+      "lod": "12-0002.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -2.710505431213761e-17,
+          0
+        ],
+        "max": [
+          12,
+          24,
+          11.100000381469727
+        ]
+      }
+    },
+    {
+      "id": "12-0002-Slide-Rail",
+      "productCode": null,
+      "name": "12-0002(Slide Rail)",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 3376,
+      "glb": "12-0002-Slide-Rail.glb",
+      "lod": "12-0002-Slide-Rail.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -2.710505431213761e-17,
+          0
+        ],
+        "max": [
+          12,
+          24,
+          11.100000381469727
+        ]
+      }
+    },
+    {
+      "id": "12-0024",
+      "productCode": "12-0024",
+      "name": "M4 Gear - 24 Tooth",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 2976,
+      "glb": "12-0024.glb",
+      "lod": "12-0024.lod.glb",
+      "bounds": {
+        "min": [
+          -12.899999618530273,
+          -12.899612426757812,
+          -0.5
+        ],
+        "max": [
+          12.899612426757812,
+          12.899612426757812,
+          15.300000190734863
+        ]
+      }
+    },
+    {
+      "id": "12-0040",
+      "productCode": "12-0040",
+      "name": "M4 Gear - 40 Tooth",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 4528,
+      "glb": "12-0040.glb",
+      "lod": "12-0040.lod.glb",
+      "bounds": {
+        "min": [
+          -20.899999618530273,
+          -20.899761199951172,
+          -0.5
+        ],
+        "max": [
+          20.899761199951172,
+          20.899761199951172,
+          15.300000190734863
+        ]
+      }
+    },
+    {
+      "id": "12-0056",
+      "productCode": "12-0056",
+      "name": "M4 Gear - 56 Tooth",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 6328,
+      "glb": "12-0056.glb",
+      "lod": "12-0056.lod.glb",
+      "bounds": {
+        "min": [
+          -28.899999618530273,
+          -28.899826049804688,
+          -0.5
+        ],
+        "max": [
+          28.899826049804688,
+          28.899826049804688,
+          15.300000190734863
+        ]
+      }
+    },
+    {
+      "id": "13-0001-96mm-Wheel",
+      "productCode": "13-0001",
+      "name": "Wheel - 96mm - M3 Hole",
+      "status": "auto",
+      "connectors": 10,
+      "triangles": 11488,
+      "glb": "13-0001-96mm-Wheel.glb",
+      "lod": "13-0001-96mm-Wheel.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -48,
+          -48
+        ],
+        "max": [
+          20.5,
+          48,
+          48
+        ]
+      }
+    },
+    {
+      "id": "13-0002",
+      "productCode": "R2-13-0002",
+      "name": "Servo Horn Wheel",
+      "status": "auto",
+      "connectors": 13,
+      "triangles": 2112,
+      "glb": "13-0002.glb",
+      "lod": "13-0002.lod.glb",
+      "bounds": {
+        "min": [
+          -23.482755661010742,
+          -7.5,
+          -23.5
+        ],
+        "max": [
+          23.482755661010742,
+          3.200000047683716,
+          23.5
+        ]
+      }
+    },
+    {
+      "id": "13-0003",
+      "productCode": "13-0003",
+      "name": "Caster Wheel - 48mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 4400,
+      "glb": "13-0003.glb",
+      "lod": "13-0003.lod.glb",
+      "bounds": {
+        "min": [
+          -7.5,
+          -23.98082733154297,
+          -23.98082733154297
+        ],
+        "max": [
+          7.5,
+          23.98082733154297,
+          23.98082733154297
+        ]
+      }
+    },
+    {
+      "id": "13-0004",
+      "productCode": "13-0004",
+      "name": "Spacer - 8mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 480,
+      "glb": "13-0004.glb",
+      "lod": "13-0004.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          0,
+          -6
+        ],
+        "max": [
+          6,
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "id": "13-0005",
+      "productCode": "13-0005",
+      "name": "Spacer - 4mm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 512,
+      "glb": "13-0005.glb",
+      "lod": "13-0005.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          0,
+          -6
+        ],
+        "max": [
+          6,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "id": "13-0008",
+      "productCode": "13-0008",
+      "name": "Single Omni Wheel-94mm (1pcs)",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 15976,
+      "glb": "13-0008.glb",
+      "lod": "13-0008.lod.glb",
+      "bounds": {
+        "min": [
+          -14.421615600585938,
+          -40.70950698852539,
+          -1.7307761907577515
+        ],
+        "max": [
+          3.5783843994140625,
+          52.71430206298828,
+          90.73082733154297
+        ]
+      }
+    },
+    {
+      "id": "13-0009-no-screw",
+      "productCode": "13-0009",
+      "name": "Wider Wheel - 79mm (13-0009(no screw))",
+      "status": "auto",
+      "connectors": 24,
+      "triangles": 20236,
+      "glb": "13-0009-no-screw.glb",
+      "lod": "13-0009-no-screw.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -46.484195709228516,
+          -46.5
+        ],
+        "max": [
+          30,
+          46.484195709228516,
+          46.5
+        ]
+      }
+    },
+    {
+      "id": "13-0009-Wide-Wheel",
+      "productCode": "13-0009",
+      "name": "Wider Wheel - 79mm (13-0009(Wide Wheel))",
+      "status": "auto",
+      "connectors": 24,
+      "triangles": 29782,
+      "glb": "13-0009-Wide-Wheel.glb",
+      "lod": "13-0009-Wide-Wheel.lod.glb",
+      "bounds": {
+        "min": [
+          -104.82706451416016,
+          -44.57114791870117,
+          -0.399178683757782
+        ],
+        "max": [
+          -74.82706451416016,
+          48.397247314453125,
+          92.60082244873047
+        ]
+      }
+    },
+    {
+      "id": "13-0010",
+      "productCode": "13-0010",
+      "name": "MATRIX Steel Ball Caster",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 6440,
+      "glb": "13-0010.glb",
+      "lod": "13-0010.lod.glb",
+      "bounds": {
+        "min": [
+          672.7454833984375,
+          865.5726928710938,
+          1264.0216064453125
+        ],
+        "max": [
+          688.7454833984375,
+          882.1651000976562,
+          1288.0216064453125
+        ]
+      }
+    },
+    {
+      "id": "13-0012",
+      "productCode": "R1-13-0012",
+      "name": "Micro Servo Horn Wheel",
+      "status": "auto",
+      "connectors": 9,
+      "triangles": 2000,
+      "glb": "13-0012.glb",
+      "lod": "13-0012.lod.glb",
+      "bounds": {
+        "min": [
+          -15.5,
+          -15.5,
+          0.800000011920929
+        ],
+        "max": [
+          15.5,
+          15.5,
+          5.800000190734863
+        ]
+      }
+    },
+    {
+      "id": "13-0015-L",
+      "productCode": "13-0015",
+      "name": "6mm Plastic Mecanum Wheel - 100mm (13-0015-L)",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 28218,
+      "glb": "13-0015-L.glb",
+      "lod": "13-0015-L.lod.glb",
+      "bounds": {
+        "min": [
+          -35.11649703979492,
+          -57.89889907836914,
+          -3.0104944705963135
+        ],
+        "max": [
+          10.333503723144531,
+          53.0610466003418,
+          107.94898986816406
+        ]
+      }
+    },
+    {
+      "id": "13-0015-R",
+      "productCode": "13-0015",
+      "name": "6mm Plastic Mecanum Wheel - 100mm (13-0015-R)",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 28238,
+      "glb": "13-0015-R.glb",
+      "lod": "13-0015-R.lod.glb",
+      "bounds": {
+        "min": [
+          -18.985553741455078,
+          -53.64552307128906,
+          -3.010929822921753
+        ],
+        "max": [
+          26.464445114135742,
+          57.3116455078125,
+          107.94792175292969
+        ]
+      }
+    },
+    {
+      "id": "13-0024",
+      "productCode": "13-0024",
+      "name": "Metal Gear - 24 Tooth",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 2108,
+      "glb": "13-0024.glb",
+      "lod": "13-0024.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -12.921918869018555,
+          -12.921918869018555
+        ],
+        "max": [
+          7,
+          12.921918869018555,
+          12.921918869018555
+        ]
+      }
+    },
+    {
+      "id": "13-0040",
+      "productCode": "13-0040",
+      "name": "Metal Gear - 40 Tooth",
+      "status": "auto",
+      "connectors": 8,
+      "triangles": 3028,
+      "glb": "13-0040.glb",
+      "lod": "13-0040.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -20.957189559936523,
+          -20.957189559936523
+        ],
+        "max": [
+          7,
+          20.957189559936523,
+          20.957189559936523
+        ]
+      }
+    },
+    {
+      "id": "13-0056",
+      "productCode": "13-0056",
+      "name": "Metal Gear - 56 Tooth",
+      "status": "auto",
+      "connectors": 12,
+      "triangles": 4172,
+      "glb": "13-0056.glb",
+      "lod": "13-0056.lod.glb",
+      "bounds": {
+        "min": [
+          4,
+          -28.970592498779297,
+          -28.970592498779297
+        ],
+        "max": [
+          12,
+          28.970592498779297,
+          28.970592498779297
+        ]
+      }
+    },
+    {
+      "id": "13-0104",
+      "productCode": "13-0104",
+      "name": "Metal Gear - 104 Tooth",
+      "status": "auto",
+      "connectors": 12,
+      "triangles": 6428,
+      "glb": "13-0104.glb",
+      "lod": "13-0104.lod.glb",
+      "bounds": {
+        "min": [
+          4,
+          -52.98487091064453,
+          -52.98487091064453
+        ],
+        "max": [
+          12,
+          52.98487091064453,
+          52.98487091064453
+        ]
+      }
+    },
+    {
+      "id": "14-000",
+      "productCode": null,
+      "name": "14-000",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 2832,
+      "glb": "14-000.glb",
+      "lod": "14-000.lod.glb",
+      "bounds": {
+        "min": [
+          9.75,
+          0,
+          -96.25
+        ],
+        "max": [
+          96.25,
+          29,
+          9.75
+        ]
+      }
+    },
+    {
+      "id": "14-0001",
+      "productCode": "14-0001",
+      "name": "MATRIX 9V DC HS Motor",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 2868,
+      "glb": "14-0001.glb",
+      "lod": "14-0001.lod.glb",
+      "bounds": {
+        "min": [
+          -15.473776817321777,
+          -74.5,
+          -15.5
+        ],
+        "max": [
+          15.473776817321777,
+          25.5,
+          15.5
+        ]
+      }
+    },
+    {
+      "id": "14-0003",
+      "productCode": "14-0003",
+      "name": "MATRIX Motor Controller - 9V",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 8048,
+      "glb": "14-0003.glb",
+      "lod": "14-0003.lod.glb",
+      "bounds": {
+        "min": [
+          -98.99534606933594,
+          -5.9416184425354,
+          -29.398378372192383
+        ],
+        "max": [
+          -12.495347023010254,
+          23.058382034301758,
+          76.60162353515625
+        ]
+      }
+    },
+    {
+      "id": "14-0009",
+      "productCode": "14-0009",
+      "name": "MATRIX 9V DC HT Motor",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 2952,
+      "glb": "14-0009.glb",
+      "lod": "14-0009.lod.glb",
+      "bounds": {
+        "min": [
+          -15.5,
+          -83.5,
+          -15.5
+        ],
+        "max": [
+          15.5,
+          25.5,
+          15.5
+        ]
+      }
+    },
+    {
+      "id": "15-0001",
+      "productCode": "15-0001",
+      "name": "MATRIX Quick Connector Staple",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 5092,
+      "glb": "15-0001.glb",
+      "lod": "15-0001.lod.glb",
+      "bounds": {
+        "min": [
+          -4.8962202072143555,
+          -2.9376182556152344,
+          -46.121437072753906
+        ],
+        "max": [
+          4.8948140144348145,
+          6.143157958984375,
+          89.99938201904297
+        ]
+      }
+    },
+    {
+      "id": "16-0001",
+      "productCode": "16-0001",
+      "name": "4mm Double Omni Wheel - 94mm",
+      "status": "auto",
+      "connectors": 24,
+      "triangles": 47064,
+      "glb": "16-0001.glb",
+      "lod": "16-0001.lod.glb",
+      "bounds": {
+        "min": [
+          -15.133461952209473,
+          -38.81352233886719,
+          4.347478866577148
+        ],
+        "max": [
+          33.4666633605957,
+          54.609745025634766,
+          97.770751953125
+        ]
+      }
+    },
+    {
+      "id": "16-0002",
+      "productCode": "16-0002",
+      "name": "6mm Omni wheel (2pcs/SET)",
+      "status": "auto",
+      "connectors": 24,
+      "triangles": 48520,
+      "glb": "16-0002.glb",
+      "lod": "16-0002.lod.glb",
+      "bounds": {
+        "min": [
+          -15.13369369506836,
+          -38.81352233886719,
+          4.34484338760376
+        ],
+        "max": [
+          33.4666633605957,
+          54.609745025634766,
+          97.76811218261719
+        ]
+      }
+    },
+    {
+      "id": "17-0709",
+      "productCode": "17-0709",
+      "name": "Triangle Plate 6-8-10 Hole",
+      "status": "auto",
+      "connectors": 23,
+      "triangles": 2620,
+      "glb": "17-0709.glb",
+      "lod": "17-0709.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          0,
+          -68
+        ],
+        "max": [
+          51.996864318847656,
+          1.600000023841858,
+          4
+        ]
+      }
+    },
+    {
+      "id": "18-0001",
+      "productCode": "18-0001",
+      "name": "Leadscrew Block",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 920,
+      "glb": "18-0001.glb",
+      "lod": "18-0001.lod.glb",
+      "bounds": {
+        "min": [
+          -8.673617379884035e-16,
+          0,
+          -24
+        ],
+        "max": [
+          24,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "id": "18-0128",
+      "productCode": "18-0128",
+      "name": "128mm Leadscrew",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 26294,
+      "glb": "18-0128.glb",
+      "lod": "18-0128.lod.glb",
+      "bounds": {
+        "min": [
+          -1.9995747804641724,
+          0,
+          -2
+        ],
+        "max": [
+          2,
+          138,
+          2
+        ]
+      }
+    },
+    {
+      "id": "18-0256",
+      "productCode": "18-0256",
+      "name": "256mm Leadscrew",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 54472,
+      "glb": "18-0256.glb",
+      "lod": "18-0256.lod.glb",
+      "bounds": {
+        "min": [
+          -1.9952641725540161,
+          0,
+          -2
+        ],
+        "max": [
+          2,
+          266,
+          2
+        ]
+      }
+    },
+    {
+      "id": "19-0036",
+      "productCode": "19-0036",
+      "name": "Ball & Socket Linkage - 36mm",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 15446,
+      "glb": "19-0036.glb",
+      "lod": "19-0036.lod.glb",
+      "bounds": {
+        "min": [
+          -4.8393988609313965,
+          -14.699999809265137,
+          -33.5
+        ],
+        "max": [
+          4.8393988609313965,
+          3.5,
+          39.5
+        ]
+      }
+    },
+    {
+      "id": "19-0052",
+      "productCode": "19-0052",
+      "name": "Ball & Socket Linkage - 52mm",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 14146,
+      "glb": "19-0052.glb",
+      "lod": "19-0052.lod.glb",
+      "bounds": {
+        "min": [
+          -4.8393988609313965,
+          -14.699999809265137,
+          -33.5
+        ],
+        "max": [
+          4.8393988609313965,
+          3.5,
+          39.5
+        ]
+      }
+    },
+    {
+      "id": "19-0068",
+      "productCode": "19-0068",
+      "name": "Ball & Socket Linkage - 68mm",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 18086,
+      "glb": "19-0068.glb",
+      "lod": "19-0068.lod.glb",
+      "bounds": {
+        "min": [
+          -4.847783088684082,
+          -14.699999809265137,
+          -40.5
+        ],
+        "max": [
+          4.847783088684082,
+          3.5,
+          46.5
+        ]
+      }
+    },
+    {
+      "id": "19-0128",
+      "productCode": "19-0128",
+      "name": "Ball & Socket Linkage - 128mm",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 41154,
+      "glb": "19-0128.glb",
+      "lod": "19-0128.lod.glb",
+      "bounds": {
+        "min": [
+          -4.843076229095459,
+          -14.699999809265137,
+          -70.47159576416016
+        ],
+        "max": [
+          4.843076229095459,
+          3.5,
+          76.5
+        ]
+      }
+    },
+    {
+      "id": "25-1X480",
+      "productCode": "25-1X480",
+      "name": "Roller Chain 25 x 480 Link",
+      "status": "auto",
+      "connectors": 77,
+      "triangles": 53040,
+      "glb": "25-1X480.glb",
+      "lod": "25-1X480.lod.glb",
+      "bounds": {
+        "min": [
+          -1.7000000476837158,
+          -19.22451400756836,
+          -133.521484375
+        ],
+        "max": [
+          6.099999904632568,
+          19.22451400756836,
+          19.221485137939453
+        ]
+      }
+    },
+    {
+      "id": "25-1X480-1",
+      "productCode": null,
+      "name": "25-1X480-1",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 1592,
+      "glb": "25-1X480-1.glb",
+      "lod": "25-1X480-1.lod.glb",
+      "bounds": {
+        "min": [
+          -2.946213722229004,
+          -0.800000011920929,
+          -2.950000047683716
+        ],
+        "max": [
+          9.29621410369873,
+          3.9000000953674316,
+          2.950000047683716
+        ]
+      }
+    },
+    {
+      "id": "25-1X480-2",
+      "productCode": null,
+      "name": "25-1X480-2",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 2240,
+      "glb": "25-1X480-2.glb",
+      "lod": "25-1X480-2.lod.glb",
+      "bounds": {
+        "min": [
+          -2.5250000953674316,
+          -3.9000000953674316,
+          -2.5250000953674316
+        ],
+        "max": [
+          8.875,
+          3.9000000953674316,
+          2.5250000953674316
+        ]
+      }
+    },
+    {
+      "id": "2GT-172-6",
+      "productCode": "2GT-172-6",
+      "name": "2GT Synchronous Belt - 172 x 6mm",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 10804,
+      "glb": "2GT-172-6.glb",
+      "lod": "2GT-172-6.lod.glb",
+      "bounds": {
+        "min": [
+          -46.6220817565918,
+          -20.324167251586914,
+          -3
+        ],
+        "max": [
+          20.583133697509766,
+          18.64795684814453,
+          3
+        ]
+      }
+    },
+    {
+      "id": "2GT-20T",
+      "productCode": "2GT-20T",
+      "name": "2GT Synchronous Wheel - 20 Tooth",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 5202,
+      "glb": "2GT-20T.glb",
+      "lod": "2GT-20T.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -8,
+          -8
+        ],
+        "max": [
+          16,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "id": "2GT-36T",
+      "productCode": "2GT-36T",
+      "name": "2GT Synchronous Wheel - 36 Tooth",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 6718,
+      "glb": "2GT-36T.glb",
+      "lod": "2GT-36T.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -13.923178672790527,
+          -13.923178672790527
+        ],
+        "max": [
+          17.5,
+          13.923178672790527,
+          13.923178672790527
+        ]
+      }
+    },
+    {
+      "id": "2GT-48T",
+      "productCode": "2GT-48T",
+      "name": "2GT Synchronous Wheel - 48 Tooth",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 8068,
+      "glb": "2GT-48T.glb",
+      "lod": "2GT-48T.lod.glb",
+      "bounds": {
+        "min": [
+          -16.287107467651367,
+          -16.299915313720703,
+          -1.6019365560554738e-15
+        ],
+        "max": [
+          16.286453247070312,
+          16.300085067749023,
+          17
+        ]
+      }
+    },
+    {
+      "id": "2GT-852-6",
+      "productCode": "2GT-852-6",
+      "name": "2GT Synchronous Belt - 852 x 6mm",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 34036,
+      "glb": "2GT-852-6.glb",
+      "lod": "2GT-852-6.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -50,
+          -320
+        ],
+        "max": [
+          6,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "id": "31-0013",
+      "productCode": null,
+      "name": "31-0013",
+      "status": "auto",
+      "connectors": 78,
+      "triangles": 8628,
+      "glb": "31-0013.glb",
+      "lod": "31-0013.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          288
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "31-0017",
+      "productCode": null,
+      "name": "31-0017",
+      "status": "auto",
+      "connectors": 102,
+      "triangles": 11204,
+      "glb": "31-0017.glb",
+      "lod": "31-0017.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          256
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "31-0021",
+      "productCode": null,
+      "name": "31-0021",
+      "status": "auto",
+      "connectors": 126,
+      "triangles": 13796,
+      "glb": "31-0021.glb",
+      "lod": "31-0021.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          224
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "31-0029",
+      "productCode": null,
+      "name": "31-0029",
+      "status": "auto",
+      "connectors": 174,
+      "triangles": 18980,
+      "glb": "31-0029.glb",
+      "lod": "31-0029.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          160
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "31-0037",
+      "productCode": null,
+      "name": "31-0037",
+      "status": "auto",
+      "connectors": 222,
+      "triangles": 24164,
+      "glb": "31-0037.glb",
+      "lod": "31-0037.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          96
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "31-0049",
+      "productCode": null,
+      "name": "31-0049",
+      "status": "auto",
+      "connectors": 294,
+      "triangles": 31940,
+      "glb": "31-0049.glb",
+      "lod": "31-0049.lod.glb",
+      "bounds": {
+        "min": [
+          -23.84182357788086,
+          -5.701943874359131,
+          0
+        ],
+        "max": [
+          6.458177089691162,
+          24.59805679321289,
+          392
+        ]
+      }
+    },
+    {
+      "id": "4mm-hub",
+      "productCode": null,
+      "name": "4mm hub",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 1168,
+      "glb": "4mm-hub.glb",
+      "lod": "4mm-hub.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -15.488625526428223,
+          -15.5
+        ],
+        "max": [
+          8.800000190734863,
+          15.488625526428223,
+          15.5
+        ]
+      }
+    },
+    {
+      "id": "A025016",
+      "productCode": "A025016",
+      "name": "25A Chain Gear - 16 Tooth",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 5698,
+      "glb": "A025016.glb",
+      "lod": "A025016.lod.glb",
+      "bounds": {
+        "min": [
+          -17.926401138305664,
+          0,
+          -17.9270076751709
+        ],
+        "max": [
+          17.926401138305664,
+          3,
+          17.926401138305664
+        ]
+      }
+    },
+    {
+      "id": "A025024",
+      "productCode": "A025024",
+      "name": "25A Chain Gear - 24 Tooth",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 6382,
+      "glb": "A025024.glb",
+      "lod": "A025024.lod.glb",
+      "bounds": {
+        "min": [
+          -26.061513900756836,
+          0,
+          -26.061861038208008
+        ],
+        "max": [
+          26.061513900756836,
+          3,
+          26.061513900756836
+        ]
+      }
+    },
+    {
+      "id": "A025032",
+      "productCode": "A025032",
+      "name": "25A Chain Gear - 32 Tooth",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 6692,
+      "glb": "A025032.glb",
+      "lod": "A025032.lod.glb",
+      "bounds": {
+        "min": [
+          -34.17145538330078,
+          0,
+          -34.17145538330078
+        ],
+        "max": [
+          34.17145538330078,
+          3,
+          34.17169189453125
+        ]
+      }
+    },
+    {
+      "id": "DC-Motor-Encorder-logo",
+      "productCode": null,
+      "name": "DC-Motor-Encorder-logo",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 12519,
+      "glb": "DC-Motor-Encorder-logo.glb",
+      "lod": "DC-Motor-Encorder-logo.lod.glb",
+      "bounds": {
+        "min": [
+          -63.613243103027344,
+          -18.353633880615234,
+          -21.866153717041016
+        ],
+        "max": [
+          16.285757064819336,
+          18.353635787963867,
+          3.3334224224090576
+        ]
+      }
+    },
+    {
+      "id": "Fastener1",
+      "productCode": null,
+      "name": "Fastener1",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 4612,
+      "glb": "Fastener1.glb",
+      "lod": "Fastener1.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -6.5,
+          -4
+        ],
+        "max": [
+          4,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "id": "Fastener2",
+      "productCode": null,
+      "name": "Fastener2",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 5836,
+      "glb": "Fastener2.glb",
+      "lod": "Fastener2.lod.glb",
+      "bounds": {
+        "min": [
+          -2.25,
+          -4.699999809265137,
+          -2.75
+        ],
+        "max": [
+          3.25,
+          1,
+          2.75
+        ]
+      }
+    },
+    {
+      "id": "Fastener3",
+      "productCode": null,
+      "name": "Fastener3",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 4456,
+      "glb": "Fastener3.glb",
+      "lod": "Fastener3.lod.glb",
+      "bounds": {
+        "min": [
+          -3.995469331741333,
+          -9,
+          -4
+        ],
+        "max": [
+          3.995469331741333,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "id": "Fastener4",
+      "productCode": null,
+      "name": "Fastener4",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 4768,
+      "glb": "Fastener4.glb",
+      "lod": "Fastener4.lod.glb",
+      "bounds": {
+        "min": [
+          -2.25,
+          -4.699999809265137,
+          -2.75
+        ],
+        "max": [
+          3.25,
+          3.299999952316284,
+          2.75
+        ]
+      }
+    },
+    {
+      "id": "Fastener5",
+      "productCode": null,
+      "name": "Fastener5",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 3650,
+      "glb": "Fastener5.glb",
+      "lod": "Fastener5.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -14,
+          -4
+        ],
+        "max": [
+          4,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "id": "Fastener6",
+      "productCode": null,
+      "name": "Fastener6",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 3988,
+      "glb": "Fastener6.glb",
+      "lod": "Fastener6.lod.glb",
+      "bounds": {
+        "min": [
+          -2.245966911315918,
+          -4.699999809265137,
+          -2.75
+        ],
+        "max": [
+          3.245966911315918,
+          8.300000190734863,
+          2.75
+        ]
+      }
+    },
+    {
+      "id": "HC-SR04",
+      "productCode": null,
+      "name": "HC-SR04",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 37376,
+      "glb": "HC-SR04.glb",
+      "lod": "HC-SR04.lod.glb",
+      "bounds": {
+        "min": [
+          -22.709999084472656,
+          -15.970000267028809,
+          -5.699999809265137
+        ],
+        "max": [
+          22.709999084472656,
+          10.170000076293945,
+          12
+        ]
+      }
+    },
+    {
+      "id": "HD-18650",
+      "productCode": "18650-HD",
+      "name": "18650 Battery Box",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 20672,
+      "glb": "HD-18650.glb",
+      "lod": "HD-18650.lod.glb",
+      "bounds": {
+        "min": [
+          -45.099998474121094,
+          0,
+          -21
+        ],
+        "max": [
+          45.70000076293945,
+          22,
+          21
+        ]
+      }
+    },
+    {
+      "id": "IR-Sensor-FC51",
+      "productCode": null,
+      "name": "IR Sensor (FC51)",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 4068,
+      "glb": "IR-Sensor-FC51.glb",
+      "lod": "IR-Sensor-FC51.lod.glb",
+      "bounds": {
+        "min": [
+          -7.111999988555908,
+          -20.31999969482422,
+          -2.0320000648498535
+        ],
+        "max": [
+          7.111999988555908,
+          26.288999557495117,
+          5.5879998207092285
+        ]
+      }
+    },
+    {
+      "id": "KNR_DC15V_165rpm",
+      "productCode": null,
+      "name": "KNR_DC15V_165rpm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 2046,
+      "glb": "KNR_DC15V_165rpm.glb",
+      "lod": "KNR_DC15V_165rpm.lod.glb",
+      "bounds": {
+        "min": [
+          -26,
+          -16.5,
+          -2.3129647052218217e-15
+        ],
+        "max": [
+          19,
+          16.5,
+          116
+        ]
+      }
+    },
+    {
+      "id": "KNR_DC15V_425rpm",
+      "productCode": null,
+      "name": "KNR_DC15V_425rpm",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 1880,
+      "glb": "KNR_DC15V_425rpm.glb",
+      "lod": "KNR_DC15V_425rpm.lod.glb",
+      "bounds": {
+        "min": [
+          -26,
+          -16.5,
+          -2.3129647052218217e-15
+        ],
+        "max": [
+          19,
+          16.5,
+          102
+        ]
+      }
+    },
+    {
+      "id": "Lego-Washer",
+      "productCode": null,
+      "name": "Lego Washer",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 712,
+      "glb": "Lego-Washer.glb",
+      "lod": "Lego-Washer.lod.glb",
+      "bounds": {
+        "min": [
+          1.734723475976807e-15,
+          -1.486905881928314e-15,
+          -5
+        ],
+        "max": [
+          10,
+          7,
+          5
+        ]
+      }
+    },
+    {
+      "id": "m2-9screw",
+      "productCode": null,
+      "name": "m2-9screw",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 65764,
+      "glb": "m2-9screw.glb",
+      "lod": "m2-9screw.lod.glb",
+      "bounds": {
+        "min": [
+          -1.75,
+          -0.75,
+          -1.75
+        ],
+        "max": [
+          1.75,
+          9,
+          1.75
+        ]
+      }
+    },
+    {
+      "id": "m2-nut",
+      "productCode": null,
+      "name": "m2 nut",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 3798,
+      "glb": "m2-nut.glb",
+      "lod": "m2-nut.lod.glb",
+      "bounds": {
+        "min": [
+          -2.1784610748291016,
+          12.482292175292969,
+          -1.1012633133970079e-13
+        ],
+        "max": [
+          2.1784610748291016,
+          16.282291412353516,
+          1.600000023841858
+        ]
+      }
+    },
+    {
+      "id": "m2.5-7.5screw",
+      "productCode": null,
+      "name": "m2.5-7.5screw",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 24004,
+      "glb": "m2.5-7.5screw.glb",
+      "lod": "m2.5-7.5screw.lod.glb",
+      "bounds": {
+        "min": [
+          -1.997066855430603,
+          -1.5,
+          -2
+        ],
+        "max": [
+          1.997066855430603,
+          7.5,
+          2
+        ]
+      }
+    },
+    {
+      "id": "m3-10screw",
+      "productCode": null,
+      "name": "m3-10screw",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 100240,
+      "glb": "m3-10screw.glb",
+      "lod": "m3-10screw.lod.glb",
+      "bounds": {
+        "min": [
+          -2.496333599090576,
+          -1,
+          -2.5
+        ],
+        "max": [
+          2.496333599090576,
+          11,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "m3-30screw",
+      "productCode": null,
+      "name": "m3-30screw",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 173308,
+      "glb": "m3-30screw.glb",
+      "lod": "m3-30screw.lod.glb",
+      "bounds": {
+        "min": [
+          -2.494985580444336,
+          -1,
+          -2.5
+        ],
+        "max": [
+          2.494985580444336,
+          31,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "M3-4.5mm-Set-Screw",
+      "productCode": null,
+      "name": "M3 4.5mm Set Screw",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 7960,
+      "glb": "M3-4.5mm-Set-Screw.glb",
+      "lod": "M3-4.5mm-Set-Screw.lod.glb",
+      "bounds": {
+        "min": [
+          -1.5,
+          4,
+          -1.5
+        ],
+        "max": [
+          1.499402642250061,
+          8.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "id": "m3-6Screw",
+      "productCode": null,
+      "name": "m3-6Screw",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 63466,
+      "glb": "m3-6Screw.glb",
+      "lod": "m3-6Screw.lod.glb",
+      "bounds": {
+        "min": [
+          -2.5,
+          0.41886118054389954,
+          -2.5
+        ],
+        "max": [
+          2.5,
+          11.01969051361084,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "m3-7.5screw",
+      "productCode": null,
+      "name": "m3-7.5screw",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 20376,
+      "glb": "m3-7.5screw.glb",
+      "lod": "m3-7.5screw.lod.glb",
+      "bounds": {
+        "min": [
+          -2.496791362762451,
+          -1,
+          -2.5
+        ],
+        "max": [
+          2.496791362762451,
+          8.5,
+          2.5
+        ]
+      }
+    },
+    {
+      "id": "m3-nut",
+      "productCode": null,
+      "name": "m3 nut",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 6512,
+      "glb": "m3-nut.glb",
+      "lod": "m3-nut.lod.glb",
+      "bounds": {
+        "min": [
+          -4.271355628967285,
+          -3.375,
+          -5.405378361166176e-14
+        ],
+        "max": [
+          1.9330871105194092,
+          2.0250000953674316,
+          2.4000000953674316
+        ]
+      }
+    },
+    {
+      "id": "M4-flat-point-set-Screw",
+      "productCode": null,
+      "name": "M4 flat point set Screw",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 5068,
+      "glb": "M4-flat-point-set-Screw.glb",
+      "lod": "M4-flat-point-set-Screw.lod.glb",
+      "bounds": {
+        "min": [
+          -1.5,
+          -2,
+          -1.9984705448150635
+        ],
+        "max": [
+          2.5,
+          2,
+          1.9995019435882568
+        ]
+      }
+    },
+    {
+      "id": "MA000",
+      "productCode": null,
+      "name": "MA000",
+      "status": "auto",
+      "connectors": 19,
+      "triangles": 11304,
+      "glb": "MA000.glb",
+      "lod": "MA000.lod.glb",
+      "bounds": {
+        "min": [
+          -52.75,
+          0,
+          -52.17499923706055
+        ],
+        "max": [
+          52.75,
+          28.850000381469727,
+          52.17499923706055
+        ]
+      }
+    },
+    {
+      "id": "Matrix-IR-Sensor",
+      "productCode": null,
+      "name": "Matrix IR Sensor",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 3824,
+      "glb": "Matrix-IR-Sensor.glb",
+      "lod": "Matrix-IR-Sensor.lod.glb",
+      "bounds": {
+        "min": [
+          -37.65373229980469,
+          6.616863250732422,
+          -12
+        ],
+        "max": [
+          -13.653733253479004,
+          16.636720657348633,
+          12
+        ]
+      }
+    },
+    {
+      "id": "ME12DC-0001",
+      "productCode": null,
+      "name": "ME12DC-0001",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 20044,
+      "glb": "ME12DC-0001.glb",
+      "lod": "ME12DC-0001.lod.glb",
+      "bounds": {
+        "min": [
+          -47.80947494506836,
+          -31.407384872436523,
+          -77.5302963256836
+        ],
+        "max": [
+          -9.878804206848145,
+          6.523285865783691,
+          56.7721061706543
+        ]
+      }
+    },
+    {
+      "id": "Mecanum-Wheel-Assembly---L",
+      "productCode": null,
+      "name": "Mecanum Wheel Assembly - L",
+      "status": "auto",
+      "connectors": 14,
+      "triangles": 28840,
+      "glb": "Mecanum-Wheel-Assembly---L.glb",
+      "lod": "Mecanum-Wheel-Assembly---L.lod.glb",
+      "bounds": {
+        "min": [
+          -37.066497802734375,
+          -57.89889907836914,
+          -3.0104944705963135
+        ],
+        "max": [
+          10.333503723144531,
+          53.0610466003418,
+          107.94898986816406
+        ]
+      }
+    },
+    {
+      "id": "Mecanum-Wheel-Assembly---R",
+      "productCode": null,
+      "name": "Mecanum Wheel Assembly - R",
+      "status": "auto",
+      "connectors": 14,
+      "triangles": 28860,
+      "glb": "Mecanum-Wheel-Assembly---R.glb",
+      "lod": "Mecanum-Wheel-Assembly---R.lod.glb",
+      "bounds": {
+        "min": [
+          -18.985553741455078,
+          -53.64552307128906,
+          -3.010929822921753
+        ],
+        "max": [
+          28.414445877075195,
+          57.3116455078125,
+          107.94830322265625
+        ]
+      }
+    },
+    {
+      "id": "MG-N09H",
+      "productCode": null,
+      "name": "MG N09H",
+      "status": "auto",
+      "connectors": 18,
+      "triangles": 6880,
+      "glb": "MG-N09H.glb",
+      "lod": "MG-N09H.lod.glb",
+      "bounds": {
+        "min": [
+          -175,
+          -6.5,
+          -10
+        ],
+        "max": [
+          175,
+          3.5,
+          10
+        ]
+      }
+    },
+    {
+      "id": "MG-N15H",
+      "productCode": null,
+      "name": "MG N15H",
+      "status": "auto",
+      "connectors": 10,
+      "triangles": 6377,
+      "glb": "MG-N15H.glb",
+      "lod": "MG-N15H.lod.glb",
+      "bounds": {
+        "min": [
+          -175,
+          -10,
+          -16
+        ],
+        "max": [
+          175,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "id": "MG18-150",
+      "productCode": null,
+      "name": "MG18-150",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 8514,
+      "glb": "MG18-150.glb",
+      "lod": "MG18-150.lod.glb",
+      "bounds": {
+        "min": [
+          -27.139999389648438,
+          -30.200000762939453,
+          -10
+        ],
+        "max": [
+          27.139999389648438,
+          14.15999984741211,
+          10
+        ]
+      }
+    },
+    {
+      "id": "mg90s",
+      "productCode": null,
+      "name": "mg90s",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 736,
+      "glb": "mg90s.glb",
+      "lod": "mg90s.lod.glb",
+      "bounds": {
+        "min": [
+          -2.2289438247680664,
+          2.8351504802703857,
+          0
+        ],
+        "max": [
+          30.171056747436523,
+          35.58515167236328,
+          12
+        ]
+      }
+    },
+    {
+      "id": "MGN12",
+      "productCode": null,
+      "name": "MGN12",
+      "status": "auto",
+      "connectors": 15,
+      "triangles": 6806,
+      "glb": "MGN12.glb",
+      "lod": "MGN12.lod.glb",
+      "bounds": {
+        "min": [
+          -190,
+          -8,
+          -13.5
+        ],
+        "max": [
+          190,
+          5,
+          13.5
+        ]
+      }
+    },
+    {
+      "id": "MGN15",
+      "productCode": "MGN15H",
+      "name": "MG Series 15mm Extended Micro Interchangeable Stainless Steel Linear Guide (350mm)",
+      "status": "auto",
+      "connectors": 10,
+      "triangles": 6377,
+      "glb": "MGN15.glb",
+      "lod": "MGN15.lod.glb",
+      "bounds": {
+        "min": [
+          -175,
+          -10,
+          -16
+        ],
+        "max": [
+          175,
+          6,
+          16
+        ]
+      }
+    },
+    {
+      "id": "MGN9",
+      "productCode": "MGN09H",
+      "name": "MG Series 9mm Extended Micro Interchangeable Stainless Steel Linear Guide (350mm)",
+      "status": "auto",
+      "connectors": 18,
+      "triangles": 6880,
+      "glb": "MGN9.glb",
+      "lod": "MGN9.lod.glb",
+      "bounds": {
+        "min": [
+          -175,
+          -6.5,
+          -10
+        ],
+        "max": [
+          175,
+          3.5,
+          10
+        ]
+      }
+    },
+    {
+      "id": "MJ2-Receiver",
+      "productCode": null,
+      "name": "MJ2 Receiver",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 4955,
+      "glb": "MJ2-Receiver.glb",
+      "lod": "MJ2-Receiver.lod.glb",
+      "bounds": {
+        "min": [
+          653.4295654296875,
+          845.4826049804688,
+          1272.1021728515625
+        ],
+        "max": [
+          699.4295654296875,
+          904.91748046875,
+          1299.1370849609375
+        ]
+      }
+    },
+    {
+      "id": "MJ2-Receiver-Assembly",
+      "productCode": null,
+      "name": "MJ2 Receiver Assembly",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 5355,
+      "glb": "MJ2-Receiver-Assembly.glb",
+      "lod": "MJ2-Receiver-Assembly.lod.glb",
+      "bounds": {
+        "min": [
+          652.4573974609375,
+          866.7412109375,
+          1273.42626953125
+        ],
+        "max": [
+          698.4573974609375,
+          925.2508544921875,
+          1300.461181640625
+        ]
+      }
+    },
+    {
+      "id": "MJ5-Receiver-Assembly",
+      "productCode": null,
+      "name": "MJ5 Receiver Assembly",
+      "status": "auto",
+      "connectors": 14,
+      "triangles": 10101,
+      "glb": "MJ5-Receiver-Assembly.glb",
+      "lod": "MJ5-Receiver-Assembly.lod.glb",
+      "bounds": {
+        "min": [
+          654.9262084960938,
+          865.9056396484375,
+          1272.798828125
+        ],
+        "max": [
+          700.9262084960938,
+          931.3153076171875,
+          1304.798828125
+        ]
+      }
+    },
+    {
+      "id": "MM-000-V2",
+      "productCode": "MM-000 V2",
+      "name": "MATRIX Micro Controller V2",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 131756,
+      "glb": "MM-000-V2.glb",
+      "lod": "MM-000-V2.lod.glb",
+      "bounds": {
+        "min": [
+          -184.72166442871094,
+          -34.341087341308594,
+          -43.14488983154297
+        ],
+        "max": [
+          -96.72166442871094,
+          -1.3410885334014893,
+          60.85511016845703
+        ]
+      }
+    },
+    {
+      "id": "MMRC-MG90S",
+      "productCode": "MMRC-MG90S",
+      "name": "MATRIX Micro Servo with metal gear box",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 736,
+      "glb": "MMRC-MG90S.glb",
+      "lod": "MMRC-MG90S.lod.glb",
+      "bounds": {
+        "min": [
+          -2.2289438247680664,
+          2.8351504802703857,
+          0
+        ],
+        "max": [
+          30.171056747436523,
+          35.58515167236328,
+          12
+        ]
+      }
+    },
+    {
+      "id": "MMX12-000",
+      "productCode": "MMX12-000",
+      "name": "MATRIX Motor Controller - 12V Set",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 61426,
+      "glb": "MMX12-000.glb",
+      "lod": "MMX12-000.lod.glb",
+      "bounds": {
+        "min": [
+          -51.25763702392578,
+          -52.06700897216797,
+          -9.27613353729248
+        ],
+        "max": [
+          1.6784104108810425,
+          58.1115837097168,
+          20.941892623901367
+        ]
+      }
+    },
+    {
+      "id": "Motor-Bracket-TT",
+      "productCode": null,
+      "name": "Motor Bracket(TT)",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 10732,
+      "glb": "Motor-Bracket-TT.glb",
+      "lod": "Motor-Bracket-TT.lod.glb",
+      "bounds": {
+        "min": [
+          3.469446951953614e-15,
+          4.21634174512449e-17,
+          0
+        ],
+        "max": [
+          15,
+          22.399999618530273,
+          4.800000190734863
+        ]
+      }
+    },
+    {
+      "id": "MR4-Cover-only",
+      "productCode": null,
+      "name": "MR4 Cover only",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 21830,
+      "glb": "MR4-Cover-only.glb",
+      "lod": "MR4-Cover-only.lod.glb",
+      "bounds": {
+        "min": [
+          -52.94761657714844,
+          -52.10000991821289,
+          -20.69999122619629
+        ],
+        "max": [
+          52.94765853881836,
+          52.099998474121094,
+          8.160017967224121
+        ]
+      }
+    },
+    {
+      "id": "MRC-MG15-180",
+      "productCode": "MRC-MG15-180",
+      "name": "MATRIX RC Servo with metal gear box",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 4700,
+      "glb": "MRC-MG15-180.glb",
+      "lod": "MRC-MG15-180.lod.glb",
+      "bounds": {
+        "min": [
+          -27.5,
+          0,
+          -10
+        ],
+        "max": [
+          27.5,
+          46,
+          10
+        ]
+      }
+    },
+    {
+      "id": "MRC-TB2-180",
+      "productCode": null,
+      "name": "MRC-TB2-180",
+      "status": "auto",
+      "connectors": 21,
+      "triangles": 14168,
+      "glb": "MRC-TB2-180.glb",
+      "lod": "MRC-TB2-180.lod.glb",
+      "bounds": {
+        "min": [
+          -20,
+          0,
+          -12
+        ],
+        "max": [
+          20,
+          40,
+          12
+        ]
+      }
+    },
+    {
+      "id": "MS-018V2",
+      "productCode": null,
+      "name": "MS-018V2",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 157944,
+      "glb": "MS-018V2.glb",
+      "lod": "MS-018V2.lod.glb",
+      "bounds": {
+        "min": [
+          -4,
+          -4,
+          -1.0114798545837402
+        ],
+        "max": [
+          52,
+          28,
+          6.150000095367432
+        ]
+      }
+    },
+    {
+      "id": "MS10",
+      "productCode": null,
+      "name": "MS10",
+      "status": "auto",
+      "connectors": 2,
+      "triangles": 3344,
+      "glb": "MS10.glb",
+      "lod": "MS10.lod.glb",
+      "bounds": {
+        "min": [
+          -12,
+          -6.900000095367432,
+          -22
+        ],
+        "max": [
+          12.100000381469727,
+          9.630000114440918,
+          22
+        ]
+      }
+    },
+    {
+      "id": "MTT-MG001",
+      "productCode": "MTT-MG001",
+      "name": "MATRIX TT Motor with metal gear box",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 3144,
+      "glb": "MTT-MG001.glb",
+      "lod": "MTT-MG001.lod.glb",
+      "bounds": {
+        "min": [
+          -18.635000228881836,
+          -12.050000190734863,
+          -40.13999938964844
+        ],
+        "max": [
+          17.764999389648438,
+          12.050000190734863,
+          27
+        ]
+      }
+    },
+    {
+      "id": "New-07-0010-3DP",
+      "productCode": null,
+      "name": "New 07-0010-3DP",
+      "status": "auto",
+      "connectors": 38,
+      "triangles": 13610,
+      "glb": "New-07-0010-3DP.glb",
+      "lod": "New-07-0010-3DP.lod.glb",
+      "bounds": {
+        "min": [
+          -22,
+          -22,
+          0
+        ],
+        "max": [
+          22,
+          22,
+          12
+        ]
+      }
+    },
+    {
+      "id": "Omni",
+      "productCode": null,
+      "name": "Omni",
+      "status": "auto",
+      "connectors": 4,
+      "triangles": 4636,
+      "glb": "Omni.glb",
+      "lod": "Omni.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -41.71330642700195,
+          -44.5
+        ],
+        "max": [
+          17.5,
+          41.71330642700195,
+          44.5
+        ]
+      }
+    },
+    {
+      "id": "Omni-ball",
+      "productCode": null,
+      "name": "Omni ball",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 5010,
+      "glb": "Omni-ball.glb",
+      "lod": "Omni-ball.lod.glb",
+      "bounds": {
+        "min": [
+          -6,
+          -6,
+          -6
+        ],
+        "max": [
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "id": "Omni-caster",
+      "productCode": null,
+      "name": "Omni caster",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 3310,
+      "glb": "Omni-caster.glb",
+      "lod": "Omni-caster.lod.glb",
+      "bounds": {
+        "min": [
+          -6.1866336706351e-12,
+          0,
+          -24
+        ],
+        "max": [
+          16,
+          14.199999809265137,
+          0
+        ]
+      }
+    },
+    {
+      "id": "Servo-Bracket",
+      "productCode": null,
+      "name": "Servo Bracket",
+      "status": "auto",
+      "connectors": 8,
+      "triangles": 1192,
+      "glb": "Servo-Bracket.glb",
+      "lod": "Servo-Bracket.lod.glb",
+      "bounds": {
+        "min": [
+          -14.5,
+          5.311205863952637,
+          -12.399999618530273
+        ],
+        "max": [
+          33.5,
+          29.311206817626953,
+          1.600000023841858
+        ]
+      }
+    },
+    {
+      "id": "Servo-Horn-New",
+      "productCode": null,
+      "name": "Servo Horn New",
+      "status": "auto",
+      "connectors": 8,
+      "triangles": 2000,
+      "glb": "Servo-Horn-New.glb",
+      "lod": "Servo-Horn-New.lod.glb",
+      "bounds": {
+        "min": [
+          -15.5,
+          -15.5,
+          0.800000011920929
+        ],
+        "max": [
+          15.5,
+          15.5,
+          5.800000190734863
+        ]
+      }
+    },
+    {
+      "id": "Slide-Rail",
+      "productCode": null,
+      "name": "Slide Rail",
+      "status": "auto",
+      "connectors": 3,
+      "triangles": 3376,
+      "glb": "Slide-Rail.glb",
+      "lod": "Slide-Rail.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -2.710505431213761e-17,
+          0
+        ],
+        "max": [
+          12,
+          24,
+          11.100000381469727
+        ]
+      }
+    },
+    {
+      "id": "soft",
+      "productCode": null,
+      "name": "soft",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 144,
+      "glb": "soft.glb",
+      "lod": "soft.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          6.024369716644287,
+          0
+        ],
+        "max": [
+          14.223999977111816,
+          37.2663688659668,
+          2
+        ]
+      }
+    },
+    {
+      "id": "Tire",
+      "productCode": null,
+      "name": "Tire",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 16120,
+      "glb": "Tire.glb",
+      "lod": "Tire.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -32.5,
+          -32.5
+        ],
+        "max": [
+          26,
+          32.5,
+          32.5
+        ]
+      }
+    },
+    {
+      "id": "Tooth-Belt",
+      "productCode": null,
+      "name": "Tooth Belt",
+      "status": "auto",
+      "connectors": 14,
+      "triangles": 2084,
+      "glb": "Tooth-Belt.glb",
+      "lod": "Tooth-Belt.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          -8
+        ],
+        "max": [
+          56,
+          5.199999809265137,
+          16
+        ]
+      }
+    },
+    {
+      "id": "TT-Bracket-V2.5-no-screw-holes",
+      "productCode": null,
+      "name": "TT Bracket V2.5(no screw holes)",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 1676,
+      "glb": "TT-Bracket-V2.5-no-screw-holes.glb",
+      "lod": "TT-Bracket-V2.5-no-screw-holes.lod.glb",
+      "bounds": {
+        "min": [
+          -3.25,
+          -1,
+          0
+        ],
+        "max": [
+          44.75,
+          29,
+          14
+        ]
+      }
+    },
+    {
+      "id": "TT-Bracket-V2.5-no-screw-holes-L",
+      "productCode": null,
+      "name": "TT Bracket V2.5(no screw holes L)",
+      "status": "auto",
+      "connectors": 11,
+      "triangles": 1676,
+      "glb": "TT-Bracket-V2.5-no-screw-holes-L.glb",
+      "lod": "TT-Bracket-V2.5-no-screw-holes-L.lod.glb",
+      "bounds": {
+        "min": [
+          -3.25,
+          -1,
+          0
+        ],
+        "max": [
+          44.75,
+          29,
+          14
+        ]
+      }
+    },
+    {
+      "id": "TT-Motor",
+      "productCode": null,
+      "name": "TT Motor",
+      "status": "auto",
+      "connectors": 5,
+      "triangles": 3658,
+      "glb": "TT-Motor.glb",
+      "lod": "TT-Motor.lod.glb",
+      "bounds": {
+        "min": [
+          -11.25,
+          -54,
+          -27.799999237060547
+        ],
+        "max": [
+          11.25,
+          16.200000762939453,
+          9
+        ]
+      }
+    },
+    {
+      "id": "TT-Motor---Blue",
+      "productCode": null,
+      "name": "TT Motor - Blue",
+      "status": "auto",
+      "connectors": 6,
+      "triangles": 3144,
+      "glb": "TT-Motor---Blue.glb",
+      "lod": "TT-Motor---Blue.lod.glb",
+      "bounds": {
+        "min": [
+          -18.635000228881836,
+          -12.050000190734863,
+          -40.13999938964844
+        ],
+        "max": [
+          17.764999389648438,
+          12.050000190734863,
+          27
+        ]
+      }
+    },
+    {
+      "id": "TT-TIRE_B",
+      "productCode": "TT-TIRE_B",
+      "name": "MATRIX TT Wheel (Blue Rim)",
+      "status": "auto",
+      "connectors": 8,
+      "triangles": 36516,
+      "glb": "TT-TIRE_B.glb",
+      "lod": "TT-TIRE_B.lod.glb",
+      "bounds": {
+        "min": [
+          -29.775808334350586,
+          -23.0277156829834,
+          -40.852272033691406
+        ],
+        "max": [
+          35.024192810058594,
+          41.77227783203125,
+          -11.79227066040039
+        ]
+      }
+    },
+    {
+      "id": "TT-TIRE_OR",
+      "productCode": "TT-TIRE_OR",
+      "name": "MATRIX TT Wheel (Off-Road)",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 23024,
+      "glb": "TT-TIRE_OR.glb",
+      "lod": "TT-TIRE_OR.lod.glb",
+      "bounds": {
+        "min": [
+          -26.294939041137695,
+          -39.85542297363281,
+          -7.5489044189453125
+        ],
+        "max": [
+          3.7050600051879883,
+          25.242385864257812,
+          57.54890441894531
+        ]
+      }
+    },
+    {
+      "id": "Ultrasonic-Sensor-Bracket",
+      "productCode": null,
+      "name": "Ultrasonic Sensor Bracket",
+      "status": "auto",
+      "connectors": 10,
+      "triangles": 1988,
+      "glb": "Ultrasonic-Sensor-Bracket.glb",
+      "lod": "Ultrasonic-Sensor-Bracket.lod.glb",
+      "bounds": {
+        "min": [
+          64.74812316894531,
+          19.51792335510254,
+          -12.399999618530273
+        ],
+        "max": [
+          128.7481231689453,
+          43.517921447753906,
+          1.600000023841858
+        ]
+      }
+    },
+    {
+      "id": "Ultrasonic-Sensor-Bracket-V2",
+      "productCode": null,
+      "name": "Ultrasonic Sensor Bracket V2",
+      "status": "auto",
+      "connectors": 9,
+      "triangles": 1976,
+      "glb": "Ultrasonic-Sensor-Bracket-V2.glb",
+      "lod": "Ultrasonic-Sensor-Bracket-V2.lod.glb",
+      "bounds": {
+        "min": [
+          72.74812316894531,
+          16.317922592163086,
+          -12.699999809265137
+        ],
+        "max": [
+          120.74812316894531,
+          43.48942184448242,
+          1.600000023841858
+        ]
+      }
+    },
+    {
+      "id": "washer",
+      "productCode": null,
+      "name": "washer",
+      "status": "auto",
+      "connectors": 1,
+      "triangles": 5072,
+      "glb": "washer.glb",
+      "lod": "washer.lod.glb",
+      "bounds": {
+        "min": [
+          -3.3499999046325684,
+          -3.3475418090820312,
+          -6.776263578034403e-18
+        ],
+        "max": [
+          3.3499999046325684,
+          3.3475418090820312,
+          0.4000000059604645
+        ]
+      }
+    },
+    {
+      "id": "wheel",
+      "productCode": null,
+      "name": "wheel",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 4220,
+      "glb": "wheel.glb",
+      "lod": "wheel.lod.glb",
+      "bounds": {
+        "min": [
+          -3.469446951953614e-15,
+          -9,
+          -9
+        ],
+        "max": [
+          29,
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "id": "Wheel-Frame",
+      "productCode": null,
+      "name": "Wheel Frame",
+      "status": "auto",
+      "connectors": 0,
+      "triangles": 6770,
+      "glb": "Wheel-Frame.glb",
+      "lod": "Wheel-Frame.lod.glb",
+      "bounds": {
+        "min": [
+          0,
+          -25,
+          -25
+        ],
+        "max": [
+          30,
+          25,
+          25
+        ]
+      }
+    }
+  ]
+}

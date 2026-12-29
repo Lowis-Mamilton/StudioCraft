@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "id": "MRC-MG15-180",
+  "productCode": "MRC-MG15-180",
+  "name": "MATRIX RC Servo with metal gear box",
+  "units": "mm",
+  "source": {
+    "file": "MRC-MG15-180.STEP",
+    "sha256": "7375327c51ff3e7b5f26e56716c11455a3494044170b689a2f6a8df7bdb42054",
+    "bytes": 986608
+  },
+  "bounds": {
+    "min": [
+      -27.5,
+      0,
+      -10
+    ],
+    "max": [
+      27.5,
+      46,
+      10
+    ]
+  },
+  "solids": 5,
+  "mesh": {
+    "glb": "MRC-MG15-180.glb",
+    "lod": "MRC-MG15-180.lod.glb",
+    "triangles": 4700,
+    "lodTriangles": 2973,
+    "colors": [
+      "#ffe2ce",
+      "#030303",
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m2",
+      "position": [
+        9.000000000000002,
+        43,
+        4.3539921019611327e-16
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 2.5000000000000213,
+      "radius": 1.0000000000000016
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

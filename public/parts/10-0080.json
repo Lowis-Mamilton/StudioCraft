@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-0080",
+  "productCode": "10-0080",
+  "name": "4mm D Shaft - 80mm",
+  "units": "mm",
+  "source": {
+    "file": "10-0080.step",
+    "sha256": "9b5c061fce54e9898e32b487f4f6d3176e32b2edbb5cefeb52b9c905e4c28635",
+    "bytes": 31173
+  },
+  "bounds": {
+    "min": [
+      -2,
+      -1.9854177236557007,
+      4.396019312458144e-11
+    ],
+    "max": [
+      2,
+      1.5,
+      80
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-0080.glb",
+    "lod": "10-0080.lod.glb",
+    "triangles": 172,
+    "lodTriangles": 62,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d4",
+      "position": [
+        0,
+        0,
+        79.80000000000003
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 79.60000000000004,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

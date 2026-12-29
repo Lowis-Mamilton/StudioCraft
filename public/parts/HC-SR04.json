@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "id": "HC-SR04",
+  "productCode": null,
+  "name": "HC-SR04",
+  "units": "mm",
+  "source": {
+    "file": "HC-SR04.step",
+    "sha256": "23d988bb4abfac0c1c3c3b14fccb23dcb3864415c173bc06c58ffdb84ae07fc4",
+    "bytes": 16637042
+  },
+  "bounds": {
+    "min": [
+      -22.709999084472656,
+      -15.970000267028809,
+      -5.699999809265137
+    ],
+    "max": [
+      22.709999084472656,
+      10.170000076293945,
+      12
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "HC-SR04.glb",
+    "lod": "HC-SR04.lod.glb",
+    "triangles": 37376,
+    "lodTriangles": 21980,
+    "colors": [
+      "#c6d0d8",
+      "#9a9f9a",
+      "#c8d2d8",
+      "#000037",
+      "#67728d",
+      "#041285",
+      "#282c28",
+      "#030303",
+      "#ffffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [],
+  "review": {
+    "status": "auto"
+  }
+}

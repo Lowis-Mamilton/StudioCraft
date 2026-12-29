@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "18-0256",
+  "productCode": "18-0256",
+  "name": "256mm Leadscrew",
+  "units": "mm",
+  "source": {
+    "file": "18-0256.step",
+    "sha256": "d4cf1ce5180bfd0caad72b6ea8c11df159b8d3673746940893888e5108b2192a",
+    "bytes": 14682581
+  },
+  "bounds": {
+    "min": [
+      -1.9952641725540161,
+      0,
+      -2
+    ],
+    "max": [
+      2,
+      266,
+      2
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "18-0256.glb",
+    "lod": "18-0256.lod.glb",
+    "triangles": 54472,
+    "lodTriangles": 13618,
+    "colors": [
+      "#908880"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        266,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 266,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "08-0030",
+  "productCode": "08-0030",
+  "name": "4mm x 30mm bearing tube",
+  "units": "mm",
+  "source": {
+    "file": "08-0030.step",
+    "sha256": "6199a42b5f9ac7ed0479a31b99b39420e06369fad055dbaebfff12507f492cdf",
+    "bytes": 23309
+  },
+  "bounds": {
+    "min": [
+      -3.493093490600586,
+      0,
+      -3.5
+    ],
+    "max": [
+      3.493093490600586,
+      30,
+      3.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "08-0030.glb",
+    "lod": "08-0030.lod.glb",
+    "triangles": 512,
+    "lodTriangles": 212,
+    "colors": [
+      "#603b00"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        29.800000000000004,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 29.600000000000005,
+      "radius": 2.05
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

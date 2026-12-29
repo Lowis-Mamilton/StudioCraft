@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "09-0001",
+  "productCode": "09-0001",
+  "name": "M4 Standoff Spacer 32mm",
+  "units": "mm",
+  "source": {
+    "file": "09-0001.step",
+    "sha256": "acc0bdae1852c86fd0d612ca6fd33701ce5d8c22878bf44d8d76cc874bac80ac",
+    "bytes": 1473151
+  },
+  "bounds": {
+    "min": [
+      -2.020725965499878,
+      -7.04749543914605e-17,
+      -7
+    ],
+    "max": [
+      6.062177658081055,
+      32,
+      -7.16588020492566e-16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "09-0001.glb",
+    "lod": "09-0001.lod.glb",
+    "triangles": 87152,
+    "lodTriangles": 21788,
+    "colors": [
+      "#67728d"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        2.0207259421636907,
+        31.5,
+        -3.500000000000003
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 31.000000000001112,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

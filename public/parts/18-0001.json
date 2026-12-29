@@ -1,0 +1,129 @@
+{
+  "formatVersion": 1,
+  "id": "18-0001",
+  "productCode": "18-0001",
+  "name": "Leadscrew Block",
+  "units": "mm",
+  "source": {
+    "file": "18-0001.step",
+    "sha256": "c466e34e52f733e0ae73d33d6746a2ca6f9c92572323e9e9f57597f31ea88f6f",
+    "bytes": 51545
+  },
+  "bounds": {
+    "min": [
+      -8.673617379884035e-16,
+      0,
+      -24
+    ],
+    "max": [
+      24,
+      8,
+      0
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "18-0001.glb",
+    "lod": "18-0001.lod.glb",
+    "triangles": 920,
+    "lodTriangles": 534,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4,
+        8,
+        -20
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4.000000000000168,
+        8,
+        -4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        11.999999999999998,
+        8,
+        -11.999999999999998
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8,
+      "radius": 2
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        20,
+        8,
+        -20
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8,
+      "radius": 2.100000000000001
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        20.000000000000167,
+        8,
+        -4
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8,
+      "radius": 2.100000000000001
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

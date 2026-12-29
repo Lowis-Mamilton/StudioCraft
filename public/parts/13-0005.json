@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "13-0005",
+  "productCode": "13-0005",
+  "name": "Spacer - 4mm",
+  "units": "mm",
+  "source": {
+    "file": "13-0005.step",
+    "sha256": "7c36623eec7c4b3d444193ef84da46df010835898e8e4ff7234bbbb3f6cbe57b",
+    "bytes": 14639
+  },
+  "bounds": {
+    "min": [
+      -6,
+      0,
+      -6
+    ],
+    "max": [
+      6,
+      4,
+      6
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "13-0005.glb",
+    "lod": "13-0005.lod.glb",
+    "triangles": 512,
+    "lodTriangles": 248,
+    "colors": [
+      "#000037"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        0,
+        4,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 4,
+      "radius": 2.0500000000000003
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

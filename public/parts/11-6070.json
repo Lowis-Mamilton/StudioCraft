@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "11-6070",
+  "productCode": "11-6070",
+  "name": "MATRIX Quick Connector - 7mm",
+  "units": "mm",
+  "source": {
+    "file": "11-6070.STEP",
+    "sha256": "edc4a61c8a17b37ece25aed96e7a0467958efff5544d9e4c1910406f183e9515",
+    "bytes": 155797
+  },
+  "bounds": {
+    "min": [
+      -4,
+      -4,
+      -2
+    ],
+    "max": [
+      4,
+      4,
+      9
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "11-6070.glb",
+    "lod": "11-6070.lod.glb",
+    "triangles": 6078,
+    "lodTriangles": 1540,
+    "colors": [
+      "#ffffff"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft4",
+      "position": [
+        0,
+        0,
+        3.250000000000001
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 3.250000000000001,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

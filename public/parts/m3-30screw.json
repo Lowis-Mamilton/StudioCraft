@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "m3-30screw",
+  "productCode": null,
+  "name": "m3-30screw",
+  "units": "mm",
+  "source": {
+    "file": "m3-30screw.step",
+    "sha256": "9945e0feea0840121151dba4097fc29291d2dc306152c671f6b4f046051bc29c",
+    "bytes": 1590128
+  },
+  "bounds": {
+    "min": [
+      -2.494985580444336,
+      -1,
+      -2.5
+    ],
+    "max": [
+      2.494985580444336,
+      31,
+      2.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "m3-30screw.glb",
+    "lod": "m3-30screw.lod.glb",
+    "triangles": 173308,
+    "lodTriangles": 43326,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        30.942264973081034,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 29.942264973081034,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

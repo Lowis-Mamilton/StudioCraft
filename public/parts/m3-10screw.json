@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "m3-10screw",
+  "productCode": null,
+  "name": "m3-10screw",
+  "units": "mm",
+  "source": {
+    "file": "m3-10screw.step",
+    "sha256": "e849bb2d2d987585d7acbea17cc36f14889e71118d896ad485708a07dd9f268d",
+    "bytes": 602833
+  },
+  "bounds": {
+    "min": [
+      -2.496333599090576,
+      -1,
+      -2.5
+    ],
+    "max": [
+      2.496333599090576,
+      11,
+      2.5
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "m3-10screw.glb",
+    "lod": "m3-10screw.lod.glb",
+    "triangles": 100240,
+    "lodTriangles": 25060,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft3",
+      "position": [
+        0,
+        10.942264973081041,
+        0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 9.942264973081041,
+      "radius": 1.5
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

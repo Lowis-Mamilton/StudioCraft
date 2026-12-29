@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "washer",
+  "productCode": null,
+  "name": "washer",
+  "units": "mm",
+  "source": {
+    "file": "washer.step",
+    "sha256": "4852f7cecd24ddd2a943d4a1e96231a20a72552edf0cd619fcf265538511192f",
+    "bytes": 31790
+  },
+  "bounds": {
+    "min": [
+      -3.3499999046325684,
+      -3.3475418090820312,
+      -6.776263578034403e-18
+    ],
+    "max": [
+      3.3499999046325684,
+      3.3475418090820312,
+      0.4000000059604645
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "washer.glb",
+    "lod": "washer.lod.glb",
+    "triangles": 5072,
+    "lodTriangles": 1268,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m3",
+      "position": [
+        0,
+        0,
+        0.30000000000000004
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 0.20000000000000007,
+      "radius": 1.5499999999999998
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

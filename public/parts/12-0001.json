@@ -1,0 +1,282 @@
+{
+  "formatVersion": 1,
+  "id": "12-0001",
+  "productCode": "12-0001",
+  "name": "Tooth Belt - 7 Hole",
+  "units": "mm",
+  "source": {
+    "file": "12-0001.STEP",
+    "sha256": "24d01392477dac1a23c727286bd6bf395cdb9d6136bd3156abe41d6e913a47bd",
+    "bytes": 279323
+  },
+  "bounds": {
+    "min": [
+      0,
+      0,
+      -8
+    ],
+    "max": [
+      56,
+      5.199999809265137,
+      16
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "12-0001.glb",
+    "lod": "12-0001.lod.glb",
+    "triangles": 2084,
+    "lodTriangles": 1118,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4,
+        0,
+        -4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c2",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        4,
+        0,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c3",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        12,
+        0,
+        -4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c4",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        12,
+        0,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c5",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        20,
+        0,
+        -4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c6",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        20,
+        0,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c7",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        28,
+        0,
+        -4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c8",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        28,
+        0,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c9",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        36,
+        0,
+        -4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c10",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        36,
+        0,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c11",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        44,
+        0,
+        -4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c12",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        44,
+        0,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c13",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        52,
+        0,
+        -4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    },
+    {
+      "id": "c14",
+      "origin": "auto",
+      "kind": "hole_m4",
+      "position": [
+        52,
+        0,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 3,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "10-0160",
+  "productCode": "10-0160",
+  "name": "4mm D Shaft - 160mm",
+  "units": "mm",
+  "source": {
+    "file": "10-0160.STEP",
+    "sha256": "ed8da7a8373393a5113999c3f64fb76f70491faff87f8879185129692f26217e",
+    "bytes": 29854
+  },
+  "bounds": {
+    "min": [
+      -2,
+      -1.9854177236557007,
+      4.3960245166285716e-11
+    ],
+    "max": [
+      2,
+      1.5,
+      164
+    ]
+  },
+  "solids": 1,
+  "mesh": {
+    "glb": "10-0160.glb",
+    "lod": "10-0160.lod.glb",
+    "triangles": 172,
+    "lodTriangles": 48,
+    "colors": [
+      "#97a3da"
+    ]
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "2cb1824a8e62b8fc",
+    "mesh": 1
+  },
+  "connectors": [
+    {
+      "id": "c1",
+      "origin": "auto",
+      "kind": "shaft_d4",
+      "position": [
+        0,
+        0,
+        163.8
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "length": 163.6,
+      "radius": 2
+    }
+  ],
+  "review": {
+    "status": "auto"
+  }
+}
