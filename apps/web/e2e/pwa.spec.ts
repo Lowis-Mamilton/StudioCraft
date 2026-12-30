@@ -45,6 +45,9 @@ class Site {
     });
 }
 
+// Each test opens the app more than once, which is slow on CI machines.
+test.setTimeout(90_000);
+
 let site: Site;
 test.beforeEach(async ({ context }) => {
   site = await Site.start();
@@ -74,13 +77,13 @@ test("opens without internet, with the parts used before", async ({ page }) => {
   await expect(page.locator(".viewport canvas")).toBeVisible();
   await expect.poll(() => items(page)).toBeGreaterThan(100);
   await expect.poll(() => page.evaluate(() => window.__sc!.view.pendingMeshes())).toBe(0);
-  // Code that loads later is there too.
-  await page.getByRole("button", { name: "Menu" }).click();
-  await page.getByRole("menu").getByRole("button", { name: "Render" }).click();
-  await expect(page.locator(".render-dialog")).toBeVisible();
   // A part that is not on the device says so.
   await page.evaluate(() => window.__sc!.actions.placePart("17-0709"));
   await expect(page.getByText("isn't on this device yet")).toBeVisible();
+  // Code that loads later is there too. Last: without a GPU, rendering takes all the time there is.
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("menu").getByRole("button", { name: "Render" }).click();
+  await expect(page.locator(".render-dialog")).toBeVisible();
 });
 
 test("saves all parts on the device", async ({ page }) => {
