@@ -16,6 +16,7 @@ import {
   FileInput,
   FolderOpen,
   Group,
+  Info,
   Layers,
   Menu,
   Move3d,
@@ -563,6 +564,9 @@ function StatusBar({ core }: { core: Core }) {
       {snap && <span className="snap-label">Attached: {snap}</span>}
       <span className="spacer" />
       <span className="muted">{hint}</span>
+      <a href="about.html" target="_blank" rel="noopener">
+        About
+      </a>
     </footer>
   );
 }
@@ -724,6 +728,9 @@ function FileMenu({ core, close, openBom, openInstr, openRender }: { core: Core;
             ))}
           </select>
         </label>
+        <a href="about.html" target="_blank" rel="noopener" onClick={close}>
+          <Info size={20} /> About StudioCraft
+        </a>
       </div>
     </div>
   );

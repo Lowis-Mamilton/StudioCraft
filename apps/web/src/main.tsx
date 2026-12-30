@@ -16,7 +16,10 @@ function App() {
   return (
     <main className="splash">
       <h1>StudioCraft</h1>
-      <p>{error ? `Could not load the parts library: ${error}` : "Loading the MATRIX parts library…"}</p>
+      <p>
+        A free online 3D builder for MATRIX Robotics parts. Snap beams, gears, motors and wheels together, fasten them with real screws, and get a parts list, building instructions and renders.
+      </p>
+      <p className="muted">{error ? `Could not load the parts library: ${error}` : "Loading the MATRIX parts library…"}</p>
       <p className="muted">
         Core <span data-testid="core-version">{version}</span>
       </p>
@@ -24,8 +27,24 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+function hasWebGL2(): boolean {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
+  } catch {
+    return false;
+  }
+}
+
+if (hasWebGL2()) {
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+} else {
+  // Keep index.html's introduction: search engine crawlers often have no 3D
+  // graphics, and a crash here would leave them (and people) a blank page.
+  document.getElementById("boot-status")!.textContent = "This browser can't show 3D graphics. To build, use a current version of Chrome or Edge with hardware acceleration turned on.";
+}

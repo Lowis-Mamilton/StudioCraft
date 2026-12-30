@@ -4,10 +4,62 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <title>StudioCraft</title>
+    <title>StudioCraft – Free Online 3D Builder for MATRIX Robotics</title>
+    <meta name="description" content="Design MATRIX robots in your browser. Snap beams, gears, motors and wheels together in 3D, fasten them with real screws, then get a parts list, building instructions and renders. Free, no sign-up." />
+    <link rel="canonical" href="https://lowis-mamilton.github.io/StudioCraft/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StudioCraft" />
+    <meta property="og:title" content="StudioCraft – Free Online 3D Builder for MATRIX Robotics" />
+    <meta property="og:description" content="Design MATRIX robots in your browser. Snap beams, gears, motors and wheels together in 3D, fasten them with real screws, then get a parts list, building instructions and renders. Free, no sign-up." />
+    <meta property="og:url" content="https://lowis-mamilton.github.io/StudioCraft/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://lowis-mamilton.github.io/StudioCraft/about/card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "StudioCraft",
+  "url": "https://lowis-mamilton.github.io/StudioCraft/",
+  "description": "Design MATRIX robots in your browser. Snap beams, gears, motors and wheels together in 3D, fasten them with real screws, then get a parts list, building instructions and renders. Free, no sign-up.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any (web browser with WebGL 2)",
+  "browserRequirements": "Requires JavaScript and WebGL 2",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+  },
+  "screenshot": "https://lowis-mamilton.github.io/StudioCraft/about/builder.jpg",
+  "image": "https://lowis-mamilton.github.io/StudioCraft/about/card.jpg",
+  "featureList": [
+    "3D parts library of MATRIX Robotics parts",
+    "Snapping to holes and shafts",
+    "One-click screws and nuts",
+    "Collision and loose part checks",
+    "Parts list with Excel and PDF export",
+    "Step-by-step building instructions as PDF",
+    "Path-traced renders",
+    "Studio 2.0 .io import"
+  ]
+}
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- What search engines and browsers without WebGL see; main.tsx replaces it with the builder. Keep in step with Splash there. -->
+      <main class="splash">
+        <h1>StudioCraft</h1>
+        <p>A free online 3D builder for MATRIX Robotics parts. Snap beams, gears, motors and wheels together, fasten them with real screws, and get a parts list, building instructions and renders.</p>
+        <p id="boot-status" class="muted">Loading…</p>
+        <noscript><p>StudioCraft needs JavaScript.</p></noscript>
+        <p><a href="about.html">About StudioCraft</a> · <a href="zh-tw.html" lang="zh-Hant">中文介紹</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
