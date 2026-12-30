@@ -223,6 +223,9 @@ importers:
       three:
         specifier: ^0.188.0
         version: 0.188.0
+      three-gpu-pathtracer:
+        specifier: 0.0.28
+        version: 0.0.28(three-mesh-bvh@0.10.1(three@0.188.0))(three@0.188.0)(xatlas-web@0.1.0)
       three-mesh-bvh:
         specifier: ^0.10.1
         version: 0.10.1(three@0.188.0)
@@ -1805,6 +1808,13 @@ packages:
   text-segmentation@1.0.3:
     resolution: {integrity: sha512-iOiPUo/BGnZ6+54OsWxZidGCsdU8YbE4PSpdPinp7DeMtUJNJBoJ/ouUSTJjHkh1KntHaltHl/gDs2FC4i5+Nw==}
 
+  three-gpu-pathtracer@0.0.28:
+    resolution: {integrity: sha512-Ybfa6qpRIU2QP4EXQJaawYZzVN4raSFqsr9qhXXVSiCi59fjef0pyyXztYYWqAnX7bweKmD70p2xMEWehl019A==}
+    peerDependencies:
+      three: '>=0.187.0'
+      three-mesh-bvh: '>=0.9.17'
+      xatlas-web: ^0.1.0
+
   three-mesh-bvh@0.10.1:
     resolution: {integrity: sha512-iFaMOwSfUV34x6t5b5rxjfQ/uiobViRUh2xEZhFsNjsFB20mYeNfSSkLgSibysLuxMA0yPXhSrXiTvZNBjKRIw==}
     peerDependencies:
@@ -1997,6 +2007,9 @@ packages:
 
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
+
+  xatlas-web@0.1.0:
+    resolution: {integrity: sha512-PprVfuXbaIskxLTLBUQRaWfgSy9xUQqAMIRooOw0P6NYqwgh6T0voeer6+Z5M7AFt5SGXUybuww/uDGs1yw8vQ==}
 
   xmlchars@2.2.0:
     resolution: {integrity: sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==}
@@ -3530,6 +3543,12 @@ snapshots:
       utrie: 1.0.2
     optional: true
 
+  three-gpu-pathtracer@0.0.28(three-mesh-bvh@0.10.1(three@0.188.0))(three@0.188.0)(xatlas-web@0.1.0):
+    dependencies:
+      three: 0.188.0
+      three-mesh-bvh: 0.10.1(three@0.188.0)
+      xatlas-web: 0.1.0
+
   three-mesh-bvh@0.10.1(three@0.188.0):
     dependencies:
       three: 0.188.0
@@ -3743,6 +3762,8 @@ snapshots:
   why-is-node-running@3.2.1: {}
 
   wrappy@1.0.2: {}
+
+  xatlas-web@0.1.0: {}
 
   xmlchars@2.2.0: {}
 
