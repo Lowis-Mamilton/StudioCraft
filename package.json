@@ -12,7 +12,9 @@
     "parts:check": "pnpm wasm && pnpm --filter @studiocraft/web parts:check",
     "parts:convert": "pnpm wasm && pnpm --filter @studiocraft/web parts:convert",
     "parts:review": "pnpm wasm && pnpm --filter @studiocraft/web parts:review",
-    "perf": "pnpm --filter @studiocraft/web perf"
+    "perf": "pnpm --filter @studiocraft/web perf",
+    "studio:frames": "pnpm --filter @studiocraft/web studio:frames",
+    "io:check": "pnpm --filter @studiocraft/web io:check"
   },
   "packageManager": "pnpm@12.31.0"
 }

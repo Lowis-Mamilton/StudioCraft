@@ -12,7 +12,9 @@
     "parts:convert": "tsx tools/convert-parts.ts",
     "parts:review": "tsx tools/review-parts.ts",
     "perf": "playwright test --project=perf --headed --workers=1",
-    "kits:import": "tsx tools/import-palette.ts"
+    "kits:import": "tsx tools/import-palette.ts",
+    "studio:frames": "tsx tools/studio-frames.ts",
+    "io:check": "tsx tools/check-io.ts"
   },
   "dependencies": {
     "@gltf-transform/core": "^4.5.1",
