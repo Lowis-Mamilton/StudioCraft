@@ -11,7 +11,9 @@
     "parts:check": "tsx tools/check-parts.ts",
     "parts:convert": "tsx tools/convert-parts.ts",
     "parts:review": "tsx tools/review-parts.ts",
-    "perf": "playwright test --project=perf --headed --workers=1"
+    "perf": "playwright test --project=perf --headed --workers=1",
+    "studio:frames": "tsx tools/studio-frames.ts",
+    "io:check": "tsx tools/check-io.ts"
   },
   "dependencies": {
     "@gltf-transform/core": "^4.5.1",
