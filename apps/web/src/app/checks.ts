@@ -228,10 +228,14 @@ export class Checker {
     const graph = analyzeJoints(parts);
     const selected = s.selection;
     const stacks = graph.stacks.filter((st) => !st.fastened && (selected.size === 0 || st.parts.some((k) => selected.has(parts.find((p) => p.key === k)!.top))));
-    const fasteners = [...this.library.parts.values()].filter((p) => {
+    const all = [...this.library.parts.values()].filter((p) => {
       const role = roleOf(p, p.id);
       return role === "screw" || role === "nut";
     });
+    // Kit mode (ADR 0011): use the kit's own screws and nuts when it has any.
+    const kit = s.model.kit ? this.library.kits.find((k) => k.id === s.model.kit) : undefined;
+    const inKit = kit ? all.filter((p) => kit.parts.some((k) => k.part === p.id)) : [];
+    const fasteners = inKit.some((p) => roleOf(p, p.id) === "screw") ? inKit : all;
     await ensureConnectors(fasteners.map((p) => p.id));
     const catalog = buildFastenCatalog(
       fasteners.map((p) => ({
