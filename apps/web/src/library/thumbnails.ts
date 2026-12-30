@@ -33,21 +33,39 @@ function getStage() {
 }
 
 const memory = new Map<string, Promise<string>>();
-let queue: Promise<unknown> = Promise.resolve();
+const hurry = new Set<string>();
+/** Renders still to do, one at a time on the shared renderer. */
+const waiting: { key: string; run: () => Promise<void> }[] = [];
+let busy = false;
 
-/** Object URL of a part's thumbnail. */
-export function thumbnailUrl(part: LibraryPart): Promise<string> {
+async function work() {
+  if (busy) return;
+  busy = true;
+  while (waiting.length) await waiting.shift()!.run();
+  busy = false;
+}
+
+/** Object URL of a part's thumbnail. `urgent` ones go before the palette's, which can be hundreds. */
+export function thumbnailUrl(part: LibraryPart, urgent = false): Promise<string> {
   const look = `${part.triangles}${part.paint ? JSON.stringify(part.paint) : ""}`;
   const key = `${partsBase()}${part.lod}?look=${encodeURIComponent(look)}`;
   let p = memory.get(key);
+  if (urgent) {
+    hurry.add(key);
+    const i = waiting.findIndex((w) => w.key === key);
+    if (i > 0) waiting.unshift(...waiting.splice(i, 1));
+  }
   if (!p) {
     p = (async () => {
       const cache = typeof caches !== "undefined" ? await caches.open(CACHE).catch(() => null) : null;
       const hit = await cache?.match(key);
       if (hit) return URL.createObjectURL(await hit.blob());
-      // One render at a time on the shared renderer.
-      const blob = await (queue = queue.then(() => render(part), () => render(part)));
-      const b = blob as Blob;
+      const b = await new Promise<Blob>((resolve, reject) => {
+        const job = { key, run: () => render(part).then(resolve, reject) };
+        if (hurry.has(key)) waiting.unshift(job);
+        else waiting.push(job);
+        void work();
+      });
       await cache?.put(key, new Response(b, { headers: { "content-type": "image/png" } }));
       return URL.createObjectURL(b);
     })();

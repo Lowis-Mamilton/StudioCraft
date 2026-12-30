@@ -111,6 +111,8 @@ export class BookPictures {
       }
       return url;
     };
+    // Part pictures have their own queue: pictures of the model must not wait for them.
+    if (picture.kind === "part" || picture.kind === "logo") return run();
     return new Promise((resolve, reject) => {
       this.waiting.push({ first, run: () => run().then(resolve, reject) });
       void this.work();
@@ -131,7 +133,7 @@ export class BookPictures {
     if (picture.kind === "logo") return new URL("brand/matrix-logo-white.png", document.baseURI).href;
     if (picture.kind === "part") {
       const p = this.library.parts.get(picture.part);
-      return p ? thumbnailUrl(p) : null;
+      return p ? thumbnailUrl(p, true) : null;
     }
     if (picture.kind === "step") {
       const steps = sections.find((s) => s.assembly === picture.assembly)?.steps ?? [];

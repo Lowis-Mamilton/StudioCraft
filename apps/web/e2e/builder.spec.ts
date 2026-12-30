@@ -81,8 +81,17 @@ test("place, snap, save and reopen a model", async ({ page }, info) => {
   const first = await page.evaluate(() => window.__sc!.store.get().model.main.items[0]!.id);
   await pickPart(page, project, "02-0005");
   await expect.poll(() => page.evaluate(() => window.__sc!.ctl.get().mode)).toBe("placing");
-  const ends = await page.evaluate((id) => window.__sc!.view.connectorEnds(id).filter((e) => e.facing), first);
-  const target = ends[2]!;
+  // Closing the parts panel widens the view: aim once the hole has stopped moving.
+  const hole = () => page.evaluate((id) => window.__sc!.view.connectorEnds(id).filter((e) => e.facing)[2]!, first);
+  let target = await hole();
+  await expect
+    .poll(async () => {
+      const before = target;
+      await page.waitForTimeout(300);
+      target = await hole();
+      return Math.hypot(target.x - before.x, target.y - before.y);
+    })
+    .toBeLessThan(0.5);
   if (touch) await touchDrag(page, center, target);
   else await page.mouse.move(target.x + 1, target.y + 1, { steps: 5 });
   await expect.poll(() => page.evaluate(() => window.__sc!.ctl.get().snap)).toContain("→");
