@@ -18,12 +18,23 @@ import {
   transformItems,
   ungroupItems,
 } from "../editor/model";
-import { encodeScft, fileNameFor, forgetFileHandle, openFile, openFromFile, saveToFile } from "../editor/persist";
+import { decodeScft, encodeScft, fileNameFor, forgetFileHandle, openFile, openFromFile, saveToFile } from "../editor/persist";
 import type { IoPart } from "../io/importIo";
 import type { EditorStore } from "../editor/store";
 import type { Controller } from "../viewport/controller";
 import type { Viewport } from "../viewport/Viewport";
+import { askDiscard } from "./ask";
 import type { Checker } from "./checks";
+
+/** Fixed directions to look from. */
+export type ViewName = "angled" | "front" | "right" | "top";
+const VIEW_DIRECTIONS: Record<ViewName, [number, number, number]> = {
+  angled: [1, 0.85, 1.15],
+  front: [0, 0, 1],
+  right: [1, 0, 0],
+  // Not exactly down: the orbit controls need to know which way is up.
+  top: [0, 1, 0.0001],
+};
 
 export type Notify = (message: string, kind?: "info" | "error") => void;
 
@@ -173,6 +184,22 @@ export class Actions {
     this.store.edit((m) => transformItems(m, this.s.editing, ids, delta));
   };
 
+  /** Moves the selection by an exact distance in millimetres. */
+  moveSelection = (by: THREE.Vector3) => {
+    const ids = this.selection;
+    if (ids.size && by.lengthSq() > 0) this.store.edit((m) => transformItems(m, this.s.editing, ids, new THREE.Matrix4().makeTranslation(by)));
+  };
+
+  /** Moves the selection along the ground axis nearest to a direction on screen, or up and down. */
+  nudge = ([right, away, up]: readonly [number, number, number], distance: number) => {
+    const d = this.view.viewDirection().negate().setY(0);
+    // Looking straight down there is no "away" on the ground: the top of the screen is -z.
+    if (d.lengthSq() < 1e-4) d.set(0, 0, -1);
+    const forward = Math.abs(d.x) > Math.abs(d.z) ? new THREE.Vector3(Math.sign(d.x), 0, 0) : new THREE.Vector3(0, 0, Math.sign(d.z));
+    const side = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0));
+    this.moveSelection(side.multiplyScalar(right).addScaledVector(forward, away).add(new THREE.Vector3(0, up, 0)).multiplyScalar(distance));
+  };
+
   // ---- Checks and fastening (ADR 0010) ------------------------------------
 
   /** Screws and nuts through every hole stack without one (only the selection's when there is one). */
@@ -199,6 +226,7 @@ export class Actions {
   };
 
   frameAll = () => this.view.frame();
+  lookFrom = (name: ViewName) => this.view.frame(undefined, new THREE.Vector3(...VIEW_DIRECTIONS[name]));
   frameSelection = () => {
     const ids = this.s.selection;
     this.view.frame(ids.size ? this.view.boxOf(undefined, ids) : undefined);
@@ -206,8 +234,8 @@ export class Actions {
 
   // ---- Files --------------------------------------------------------------
 
-  newModel = () => {
-    if (this.s.dirty && !confirm("Discard the changes to this model?")) return;
+  newModel = async () => {
+    if (this.s.dirty && !(await askDiscard())) return;
     this.ctl.cancel();
     forgetFileHandle();
     this.store.load(emptyModel(), null);
@@ -227,8 +255,24 @@ export class Actions {
     }
   };
 
+  /** The rover that comes with the app, as a new model. */
+  openExample = async () => {
+    if (this.s.dirty && !(await askDiscard())) return;
+    try {
+      const r = await fetch(new URL("examples/rover.scft", document.baseURI));
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const model = decodeScft(new Uint8Array(await r.arrayBuffer()));
+      this.ctl.cancel();
+      forgetFileHandle();
+      this.store.load(model, null);
+      setTimeout(() => this.view.frame(), 50);
+    } catch (e) {
+      this.notify(`Could not open the example: ${(e as Error).message}`, "error");
+    }
+  };
+
   open = async () => {
-    if (this.s.dirty && !confirm("Discard the changes to this model?")) return;
+    if (this.s.dirty && !(await askDiscard())) return;
     try {
       const r = await openFromFile();
       if (r) this.loaded(r.model, r.name);
@@ -240,7 +284,7 @@ export class Actions {
   /** Opens a Studio 2.0 model (.io, or LDraw .ldr / .mpd) as a new StudioCraft model (ADR 0008). */
   importStudio = async (file?: File) => {
     if (!file) {
-      if (this.s.dirty && !confirm("Discard the changes to this model?")) return;
+      if (this.s.dirty && !(await askDiscard())) return;
       file = (await pickFile(".io,.ldr,.mpd")) ?? undefined;
       if (!file) return;
     }

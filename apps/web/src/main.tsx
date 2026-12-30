@@ -15,14 +15,16 @@ function App() {
   if (library) return <Builder library={library} />;
   return (
     <main className="splash">
+      <img className="splash-logo" src="brand/matrix-logo.png" alt="MATRIX Robotics System" width={220} height={69} />
       <h1>StudioCraft</h1>
       <p>
         A free online 3D builder for MATRIX Robotics parts. Snap beams, gears, motors and wheels together, fasten them with real screws, and get a parts list, building instructions and renders.
       </p>
-      <p className="muted">{error ? `Could not load the parts library: ${error}` : "Loading the MATRIX parts library…"}</p>
-      <p className="muted">
-        Core <span data-testid="core-version">{version}</span>
-      </p>
+      {!error && <div className="splash-beam" aria-hidden />}
+      <p className="muted" role="status">{error ? `Could not load the parts library: ${error}` : "Loading the MATRIX parts library…"}</p>
+      <span data-testid="core-version" hidden>
+        {version}
+      </span>
     </main>
   );
 }

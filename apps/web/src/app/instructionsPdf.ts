@@ -7,7 +7,8 @@ import type { Library } from "../library/library";
 import { thumbnailUrl } from "../library/thumbnails";
 import type { ViewState, Viewport } from "../viewport/Viewport";
 import * as THREE from "three";
-import { bookOf, calloutOf, visibleAt } from "./instructions";
+import { bookOf, calloutOf, turnsAt, visibleAt } from "./instructions";
+import { brandLogo } from "./pdfBrand";
 
 const W = 210;
 const H = 297;
@@ -47,10 +48,16 @@ export async function exportInstructionsPdf(model: Model, library: Library, view
   progress("Rendering the cover…");
   const all = flatten(model, MAIN);
   const cover = await view.snapshot(stateOf(all.map((p) => ({ ...p, hidden: false }))), 1400, 1200);
-  doc.setFont("helvetica", "bold").setFontSize(26).text(title, W / 2, 40, { align: "center" });
-  doc.setFont("helvetica", "normal").setFontSize(11).setTextColor(100).text(`${all.length} pieces · ${total} steps`, W / 2, 50, { align: "center" });
-  doc.addImage(cover, "JPEG", M, 64, W - 2 * M, ((W - 2 * M) * 1200) / 1400);
-  doc.setFontSize(9).text(`Building instructions made with StudioCraft · ${new Date().toLocaleDateString("en-CA")}`, W / 2, H - 12, { align: "center" });
+  // The logo's blue across the top, as on the parts boxes; everything lines up on the left margin.
+  doc.setFillColor(24, 81, 150).rect(0, 0, W, 34, "F");
+  const logo = await brandLogo("white");
+  if (logo) doc.addImage(logo, "PNG", M, 8, 57, 17.9);
+  doc.setFont("helvetica", "bold").setFontSize(26).setTextColor(21, 35, 58);
+  const titleLines = (doc.splitTextToSize(title, W - 2 * M) as string[]).slice(0, 2);
+  doc.text(titleLines, M, 52);
+  doc.setFont("helvetica", "normal").setFontSize(12).setTextColor(86, 101, 121).text(`${all.length} pieces, ${total} steps`, M, 50 + 11 * titleLines.length);
+  doc.addImage(cover, "JPEG", M, 86, W - 2 * M, ((W - 2 * M) * 1200) / 1400);
+  doc.setFontSize(9).text(`Made with StudioCraft, ${new Date().toLocaleDateString("en-CA")}`, M, H - 12);
   doc.setTextColor(0);
 
   // ---- Parts list ----
@@ -99,11 +106,15 @@ export async function exportInstructionsPdf(model: Model, library: Library, view
       const y0 = slot === 0 ? M : H / 2 + 2;
       const slotH = H / 2 - M - 4;
       if (i === 0 && book.length > 1) {
-        doc.setFont("helvetica", "bold").setFontSize(10).setTextColor(37, 99, 235).text(section.assembly === MAIN ? `Main model: ${section.name}` : `Submodel: ${section.name}`, M, y0 + 4);
+        doc.setFont("helvetica", "bold").setFontSize(10).setTextColor(24, 81, 150).text(section.assembly === MAIN ? `Main model: ${section.name}` : `Submodel: ${section.name}`, M, y0 + 4);
         doc.setTextColor(0);
       }
       const top = y0 + (i === 0 && book.length > 1 ? 7 : 0);
       doc.setFont("helvetica", "bold").setFontSize(22).text(String(i + 1), M, top + 9);
+      if (turnsAt(section.steps, i)) {
+        doc.setFont("helvetica", "bold").setFontSize(9).setTextColor(168, 84, 0).text(["Turn the", "model"], M, top + 15);
+        doc.setTextColor(0);
+      }
       // Callout: what this step adds.
       const callout = calloutOf(model, section.assembly, step, library);
       let cx = M + 16;
@@ -138,7 +149,7 @@ export async function exportInstructionsPdf(model: Model, library: Library, view
   const pages = doc.getNumberOfPages();
   for (let p = 2; p <= pages; p++) {
     doc.setPage(p);
-    doc.setFont("helvetica", "normal").setFontSize(8).setTextColor(120).text(`${title} · ${p} / ${pages}`, W - M, H - 6, { align: "right" });
+    doc.setFont("helvetica", "normal").setFontSize(8).setTextColor(120).text(`${title}, page ${p} of ${pages}`, W - M, H - 6, { align: "right" });
   }
   progress("Saving…");
   const url = URL.createObjectURL(new Blob([doc.output("arraybuffer")], { type: "application/pdf" }));

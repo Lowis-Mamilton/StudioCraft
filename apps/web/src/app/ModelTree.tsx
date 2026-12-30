@@ -7,6 +7,7 @@ import type { Library } from "../library/library";
 import { getAssembly, isSubmodelUsed, type Item, MAIN } from "../editor/model";
 import { type EditorStore, useEditor } from "../editor/store";
 import type { Actions } from "./actions";
+import { ask } from "./ask";
 
 interface Props {
   store: EditorStore;
@@ -51,7 +52,7 @@ export function ModelTree({ store, actions, library, touch }: Props) {
         </div>
       )}
       <h3 className="panel-title">
-        {editing === MAIN ? "Model" : "Submodel"} <span className="muted">{assembly.items.length} items</span>
+        {editing === MAIN ? "Model" : "Submodel"} <span className="muted">{assembly.items.length === 1 ? "1 item" : `${assembly.items.length} items`}</span>
       </h3>
       <ul className="tree-list">
         {rows.map((r) =>
@@ -74,7 +75,7 @@ export function ModelTree({ store, actions, library, touch }: Props) {
             </li>
           ),
         )}
-        {!assembly.items.length && <li className="muted tree-empty">Pick a part from the palette to start.</li>}
+        {!assembly.items.length && <li className="muted tree-empty">Parts you place are listed here.</li>}
       </ul>
 
       <h3 className="panel-title">
@@ -98,8 +99,7 @@ export function ModelTree({ store, actions, library, touch }: Props) {
               title="Rename"
               aria-label={`Rename ${s.name}`}
               onClick={() => {
-                const name = prompt("Submodel name", s.name);
-                if (name?.trim()) actions.renameSubmodel(s.id, name.trim());
+                void ask({ title: "Rename submodel", input: s.name, yes: "Rename", no: "Cancel" }).then((name) => name && actions.renameSubmodel(s.id, name));
               }}
             >
               <Pencil size={15} />
@@ -109,7 +109,7 @@ export function ModelTree({ store, actions, library, touch }: Props) {
             </button>
           </li>
         ))}
-        {!model.submodels.length && <li className="muted tree-empty">Select parts and choose “Make submodel” to reuse an assembly.</li>}
+        {!model.submodels.length && <li className="muted tree-empty">Select parts and choose Make submodel to use them more than once.</li>}
       </ul>
     </div>
   );

@@ -4,6 +4,7 @@
 import { type Bom, orderText } from "../editor/bom";
 import type { Library } from "../library/library";
 import { thumbnailUrl } from "../library/thumbnails";
+import { brandLogo } from "./pdfBrand";
 
 const money = (n: number | null) => (n === null ? "" : `NT$${n.toLocaleString("en-US")}`);
 
@@ -68,12 +69,14 @@ export async function exportExcel(bom: Bom, modelName: string, library: Library)
 export async function exportPdf(bom: Bom, modelName: string, library: Library) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const logo = await brandLogo("blue");
   const W = 210;
   const M = 12;
   let y = M;
   const header = () => {
-    doc.setFont("helvetica", "bold").setFontSize(15).text(`${modelName || "Untitled"} — parts list`, M, y + 5);
-    doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(110).text(`StudioCraft · ${new Date().toLocaleDateString("en-CA")} · ${bom.pieces} pieces, ${bom.rows.length} items`, M, y + 11);
+    if (logo) doc.addImage(logo, "PNG", W - M - 35, y, 35, 11);
+    doc.setFont("helvetica", "bold").setFontSize(15).text(`Parts for ${modelName || "Untitled"}`, M, y + 5);
+    doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(110).text(`${bom.pieces} pieces, ${bom.rows.length} items. Made with StudioCraft, ${new Date().toLocaleDateString("en-CA")}`, M, y + 11);
     doc.setTextColor(0);
     y += 17;
     doc.setFont("helvetica", "bold").setFontSize(8.5);

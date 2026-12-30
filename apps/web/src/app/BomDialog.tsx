@@ -52,7 +52,7 @@ export function BomDialog({ store, library, onClose, notify }: { store: EditorSt
           <div>
             <h2>Parts list</h2>
             <p className="muted">
-              {bom.pieces} pieces · {bom.rows.length} items · total {money(bom.total)}
+              {bom.pieces} pieces in {bom.rows.length} items, total {money(bom.total)}
               {bom.unpriced ? ` (+${bom.unpriced} on request)` : ""}
             </p>
           </div>
@@ -89,8 +89,8 @@ export function BomDialog({ store, library, onClose, notify }: { store: EditorSt
                     <td className="code">{r.product ?? r.key}</td>
                     <td>
                       {r.name}
-                      {!r.product && <span className="muted"> · not in store</span>}
-                      {r.pack > 1 && <span className="muted"> · pack of {r.pack}</span>}
+                      {!r.product && <span className="muted aside">not in store</span>}
+                      {r.pack > 1 && <span className="muted aside">pack of {r.pack}</span>}
                     </td>
                     <td className="num">{r.qty}</td>
                     <td className="num">{r.product ? orderText(r) : ""}</td>

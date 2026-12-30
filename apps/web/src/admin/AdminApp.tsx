@@ -243,6 +243,7 @@ export function AdminApp() {
   return (
     <div className="admin">
       <header className="admin-header">
+        <img src="brand/matrix-logo-white.png" alt="MATRIX Robotics System" width={108} height={34} />
         <h1>StudioCraft Parts Admin</h1>
         <span className="muted">
           core <span data-testid="core-version">{coreVersion}</span>

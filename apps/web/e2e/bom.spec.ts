@@ -23,7 +23,7 @@ test("kit mode limits the palette, counts parts and flags parts beyond the kit",
   test.skip(info.project.name === "phone", "the palette is covered on desktop and tablet");
   await page.getByLabel("Kit").selectOption("missiongo");
   await expect(page.locator(".palette-grid .tile")).toHaveCount(27);
-  await expect(page.getByText("quantities are not known yet")).toBeVisible();
+  await expect(page.getByText("Some quantities of this set are not known")).toBeVisible();
   // One part from the kit, one from outside it.
   await page.evaluate(async () => {
     const sc = window.__sc!;

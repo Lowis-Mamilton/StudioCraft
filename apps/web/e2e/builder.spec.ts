@@ -111,9 +111,8 @@ test("place, snap, save and reopen a model", async ({ page }, info) => {
   const download = page.waitForEvent("download");
   if (isTouch(project)) {
     await page.getByRole("button", { name: "Menu" }).tap();
-    await page.getByRole("menu").getByRole("button", { name: "Save" }).tap();
-  } else if (touch) await page.getByRole("button", { name: "Save" }).tap();
-  else await page.getByRole("button", { name: "Save" }).click();
+    await page.getByRole("menu").getByRole("button", { name: "Save", exact: true }).tap();
+  } else await page.getByRole("button", { name: "Save", exact: true }).click();
   const file = await (await download).path();
   expect(file).toBeTruthy();
 
@@ -121,11 +120,8 @@ test("place, snap, save and reopen a model", async ({ page }, info) => {
   await page.evaluate(() => window.__sc!.actions.newModel());
   await expect.poll(async () => (await items(page)).length).toBe(0);
   const chooser = page.waitForEvent("filechooser");
-  if (isTouch(project)) {
-    await page.getByRole("button", { name: "Menu" }).tap();
-    await page.getByRole("menu").getByRole("button", { name: "Open…" }).tap();
-  } else if (touch) await page.getByRole("button", { name: "Open" }).tap();
-  else await page.getByRole("button", { name: "Open" }).click();
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("menu").getByRole("button", { name: "Open…" }).click();
   await (await chooser).setFiles(file);
   await expect.poll(async () => (await items(page)).length).toBe(2);
   expect(await items(page)).toEqual(placed);

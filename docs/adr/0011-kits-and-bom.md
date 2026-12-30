@@ -15,6 +15,7 @@ M4 要讓使用者選一個 MATRIX 套組，零件面板只顯示套組裡的零
 - `pnpm kits:import <面板檔> --id … --name … --product …` 把 Studio 面板檔轉成套件；Studio 零件名與 STEP 檔名不同的用對照表處理（例如 `METT-MG001` → `MTT-MG001`，TT 輪胎與輪框是同一個 STEP）。重新匯入會保留已經填好的數量。
 - 目前只有 **MATRIX MissionGo Set（MA321）**：27 個零件可用，3 個還沒有 3D 零件（6 Cell AA Battery Box、MATRIX Color Sensor V3、RC Servo Bracket），面板上列出名稱。
 - **數量要由 MATRIX 人員填進 `index.json`**（把 `null` 改成數字），填了之後超量提醒就會生效。
+- 使用者也可以自己填：選了套組後按「What's in your box」輸入手上每種零件的數量，存在這台裝置的瀏覽器裡（`localStorage`），優先於 `index.json` 的數量。
 
 ### 套件模式
 

@@ -1,13 +1,12 @@
+@import "@fontsource-variable/saira/wdth.css";
+@import "../theme.css";
+
 :root {
-  --ink: #1f2430;
-  --muted: #6b7280;
-  --line: #e3e6eb;
-  --bg: #fafbfc;
-  --accent: #2563eb;
+  --bg: var(--tray);
   --warn: #b45309;
   --ok: #15803d;
   --error: #b91c1c;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font);
   color: var(--ink);
   background: var(--bg);
 }
@@ -28,12 +27,16 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 button.ghost { border-color: transparent; background: transparent; color: var(--muted); }
 
 .admin { display: flex; flex-direction: column; height: 100vh; }
-.admin-header { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: #fff; }
-.admin-header h1 { font-size: 17px; margin: 0; }
+.admin-header { display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: var(--matrix); color: var(--on-blue); }
+.admin-header h1 { font-size: 17px; margin: 0; font-stretch: 125%; font-weight: 650; }
+.admin-header img { display: block; height: 34px; width: auto; }
+.admin-header .muted { color: inherit; }
+.admin-header button { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--matrix); outline-offset: 2px; }
 .folders { display: flex; gap: 8px; margin-left: auto; }
 .folder.connected { border-color: var(--ok); color: var(--ok); }
 
-.banner { margin: 8px 16px 0; padding: 8px 12px; border-radius: 6px; background: #eef4ff; cursor: pointer; }
+.banner { margin: 8px 16px 0; padding: 8px 12px; border-radius: 6px; background: var(--matrix-tint); cursor: pointer; }
 .banner.error { background: #fdecec; color: var(--error); }
 .banner.info { cursor: default; }
 .hint { padding: 24px 16px; color: var(--muted); max-width: 720px; line-height: 1.5; }
@@ -56,7 +59,7 @@ th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: n
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: #f8fafc; }
-tr.selected { background: #e8f0fe !important; }
+tr.selected { background: var(--matrix-tint) !important; }
 
 .status { padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #f3f4f6; }
 .status.auto { background: #fff4e5; color: var(--warn); }

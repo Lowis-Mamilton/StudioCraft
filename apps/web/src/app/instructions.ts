@@ -114,3 +114,10 @@ export function visibleAt(steps: Step[], index: number): Set<string> {
 }
 
 export const DEFAULT_VIEW = new THREE.Vector3(1, 0.85, 1.15);
+
+/** Does the reader have to turn the model before this step? Yes when the picture is taken from clearly elsewhere. */
+export function turnsAt(steps: Step[], index: number): boolean {
+  if (index <= 0 || index >= steps.length) return false;
+  const from = (s: Step) => (s.view ? new THREE.Vector3(...s.view) : DEFAULT_VIEW);
+  return from(steps[index]!).angleTo(from(steps[index - 1]!)) > THREE.MathUtils.degToRad(60);
+}

@@ -74,7 +74,7 @@ StudioCraft 是一套**只給 MATRIX 零件用**的網頁建模工具：打開�
 - 群組與子模型、undo/redo、`.scft` 存檔開檔、瀏覽器自動存檔。
 - 桌機、平板、手機三套版面，共用同一套編輯核心。
 - **完成標準**：三種裝置都能完成「放零件 → 吸附 → 存檔 → 重新開啟」；達到第 7 節的效能目標。
-- 設計見 ADR 0007。驗收：`pnpm e2e`（`e2e/builder.spec.ts`、`e2e/tools.spec.ts`）與 `pnpm perf`。
+- 設計見 ADR 0007，外觀與 MATRIX 品牌見 ADR 0014。驗收：`pnpm e2e`（`e2e/builder.spec.ts`、`e2e/tools.spec.ts`、`e2e/workspace.spec.ts`）與 `pnpm perf`。
 
 ### M3 鎖付與檢查
 - 一鍵鎖付：算出孔軸上疊層的厚度，從 SCREW / NUT 分類挑出長度正確的螺絲與螺帽。
@@ -85,7 +85,7 @@ StudioCraft 是一套**只給 MATRIX 零件用**的網頁建模工具：打開�
 
 ### M4 套件模式
 - 選一個套組後，零件面板只顯示套組裡的零件與剩餘數量，用超過會提醒。
-- 設計見 ADR 0011。套組數量目前未知（Studio 面板檔只有零件清單），由 MATRIX 人員填入 `public/kits/index.json`。
+- 設計見 ADR 0011。套組數量目前未知（Studio 面板檔只有零件清單），由 MATRIX 人員填入 `public/kits/index.json`；使用者也能輸入自己手上的數量。
 
 ### M5 BOM
 - 依商品代號彙總，匯出 Excel 與 PDF（圖片、代號、名稱、用量、訂購包數、每包價格）。商店以包計價，用量無條件進位成整包。

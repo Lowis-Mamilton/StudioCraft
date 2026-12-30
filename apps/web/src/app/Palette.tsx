@@ -1,10 +1,13 @@
 // Parts palette: categories, search and rendered thumbnails. Click (or tap)
 // a part to place it; on desktop a part can also be dragged into the view.
 
-import { PackageCheck, Search, X } from "lucide-react";
+import { ListChecks, PackageCheck, Search, X } from "lucide-react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { Library, LibraryPart } from "../library/library";
-import { type KitUse, overLimit } from "../library/kits";
+import { createPortal } from "react-dom";
+import { type KitUse, overLimit, useOwnCounts } from "../library/kits";
+import { Thumb } from "./BomDialog";
+import { KitCounts } from "./KitCounts";
 import { thumbnailUrl } from "../library/thumbnails";
 
 interface Props {
@@ -21,6 +24,9 @@ const ALL = "All parts";
 /** Opened first: the parts most models start with. */
 const FIRST = "L SHAPED BEAM";
 
+/** Brings the open category into view when the rail appears. */
+const showActive = (rail: HTMLElement | null) => rail?.querySelector(".active")?.scrollIntoView({ block: "center", inline: "center" });
+
 export function Palette({ library, touch, onPick, kitId = null, usage = null, onKit }: Props) {
   const [query, setQuery] = useState("");
   const kit = kitId ? (library.kits.find((k) => k.id === kitId) ?? null) : null;
@@ -36,8 +42,23 @@ export function Palette({ library, touch, onPick, kitId = null, usage = null, on
     return words.length ? pool.filter((p) => words.every((w) => p.search.includes(w))) : pool;
   }, [library, category, q, kit]);
 
+  const [counting, setCounting] = useState(false);
+  const own = useOwnCounts();
+  const unknown = kit?.parts.some((p) => p.qty === null && own[kit.id]?.[p.part] === undefined);
+
   return (
-    <div className="palette">
+    <div className={`palette ${!q && !kit ? "with-rail" : ""}`}>
+      {!q && !kit && (
+        <nav className="rail" aria-label="Part categories" ref={showActive}>
+          {[...library.categories.map((c) => ({ name: c.name, count: c.parts.length, part: c.parts[Math.floor(c.parts.length / 2)]!.id })), { name: ALL, count: library.parts.size, part: null }].map((c) => (
+            <button key={c.name} className={c.name === category ? "active" : ""} aria-pressed={c.name === category} title={`${titleCase(c.name)}, ${c.count} parts`} onClick={() => setCategory(c.name)}>
+              {c.part ? <Thumb library={library} part={c.part} /> : <span className="bom-thumb rail-all">{c.count}</span>}
+              <span>{titleCase(c.name)}</span>
+            </button>
+          ))}
+        </nav>
+      )}
+      <div className="palette-main">
       {library.kits.length > 0 && onKit && (
         <label className="palette-kit" title="Kit mode: only the parts of a MATRIX set">
           <PackageCheck size={16} aria-hidden />
@@ -51,6 +72,11 @@ export function Palette({ library, touch, onPick, kitId = null, usage = null, on
           </select>
         </label>
       )}
+      {kit && (
+        <button className="btn" onClick={() => setCounting(true)}>
+          <ListChecks size={16} /> What's in your box
+        </button>
+      )}
       <div className="palette-search">
         <Search size={16} aria-hidden />
         <input type="search" placeholder="Search parts" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search parts" />
@@ -60,18 +86,8 @@ export function Palette({ library, touch, onPick, kitId = null, usage = null, on
           </button>
         )}
       </div>
-      {kit && kit.parts.every((p) => p.qty === null) && <p className="palette-note">This kit's quantities are not known yet, so there are no limits.</p>}
+      {unknown && <p className="palette-note">Some quantities of this set are not known. Enter yours to see what is left.</p>}
       {kit && !!kit.missing?.length && <p className="palette-note">Not in the parts library yet: {kit.missing.map((m) => m.replace(/^\S+\s/, "")).join(", ")}.</p>}
-      {!q && !kit && (
-        <select className="palette-category" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
-          {library.categories.map((c) => (
-            <option key={c.name} value={c.name}>
-              {titleCase(c.name)} ({c.parts.length})
-            </option>
-          ))}
-          <option value={ALL}>{ALL}</option>
-        </select>
-      )}
       {library.catalog !== "live" && (
         <p className="palette-note">{library.catalog === "cached" ? "Offline: product names from the last visit." : "Store catalog unavailable: showing file names."}</p>
       )}
@@ -79,8 +95,14 @@ export function Palette({ library, touch, onPick, kitId = null, usage = null, on
         {parts.map((p) => (
           <Tile key={p.id} part={p} touch={touch} onPick={onPick} use={usage?.get(p.id)} />
         ))}
-        {!parts.length && <p className="palette-note">No parts match “{query}”.</p>}
+        {!parts.length && (
+          <p className="palette-note">
+            No parts match “{query}”. Try a shorter word or a product code{kit ? ", or switch to all MATRIX parts" : ""}.
+          </p>
+        )}
       </div>
+      </div>
+      {kit && counting && createPortal(<KitCounts kit={kit} library={library} onClose={() => setCounting(false)} />, document.querySelector(".app") ?? document.body)}
     </div>
   );
 }

@@ -11,15 +11,12 @@ const ldr = [
   "",
 ].join("\r\n");
 
-test("imports a Studio model as a new model, skipping parts it does not know", async ({ page }, info) => {
+test("imports a Studio model as a new model, skipping parts it does not know", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".viewport canvas")).toBeVisible();
   const chooser = page.waitForEvent("filechooser");
-  if (info.project.name === "desktop") await page.getByRole("button", { name: "Import Studio model" }).click();
-  else {
-    await page.getByRole("button", { name: "Menu" }).click();
-    await page.getByRole("menu").getByRole("button", { name: /Import Studio model/ }).click();
-  }
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("menu").getByRole("button", { name: /Import Studio model/ }).click();
   await (await chooser).setFiles({ name: "Arm.ldr", mimeType: "text/plain", buffer: Buffer.from(ldr) });
   await expect.poll(() => page.evaluate(() => window.__sc!.store.get().model.main.items.length)).toBe(2);
   const s = await page.evaluate(() => {

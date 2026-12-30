@@ -1,7 +1,7 @@
 // Instructions mode (ADR 0012): step through the model as it is built,
 // rearrange the steps, keep a view per step and export a PDF booklet.
 
-import { Boxes, Camera, ChevronLeft, ChevronRight, Combine, FileDown, Redo2, Split, Undo2, Wand2, X } from "lucide-react";
+import { Boxes, Camera, ChevronLeft, ChevronRight, Combine, FileDown, Redo2, Rotate3d, Split, Undo2, Wand2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { getAssembly, MAIN, setSteps, type Step } from "../editor/model";
@@ -12,7 +12,7 @@ import type { Viewport } from "../viewport/Viewport";
 import type { Controller } from "../viewport/controller";
 import type { Actions } from "./actions";
 import { Thumb } from "./BomDialog";
-import { calloutOf, DEFAULT_VIEW, type ResolvedSteps, stepsOf, visibleAt } from "./instructions";
+import { calloutOf, DEFAULT_VIEW, type ResolvedSteps, stepsOf, turnsAt, visibleAt } from "./instructions";
 
 export interface InstrView {
   assembly: string;
@@ -155,6 +155,11 @@ export function InstructionsPanel({ store, view, ctl, actions, instr, library, o
         </button>
       </div>
       {steps.length > 1 && <input className="instr-slider" type="range" min={0} max={steps.length - 1} value={at} onChange={(e) => go(Number(e.target.value))} aria-label="Step" />}
+      {turnsAt(steps, at) && (
+        <p className="instr-turn">
+          <Rotate3d size={18} aria-hidden /> Turn the model to match this view
+        </p>
+      )}
       <div className="instr-callout" aria-label="Parts in this step">
         {callout.map((c) => (
           <div key={`${c.kind}:${c.id}`} className="instr-part" title={c.name}>
@@ -184,12 +189,12 @@ export function InstructionsPanel({ store, view, ctl, actions, instr, library, o
           <Wand2 size={16} /> Automatic steps
         </button>
       </div>
-      {resolved?.added ? <p className="palette-note">{resolved.added} item(s) added after the steps were arranged are in the last step.</p> : null}
+      {resolved?.added ? <p className="palette-note">Parts added after you arranged the steps are in the last step ({resolved.added}).</p> : null}
       <ol className="instr-list">
         {steps.map((s, i) => (
           <li key={i} className={i === at ? "active" : ""}>
             <button onClick={() => go(i)}>
-              Step {i + 1} <span className="muted">· {s.items.length} item{s.items.length === 1 ? "" : "s"}</span>
+              Step {i + 1} <span className="muted">{s.items.length === 1 ? "1 item" : `${s.items.length} items`}</span>
             </button>
           </li>
         ))}
@@ -216,7 +221,7 @@ export function InstructionsBar({ store, actions, onClose }: { store: EditorStor
       <button className="icon-btn" onClick={onClose} aria-label="Back to building" title="Back to building (Esc)">
         <ChevronLeft size={22} />
       </button>
-      <strong className="instr-title">Instructions · {name || "Untitled"}</strong>
+      <strong className="instr-title">Instructions for {name || "Untitled"}</strong>
       <span className="spacer" />
       <button className="icon-btn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled={!canUndo} onClick={actions.undo}>
         <Undo2 size={18} />

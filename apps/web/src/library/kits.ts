@@ -2,6 +2,8 @@
 // null where the set's contents are not known yet: the part is in the set,
 // with no limit.
 
+import { useSyncExternalStore } from "react";
+
 export interface Kit {
   id: string;
   name: string;
@@ -27,6 +29,41 @@ export async function loadKits(): Promise<Kit[]> {
   }
 }
 
+// ---- The person's own quantities, kept on this device ---------------------
+
+type OwnCounts = Record<string, Record<string, number>>;
+const KEY = "studiocraft-kit-counts";
+const listeners = new Set<() => void>();
+let own: OwnCounts = readOwn();
+
+function readOwn(): OwnCounts {
+  try {
+    return (JSON.parse(localStorage.getItem(KEY) ?? "{}") as OwnCounts) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+/** Sets how many of a part the person has in a set; null goes back to the set's own quantity. */
+export function setOwnCount(kit: string, part: string, qty: number | null): void {
+  const counts = { ...own[kit] };
+  if (qty === null) delete counts[part];
+  else counts[part] = qty;
+  own = { ...own, [kit]: counts };
+  try {
+    localStorage.setItem(KEY, JSON.stringify(own));
+  } catch {
+    // Private browsing: the quantities last until the page is closed.
+  }
+  for (const fn of listeners) fn();
+}
+
+export const useOwnCounts = (): OwnCounts =>
+  useSyncExternalStore(
+    (fn) => (listeners.add(fn), () => listeners.delete(fn)),
+    () => own,
+  );
+
 export interface KitUse {
   part: string;
   used: number;
@@ -37,7 +74,7 @@ export interface KitUse {
 /** How many of each part the model uses against the kit. */
 export function kitUsage(kit: Kit, usedParts: Iterable<string>): Map<string, KitUse> {
   const out = new Map<string, KitUse>();
-  for (const p of kit.parts) out.set(p.part, { part: p.part, used: 0, qty: p.qty });
+  for (const p of kit.parts) out.set(p.part, { part: p.part, used: 0, qty: own[kit.id]?.[p.part] ?? p.qty });
   for (const part of usedParts) {
     const u = out.get(part) ?? { part, used: 0, qty: 0 };
     u.used++;

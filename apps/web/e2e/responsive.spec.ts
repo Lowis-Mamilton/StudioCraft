@@ -35,7 +35,7 @@ const problems = (page: Page) =>
       for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflow)) scrolls = true;
       const name = `${el.getAttribute("aria-label") ?? el.title ?? ""} ${el.textContent?.trim() ?? ""}`.trim().slice(0, 30);
       const at = `${name} (${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}×${Math.round(r.height)})`;
-      const row = el.closest(".instr-tools, .instr-callout, .selection-bar");
+      const row = el.closest(".instr-tools, .instr-callout, .selection-bar, .rail");
       if (row && row.scrollWidth > row.clientWidth) continue; // a row that is swiped sideways
       if (r.left < -0.5 || r.right > innerWidth + 0.5) found.push(`off the side: ${at}`);
       if (scrolls) continue;
@@ -91,7 +91,7 @@ for (const [name, width, height] of SIZES) {
     await page.getByRole("toolbar", { name: "Selection" }).getByRole("button", { name: "Make submodel" }).tap();
     await page.evaluate(() => window.__sc!.store.setEditing(window.__sc!.store.get().model.submodels[0]!.id));
     await check("submodel");
-    await page.locator(".editing-chip").tap();
+    await page.locator(".chip.crumb").tap();
     for (const panel of ["Model", "Checks"]) {
       await page.locator(phone ? ".phonebar button" : ".panel-btn").filter({ hasText: panel }).tap();
       await check(panel.toLowerCase());
@@ -99,6 +99,11 @@ for (const [name, width, height] of SIZES) {
     if (phone) await page.locator(".drawer-header button").tap();
     await page.getByRole("button", { name: "Menu" }).tap();
     await check("menu");
+    await page.locator(".sheet.menu").getByText("New model").tap();
+    await expect(page.locator(".modal.ask")).toBeVisible();
+    await check("ask");
+    await page.locator(".modal.ask").getByRole("button", { name: "Keep building" }).tap();
+    await page.getByRole("button", { name: "Menu" }).tap();
     await page.locator(".sheet-backdrop").tap({ position: { x: width - 5, y: height - 5 } });
     await menu("Parts list");
     await check("bom");

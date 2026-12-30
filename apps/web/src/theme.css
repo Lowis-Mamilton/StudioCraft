@@ -1,0 +1,44 @@
+/* The look of StudioCraft (ADR 0014), shared by the builder, the render dialog
+   and the admin page. Blue is MATRIX and the interface; orange is only for what
+   is being worked on: the selected parts, and the buttons that build. */
+:root {
+  --matrix: #185196; /* the logo's blue */
+  --matrix-deep: #0f3a70;
+  --matrix-tint: #e1ebf6;
+  --signal: #f98a1d;
+  --signal-deep: #e67708;
+  --alu: #e6eaef; /* the view */
+  --tray: #f2f5f8;
+  --plate: #ffffff;
+  --line: #cfd7e0;
+  --ink: #15233a;
+  --muted: #566579;
+  --danger: #c62828;
+  --ok: #12733a;
+  --caution: #a85400;
+  --on-blue: #ffffff; /* text and icons on MATRIX blue */
+  --off: #dfe5ec; /* something that cannot be used now */
+  --off-ink: #77859a;
+  /* Over the blue bar, and shadows and scrims in its hue. */
+  --on-blue-hover: rgba(255, 255, 255, 0.16);
+  --on-blue-press: rgba(255, 255, 255, 0.28);
+  --on-blue-line: rgba(255, 255, 255, 0.35);
+  --on-blue-off: rgba(255, 255, 255, 0.42);
+  --matrix-wash: rgba(24, 81, 150, 0.1);
+  --sunk: inset 0 1px 2px rgba(15, 45, 90, 0.22);
+  --lift-high: 0 12px 40px rgba(15, 35, 65, 0.32);
+  --scrim-light: rgba(15, 35, 65, 0.28);
+  --scrim: rgba(15, 35, 65, 0.42);
+
+  /* Names used by older rules. */
+  --bg: var(--alu);
+  --panel: var(--plate);
+  --panel-2: var(--tray);
+  --text: var(--ink);
+  --accent: var(--matrix);
+  --accent-soft: var(--matrix-tint);
+
+  --hit: 34px;
+  --lift: 0 1px 2px rgba(15, 45, 90, 0.18), 0 6px 18px rgba(15, 45, 90, 0.14);
+  --font: "Saira Variable", "Segoe UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+}

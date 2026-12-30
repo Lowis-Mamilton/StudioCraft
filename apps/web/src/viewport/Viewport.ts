@@ -10,10 +10,13 @@ import { loadPartMesh, type PartMesh } from "../library/meshes";
 import type { FlatPart } from "../editor/model";
 import { endOf, type SnapConnector, type TargetConnector } from "../editor/snap";
 
-const SELECTED = new THREE.Color("#2563eb");
-const HOVERED = new THREE.Color("#60a5fa");
+/** MATRIX parts are blue and aluminium, so what is selected is orange (ADR 0014). */
+const SELECTED = new THREE.Color("#f98a1d");
+/** In instructions the step's new parts are orange already. */
+const SELECTED_IN_STEP = new THREE.Color("#185196");
+const HOVERED = new THREE.Color("#f9b26b");
 /** Parts new in the shown instruction step. */
-const HIGHLIGHT = new THREE.Color("#f59e0b");
+const HIGHLIGHT = new THREE.Color("#f98a1d");
 const UP = new THREE.Vector3(0, 1, 0);
 
 interface Batch {
@@ -65,7 +68,7 @@ export class Viewport {
   // Faces are pushed back a little so the outlines win the depth test.
   private readonly material = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   private readonly edgeMaterial = new THREE.ShaderMaterial({
-    uniforms: { color: { value: new THREE.Color("#1f2a37") }, opacity: { value: 0.55 } },
+    uniforms: { color: { value: new THREE.Color("#15233a") }, opacity: { value: 0.55 } },
     vertexShader: "attribute mat4 instanceMatrix;\nvoid main() { gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }",
     fragmentShader: "uniform vec3 color;\nuniform float opacity;\nvoid main() { gl_FragColor = vec4(color, opacity); }",
     transparent: true,
@@ -93,7 +96,7 @@ export class Viewport {
     this.canvas.style.touchAction = "none";
     host.appendChild(this.canvas);
 
-    this.scene.background = new THREE.Color("#eef0f3");
+    this.scene.background = new THREE.Color("#e6eaef");
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environmentIntensity = 0.45;
@@ -102,7 +105,7 @@ export class Viewport {
     sun.position.set(300, 600, 400);
     this.scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.6));
 
-    const grid = new THREE.GridHelper(1280, 160, 0xb8c0cc, 0xd8dde4);
+    const grid = new THREE.GridHelper(1280, 160, 0x9fb3cc, 0xd0d8e1);
     (grid.material as THREE.Material).depthWrite = false;
     grid.renderOrder = -1;
     this.grid = grid;
@@ -226,7 +229,7 @@ export class Viewport {
       batch.instanced.forEach((inst, k) => {
         inst.setMatrixAt(i, m);
         c.copy(batch.mesh.primitives[k]!.color);
-        if (this.state.selection.has(p.top)) c.lerp(SELECTED, 0.55);
+        if (this.state.selection.has(p.top)) c.lerp(this.state.highlight ? SELECTED_IN_STEP : SELECTED, 0.6);
         else if (this.state.hovered === p.top) c.lerp(HOVERED, 0.35);
         else if (this.state.highlight?.has(p.top)) c.lerp(HIGHLIGHT, 0.4);
         inst.setColorAt(i, c);
@@ -376,7 +379,7 @@ export class Viewport {
         const hex = prim.color.getHexString();
         let mat = this.previewMaterials.get(hex);
         if (!mat) {
-          mat = new THREE.MeshStandardMaterial({ color: prim.color, metalness: 0.15, roughness: 0.55, emissive: new THREE.Color("#2563eb"), emissiveIntensity: 0.15 });
+          mat = new THREE.MeshStandardMaterial({ color: prim.color, metalness: 0.15, roughness: 0.55, emissive: new THREE.Color("#185196"), emissiveIntensity: 0.15 });
           this.previewMaterials.set(hex, mat);
         }
         group.add(new THREE.Mesh(prim.geometry, mat));
@@ -420,9 +423,13 @@ export class Viewport {
     return box;
   }
 
+  /** Pixels covered by toolbars at each side of the view: zooming to fit stays clear of them. */
+  sideInset = 0;
+
   frame(box?: THREE.Box3, direction = new THREE.Vector3(1, 0.85, 1.15)) {
     const b = box && !box.isEmpty() ? box : this.boxOf();
-    const center = fitCamera(this.camera, b, direction);
+    const width = Math.max(1, this.canvas.clientWidth);
+    const center = fitCamera(this.camera, b, direction, 1.05, Math.max(0.4, 1 - (2 * this.sideInset) / width));
     this.controls.target.copy(center);
     this.controls.update();
     this.requestRender();
@@ -528,12 +535,12 @@ export class Viewport {
 }
 
 /** Puts the camera where the box fills the view from `direction`; returns the box centre. */
-function fitCamera(camera: THREE.PerspectiveCamera, box: THREE.Box3, direction: THREE.Vector3, margin = 1.05): THREE.Vector3 {
+function fitCamera(camera: THREE.PerspectiveCamera, box: THREE.Box3, direction: THREE.Vector3, margin = 1.05, usableWidth = 1): THREE.Vector3 {
   const b = box.isEmpty() ? new THREE.Box3(new THREE.Vector3(-60, 0, -60), new THREE.Vector3(60, 30, 60)) : box;
   const center = b.getCenter(new THREE.Vector3());
   const radius = Math.max(20, b.getSize(new THREE.Vector3()).length() / 2);
   const fov = THREE.MathUtils.degToRad(camera.fov);
-  const dist = radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
+  const dist = radius / Math.sin(Math.min(fov, fov * camera.aspect * usableWidth) / 2);
   camera.position.copy(center).addScaledVector(direction.clone().normalize(), dist * margin);
   camera.lookAt(center);
   camera.updateMatrixWorld();

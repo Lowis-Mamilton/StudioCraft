@@ -235,7 +235,7 @@ export function RenderDialog({ items, library, camera, onClose, fileName = "stud
               Reduce noise
             </label>
             <p className="render-notes render-wide">
-              {session && `${visible.length} parts · ${formatCount(session.triangles)} triangles. `}
+              {session && `${visible.length} parts, ${formatCount(session.triangles)} triangles. `}
               {session && session.simplified > 0 && `${session.simplified} parts use simplified meshes to keep the render fast. `}
               {session && session.missing.length > 0 && `${session.missing.length} part${session.missing.length > 1 ? "s" : ""} could not be loaded and ${session.missing.length > 1 ? "are" : "is"} left out. `}
               More samples give a smoother image but take longer.{touch && " Rendering on phones and tablets can be slow."}
@@ -245,7 +245,7 @@ export function RenderDialog({ items, library, camera, onClose, fileName = "stud
         <footer className="render-foot">
           <div className="render-progress">
             <div className="render-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(status.fraction * 100)}>
-              <div style={{ width: `${status.fraction * 100}%` }} />
+              <div style={{ transform: `scaleX(${status.fraction})` }} />
             </div>
             <div className={`render-progress-text${error ? " render-error" : ""}`} data-testid="render-status">
               {status.text}
@@ -306,11 +306,11 @@ function statusOf(s: {
   const { samples, elapsed, compiling, done } = s.stats;
   const n = Math.floor(samples);
   const fraction = Math.min(1, samples / s.target);
-  if (done) return { text: `Done · ${s.target} samples in ${formatTime(elapsed)}`, fraction: 1 };
+  if (done) return { text: `Done: ${s.target} samples in ${formatTime(elapsed)}`, fraction: 1 };
   if (compiling && samples === 0) return { text: "Compiling shaders…", fraction: 0 };
-  if (!s.running) return { text: `Stopped · ${n} / ${s.target} samples`, fraction };
+  if (!s.running) return { text: `Stopped at ${n} / ${s.target} samples`, fraction };
   const left = samples >= 1 ? (elapsed / samples) * (s.target - samples) : 0;
-  return { text: `Rendering · ${n} / ${s.target} samples${left ? ` · about ${formatTime(left)} left` : ""}`, fraction };
+  return { text: `Rendering: ${n} / ${s.target} samples${left ? `, about ${formatTime(left)} left` : ""}`, fraction };
 }
 
 function formatTime(ms: number): string {
