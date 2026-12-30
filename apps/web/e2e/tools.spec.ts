@@ -1,7 +1,7 @@
 // Editing tools of M2: dragging placed parts with snapping, box selection,
 // submodels, groups, hide / show, duplicate, and the move handle.
 
-import { type Page, expect, test } from "@playwright/test";
+import { type Page, expect, test } from "./base";
 
 test.beforeEach(async ({ page }) => {
   await page.route(/MATRIX-BOM-GENERATOR/, (r) => r.fulfill({ status: 404, body: "" }));

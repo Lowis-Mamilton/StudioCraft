@@ -2,7 +2,7 @@
 // with `pnpm perf` (the "perf" Playwright project, headed so the GPU draws).
 // `lod=1` draws the low-detail meshes that tablets and phones use.
 
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 
 const CASES = [
   { parts: 2000, lod: 0, fps: 55, label: "desktop target: 2000 parts, full detail" },

@@ -112,6 +112,14 @@ export async function openFromFile(): Promise<{ model: Model; name: string } | n
   return { model: decodeScft(new Uint8Array(await file.arrayBuffer())), name: file.name };
 }
 
+/** Opens a file this app was started with; saving writes back to it. */
+export async function openHandle(handle: unknown): Promise<{ model: Model; name: string }> {
+  const file = await (handle as FileHandleLike).getFile();
+  const model = decodeScft(new Uint8Array(await file.arrayBuffer()));
+  currentHandle = handle as FileHandleLike;
+  return { model, name: file.name };
+}
+
 /** Opens a file the user dropped or picked through an <input>. */
 export async function openFile(file: File): Promise<Model> {
   currentHandle = null;

@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "StudioCraft for MATRIX Robotics",
+  "short_name": "StudioCraft",
+  "description": "Build MATRIX robots in 3D: snap parts together, fasten them, and make parts lists, instructions and renders.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#185196",
+  "theme_color": "#185196",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "about/builder.jpg", "sizes": "1600x900", "type": "image/jpeg", "form_factor": "wide", "label": "Building a rover" },
+    { "src": "about/phone.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Building on a phone" }
+  ],
+  "file_handlers": [{ "action": "./", "accept": { "application/x-studiocraft": [".scft"] } }],
+  "launch_handler": { "client_mode": "focus-existing" }
+}

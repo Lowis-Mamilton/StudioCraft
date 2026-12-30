@@ -22,6 +22,7 @@ import {
   Keyboard,
   Layers,
   Menu,
+  MonitorDown,
   MousePointer2,
   Move3d,
   Package,
@@ -470,6 +471,7 @@ export function MainMenu({ core, layout, close, open }: { core: Core; layout: La
           </select>
         </label>
         {desktop && item("Mouse and keyboard", <Keyboard size={19} />, open.shortcuts, "?")}
+        {item("Install and offline use", <MonitorDown size={19} />, open.offline)}
         <a href="about.html" target="_blank" rel="noopener" onClick={close}>
           <Info size={19} /> <span>About StudioCraft</span>
         </a>

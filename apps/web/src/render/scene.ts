@@ -69,7 +69,9 @@ export async function buildRenderScene(items: readonly RenderItem[], library: Pi
     [...byPart.keys()].map(async (part) => {
       const info = library.parts.get(part);
       try {
-        meshes.set(part, await loadPartMesh(info ? (low.has(part) ? info.lod : info.glb) : `${part}.glb`, info?.paint));
+        // Without internet a device may hold only the small mesh.
+        const full = () => loadPartMesh(info!.glb, info!.paint).catch(() => loadPartMesh(info!.lod, info!.paint));
+        meshes.set(part, await (!info ? loadPartMesh(`${part}.glb`) : low.has(part) ? loadPartMesh(info.lod, info.paint) : full()));
       } catch (e) {
         console.error(e);
         missing.push(part);

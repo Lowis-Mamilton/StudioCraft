@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
+import { pwa } from "./tools/pwa-plugin";
 
 // Relative base so the build works both locally and under the GitHub Pages
 // project path (https://<user>.github.io/StudioCraft/).
@@ -8,7 +9,7 @@ export default defineConfig({
   base: "./",
   // Generated part files and kits live in the repo-root public/ (ADR 0002).
   publicDir: resolve(import.meta.dirname, "../../public"),
-  plugins: [react()],
+  plugins: [react(), pwa()],
   worker: { format: "es" },
   // Pre-bundle the conversion worker's dependencies at startup; discovered
   // later, they make the dev server reload the page mid-conversion.

@@ -13,6 +13,8 @@ export default defineConfig({
   expect: { timeout: 20_000 },
   use: {
     baseURL: "http://localhost:4173",
+    // Page routes do not see what a service worker fetches; pwa.spec.ts allows it.
+    serviceWorkers: "block",
     // The builder needs WebGL. CI machines have no GPU, and Chrome only falls
     // back to software rendering when allowed to.
     launchOptions: { args: ["--enable-unsafe-swiftshader"] },

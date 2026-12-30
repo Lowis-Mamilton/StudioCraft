@@ -18,7 +18,7 @@ import {
   transformItems,
   ungroupItems,
 } from "../editor/model";
-import { decodeScft, encodeScft, fileNameFor, forgetFileHandle, openFile, openFromFile, saveToFile } from "../editor/persist";
+import { decodeScft, encodeScft, fileNameFor, forgetFileHandle, openFile, openFromFile, openHandle, saveToFile } from "../editor/persist";
 import type { IoPart } from "../io/importIo";
 import type { EditorStore } from "../editor/store";
 import type { Controller } from "../viewport/controller";
@@ -81,7 +81,7 @@ export class Actions {
     const editing = this.s.editing;
     // A submodel cannot go inside itself.
     const items = clipboard.filter((i) => i.type !== "submodel" || !contains(this.s.model, i.submodel, editing));
-    if (items.length) void this.ctl.beginPlacing(items, { touch });
+    if (items.length) void this.place(items, { touch });
   };
 
   duplicate = (touch = false) => {
@@ -160,7 +160,7 @@ export class Actions {
       this.notify("A submodel cannot contain itself.", "error");
       return;
     }
-    void this.ctl.beginPlacing([{ id: "new", type: "submodel", submodel: id, matrix: new THREE.Matrix4().elements.slice() }], { touch });
+    void this.place([{ id: "new", type: "submodel", submodel: id, matrix: new THREE.Matrix4().elements.slice() }], { touch });
   };
 
   renameSubmodel = (id: string, name: string) => this.store.edit((m) => renameAssembly(m, id, name));
@@ -303,6 +303,22 @@ export class Actions {
       this.notify(`Could not import ${file.name}: ${(e as Error).message}`, "error");
     }
   };
+
+  /** A model file opened from the device's file list with the installed app. */
+  openLaunched = async (handle: unknown) => {
+    if (this.s.dirty && !(await askDiscard())) return;
+    try {
+      const r = await openHandle(handle);
+      this.loaded(r.model, r.name);
+    } catch (e) {
+      this.notify(`Could not open: ${(e as Error).message}`, "error");
+    }
+  };
+
+  /** Starts placing, and says so when the part's files cannot be had. */
+  place = (...args: Parameters<Controller["beginPlacing"]>) => this.loadsPart(this.ctl.beginPlacing(...args));
+  placePart = (...args: Parameters<Controller["placePart"]>) => this.loadsPart(this.ctl.placePart(...args));
+  private loadsPart = (started: Promise<void>) => started.catch((e) => (console.warn(e), this.notify("This part isn't on this device yet. Connect to the internet and try again.", "error")));
 
   openDropped = async (file: File) => {
     if (/\.(io|ldr|mpd)$/i.test(file.name)) return this.importStudio(file);

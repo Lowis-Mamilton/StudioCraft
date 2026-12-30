@@ -1,7 +1,7 @@
 // M2 acceptance (SPEC §6): on desktop, tablet and phone, place a part, snap a
 // second one onto it, save the model, and open it again.
 
-import { type Page, expect, test } from "@playwright/test";
+import { type Page, expect, test } from "./base";
 
 const isTouch = (name: string) => name !== "desktop";
 

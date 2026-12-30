@@ -296,6 +296,18 @@ a.btn.disabled { opacity: 0.5; pointer-events: none; }
 .ask { width: min(420px, 100%); padding: 20px; gap: 10px; }
 .ask p { margin: 0; line-height: 1.5; color: var(--muted); }
 .ask-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.offline { width: min(480px, 100%); }
+.offline-body { padding: 4px 18px calc(18px + env(safe-area-inset-bottom)); overflow: auto; line-height: 1.5; }
+.offline-body section { padding: 12px 0 16px; border-bottom: 1px solid var(--line); }
+.offline-body h3 { margin: 0 0 4px; font-size: 16px; }
+.offline-body p { margin: 0 0 10px; }
+.offline-body > p { margin: 14px 0 0; }
+.offline-body section > p:last-child { margin-bottom: 0; }
+.offline-body p svg { vertical-align: -3px; }
+.offline-ok { color: var(--ok); font-weight: 550; }
+.offline-failed { color: var(--danger); }
+.offline-body progress { width: 100%; accent-color: var(--matrix); }
+.update { position: fixed; z-index: 55; top: calc(var(--bar) + 8px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 24px); padding: 6px 6px 6px 16px; border-radius: 8px; background: var(--plate); box-shadow: var(--lift-high); }
 .shortcuts { width: min(860px, 100%); }
 .shortcuts-body { columns: 2 320px; column-gap: 36px; padding: 6px 18px 18px; overflow: auto; }
 .shortcuts section { break-inside: avoid; }

@@ -26,6 +26,7 @@ export interface Openers {
   instructions: () => void;
   render: () => void;
   shortcuts: () => void;
+  offline: () => void;
 }
 
 export function useController<T>(ctl: Controller, pick: (s: ReturnType<Controller["get"]>) => T): T {

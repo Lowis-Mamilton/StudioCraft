@@ -96,7 +96,7 @@ export function buildLibrary(index: PartIndex, catalog: CatalogData | null, sour
 const CACHE = "studiocraft-catalog-v1";
 
 /** The store's catalog, falling back to the last copy that loaded. */
-export async function loadCatalog(base = CATALOG_BASE, patience = 3000): Promise<{ data: CatalogData | null; source: Library["catalog"] }> {
+export async function loadCatalog(base = CATALOG_BASE, patience = 3000, firstPatience = 10_000): Promise<{ data: CatalogData | null; source: Library["catalog"] }> {
   const urls = { products: `${base}products.json`, categories: `${base}categories.json` };
   const cache = typeof caches !== "undefined" ? await caches.open(CACHE).catch(() => null) : null;
   const live = async (): Promise<{ data: CatalogData; source: "live" }> => {
@@ -107,7 +107,9 @@ export async function loadCatalog(base = CATALOG_BASE, patience = 3000): Promise
     return { data, source: "live" };
   };
   const [p, c] = await Promise.all([cache?.match(urls.products), cache?.match(urls.categories)]);
-  if (!p || !c) return live().catch(() => ({ data: null, source: "none" }));
+  const none = { data: null, source: "none" as const };
+  // The first time there is nothing to fall back on but the parts' own names: wait longer, but not for ever.
+  if (!p || !c) return Promise.race([live().catch(() => none), new Promise<typeof none>((resolve) => setTimeout(resolve, firstPatience, none))]);
   // On a slow line, start with the last copy; the new one is kept for next time.
   const late = new Promise<null>((resolve) => setTimeout(resolve, patience, null));
   const fresh = await Promise.race([live().catch(() => null), late]);

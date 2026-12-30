@@ -1,6 +1,6 @@
 // M8: importing a Studio 2.0 model (ADR 0008) through the toolbar / menu.
 
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 
 const ldr = [
   "0 Test arm",

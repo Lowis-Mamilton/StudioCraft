@@ -1,7 +1,7 @@
 // M6 instructions mode (ADR 0012): automatic steps, stepping, rearranging
 // (undoable), the PDF export and going back to building.
 
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "./base";
 
 async function build(page: Page) {
   await page.evaluate(() => {

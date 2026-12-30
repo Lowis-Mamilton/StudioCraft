@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Builder } from "./app/Builder";
 import { type Library, loadLibrary } from "./library/library";
+import { startPwa } from "./pwa/pwa";
 import { useCoreVersion } from "./useCoreVersion";
 import "./app/app.css";
 
@@ -40,6 +41,7 @@ function hasWebGL2(): boolean {
 }
 
 if (hasWebGL2()) {
+  startPwa();
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <App />

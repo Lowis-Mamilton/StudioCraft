@@ -2,7 +2,7 @@
 // path tracer, keeps the builder's shortcuts away and closes with Esc.
 // (Whether a sample finishes depends on the GPU; CI may have none.)
 
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 
 test("opens the render dialog and closes it again", async ({ page }, info) => {
   await page.goto("/");

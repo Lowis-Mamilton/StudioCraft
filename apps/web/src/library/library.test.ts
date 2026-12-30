@@ -39,6 +39,15 @@ describe("store catalog", () => {
   });
 });
 
+describe("a store that does not answer", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it("does not keep a first visitor waiting for ever", async () => {
+    vi.stubGlobal("caches", { open: async () => ({ match: async () => undefined, put: async () => undefined }) });
+    vi.stubGlobal("fetch", () => new Promise(() => undefined));
+    expect(await loadCatalog("https://store/", 10, 30)).toEqual({ data: null, source: "none" });
+  });
+});
+
 describe("part files", () => {
   afterEach(() => vi.unstubAllGlobals());
   const answers = (...list: (Response | Error)[]) => {

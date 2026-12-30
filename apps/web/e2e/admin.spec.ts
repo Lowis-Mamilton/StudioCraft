@@ -3,7 +3,7 @@
 // automated, so it is replaced by folders in the origin private file system.
 
 import { readFileSync } from "node:fs";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "./base";
 
 const fixture = (name: string) => readFileSync(new URL(`../../../crates/core/tests/fixtures/${name}`, import.meta.url)).toString("base64");
 

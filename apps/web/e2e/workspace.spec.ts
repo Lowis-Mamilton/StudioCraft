@@ -1,6 +1,6 @@
 // The workspace around the model: fixed views, exact positions, nudging,
 // submodels taken apart, own set quantities, the example, dialogs, the logo.
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "./base";
 
 const ready = async (page: Page) => {
   await page.goto("/");

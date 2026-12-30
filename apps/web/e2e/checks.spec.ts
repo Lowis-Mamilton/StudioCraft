@@ -1,6 +1,6 @@
 // M3: the Checks panel and one-click fastening on the real parts.
 
-import { type Page, expect, test } from "@playwright/test";
+import { type Page, expect, test } from "./base";
 
 test.beforeEach(async ({ page }) => {
   await page.route(/MATRIX-BOM-GENERATOR/, (r) => r.fulfill({ status: 404, body: "" }));

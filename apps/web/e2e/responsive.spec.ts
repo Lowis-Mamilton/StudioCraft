@@ -1,7 +1,7 @@
 // Every control stays on screen, uncovered and big enough to touch, at the
 // sizes of common tablets, phones and small windows, in every mode.
 import { mkdirSync } from "node:fs";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "./base";
 
 const SIZES: [name: string, width: number, height: number][] = [
   ["ipad-mini-portrait", 744, 1133],
@@ -107,6 +107,9 @@ for (const [name, width, height] of SIZES) {
     await page.locator(".sheet-backdrop").tap({ position: { x: width - 5, y: height - 5 } });
     await menu("Parts list");
     await check("bom");
+    await page.locator(".modal-head button").tap();
+    await menu("Install and offline use");
+    await check("offline");
     await page.locator(".modal-head button").tap();
     await menu("Instructions");
     await expect(page.getByTestId("step-count")).toHaveText(/Step 1/);

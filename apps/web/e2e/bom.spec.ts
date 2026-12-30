@@ -1,7 +1,7 @@
 // M4 kit mode and M5 parts list: kit palette and checks, BOM table,
 // Excel / PDF downloads and the store cart link.
 
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 
 const products = [
   { code: "01-0009", name: "L Shaped Beam - 9 Hole", category: "L SHAPED BEAM", price: "240", pack: 6, moq: "1" },

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 
 for (const page of ["/", "/admin.html"]) {
   test(`${page} loads the WASM core`, async ({ page: p }) => {

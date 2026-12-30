@@ -1,7 +1,7 @@
 // What search engines get (ADR 0013): page metadata, the introduction pages,
 // the sitemap, and an app page that is not blank without 3D graphics.
 
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 
 const BASE = "https://lowis-mamilton.github.io/StudioCraft/";
 

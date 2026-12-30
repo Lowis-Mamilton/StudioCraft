@@ -10,7 +10,9 @@ import { BomDialog } from "./BomDialog";
 import { type Core, type Openers, type Panel } from "./core";
 import { Inspector } from "./Inspector";
 import { InstructionsBar, InstructionsPanel } from "./InstructionsPanel";
+import { OfflineDialog, partFilesFor } from "./OfflineDialog";
 import { Shortcuts } from "./Shortcuts";
+import { applyUpdate, onLaunchedFile, topUp, usePwa } from "../pwa/pwa";
 
 // The path tracer is big; it loads when Render is first opened (ADR 0009).
 const RenderDialog = lazy(() => import("../render/RenderDialog"));
@@ -82,7 +84,7 @@ export function Builder({ library }: { library: Library }) {
       const m = store.get().model;
       if (m === lastModel) return;
       lastModel = m;
-      void ensureConnectors(flatten(m, MAIN).map((p) => p.part)).then(() => view.requestRender());
+      void ensureConnectors(flatten(m, MAIN).map((p) => p.part)).then(() => view.requestRender(), (e) => console.warn(e));
     });
 
     // Automatic browser save, one second after the last change, and right
@@ -123,6 +125,9 @@ export function Builder({ library }: { library: Library }) {
           setTimeout(() => view.frame(), 0);
           notify("Restored your last session.");
         }
+        // After the last session, which may hold changes to ask about.
+        onLaunchedFile((handle) => void actions.openLaunched(handle));
+        void topUp(partFilesFor(library, view.meshFile));
       });
     }
     sync();
@@ -157,16 +162,20 @@ export function Builder({ library }: { library: Library }) {
   const [instrOpen, setInstrOpen] = useState(false);
   const [renderOpen, setRenderOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [offlineOpen, setOfflineOpen] = useState(false);
+  const update = usePwa().update;
+  const [updateLater, setUpdateLater] = useState(false);
   const open: Openers = useMemo(
     () => ({
       bom: () => setBomOpen(true),
       instructions: () => (setPanel("none"), setInstrOpen(true)),
       render: () => setRenderOpen(true),
       shortcuts: () => setShortcutsOpen(true),
+      offline: () => setOfflineOpen(true),
     }),
     [],
   );
-  useKeyboard(instrOpen || renderOpen || bomOpen || shortcutsOpen ? null : core, open);
+  useKeyboard(instrOpen || renderOpen || bomOpen || shortcutsOpen || offlineOpen ? null : core, open);
 
   // Drop a .scft (or Studio .io) file anywhere to open it.
   useEffect(() => {
@@ -222,12 +231,12 @@ export function Builder({ library }: { library: Library }) {
     if (!core) return;
     if (touch) {
       if (layout === "phone") setPanel("none");
-      void core.ctl.placePart(part.id, { touch: true });
+      void core.actions.placePart(part.id, { touch: true });
       return;
     }
     // Desktop: the part follows the pointer; releasing over the view after a drag drops it.
     const start = { x: e.clientX, y: e.clientY };
-    void core.ctl.placePart(part.id, { keepPlacing: e.shiftKey });
+    void core.actions.placePart(part.id, { keepPlacing: e.shiftKey });
     const up = (ev: PointerEvent) => {
       window.removeEventListener("pointerup", up);
       const moved = Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 6;
@@ -294,7 +303,19 @@ export function Builder({ library }: { library: Library }) {
       )}
       {core && bomOpen && <BomDialog store={core.store} library={library} onClose={() => setBomOpen(false)} notify={notifyToast} />}
       {shortcutsOpen && <Shortcuts onClose={() => setShortcutsOpen(false)} />}
+      {core && offlineOpen && <OfflineDialog library={library} meshFile={core.view.meshFile} onClose={() => setOfflineOpen(false)} />}
       <AskDialog />
+      {update && !updateLater && (
+        <div className="update" role="status">
+          <span>A new version of StudioCraft is ready.</span>
+          <button className="btn primary" onClick={applyUpdate}>
+            Reload
+          </button>
+          <button className="icon-btn" aria-label="Update later" title="Update later" onClick={() => setUpdateLater(true)}>
+            <X size={18} />
+          </button>
+        </div>
+      )}
       <span data-testid="core-version" hidden>
         {coreVersion}
       </span>
