@@ -19,6 +19,11 @@ export interface AssembledPart {
   files: { name: string; data: Uint8Array }[];
 }
 
+/** An up-to-date part whose store product or name changed in the catalog, or null when it already matches. */
+export function relabel(source: PartSource, part: PartFile): PartFile | null {
+  return part.productCode === source.productCode && part.name === source.name ? null : { ...part, productCode: source.productCode, name: source.name };
+}
+
 export function assemblePart(
   source: PartSource,
   step: { sha256: string; bytes: number },

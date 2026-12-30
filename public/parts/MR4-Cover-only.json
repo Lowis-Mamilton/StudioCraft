@@ -26,15 +26,10 @@
     "glb": "MR4-Cover-only.glb",
     "lod": "MR4-Cover-only.lod.glb",
     "triangles": 21830,
-    "lodTriangles": 5456,
+    "lodTriangles": 5484,
     "colors": [
       "#cad1ee"
     ]
-  },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
   },
   "connectors": [
     {
@@ -106,9 +101,22 @@
       "radius": 1.0999999999999979
     }
   ],
+  "edits": {
+    "name": "R4 Controller, cover only",
+    "category": "CONTROLLER",
+    "paint": {
+      "#cad1ee": "#e4e4e4",
+      "#cad1ee/1": "#00706a"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

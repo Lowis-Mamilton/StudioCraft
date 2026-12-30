@@ -90,6 +90,13 @@ export interface CalloutEntry {
   count: number;
 }
 
+/** The key of a callout entry in Step.parts. */
+export const calloutKey = (c: Pick<CalloutEntry, "kind" | "id">) => (c.kind === "part" ? c.id : `sub:${c.id}`);
+
+/** The callout as printed: with the counts typed in, without the entries left out. */
+export const shownCallout = (entries: CalloutEntry[], step: Step): CalloutEntry[] =>
+  entries.map((c) => ({ ...c, count: step.parts?.[calloutKey(c)] ?? c.count })).filter((c) => c.count > 0);
+
 /** What a step puts in, counted by part (and by submodel). */
 export function calloutOf(model: Model, assemblyId: string, step: Step, library: Library): CalloutEntry[] {
   const byId = new Map(getAssembly(model, assemblyId).items.map((it) => [it.id, it]));
@@ -117,7 +124,10 @@ export const DEFAULT_VIEW = new THREE.Vector3(1, 0.85, 1.15);
 
 /** Does the reader have to turn the model before this step? Yes when the picture is taken from clearly elsewhere. */
 export function turnsAt(steps: Step[], index: number): boolean {
-  if (index <= 0 || index >= steps.length) return false;
+  if (index < 0 || index >= steps.length) return false;
+  const typed = steps[index]!.turn;
+  if (typed !== undefined) return typed;
+  if (index === 0) return false;
   const from = (s: Step) => (s.view ? new THREE.Vector3(...s.view) : DEFAULT_VIEW);
   return from(steps[index]!).angleTo(from(steps[index - 1]!)) > THREE.MathUtils.degToRad(60);
 }

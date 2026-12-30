@@ -1,6 +1,6 @@
 // Palette thumbnails rendered in the browser from the low-detail meshes and
 // kept in Cache Storage (ADR 0007): no extra files in the parts pipeline, and
-// a new mesh gives a new thumbnail because the cache key is the mesh URL.
+// a new mesh or colour gives a new thumbnail because they are in the cache key.
 
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -8,7 +8,7 @@ import { partsBase, type LibraryPart } from "./library";
 import { loadPartMesh } from "./meshes";
 
 const SIZE = 128;
-const CACHE = "studiocraft-thumbs-v4";
+const CACHE = "studiocraft-thumbs-v5";
 
 let stage: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; holder: THREE.Group } | null = null;
 
@@ -37,7 +37,8 @@ let queue: Promise<unknown> = Promise.resolve();
 
 /** Object URL of a part's thumbnail. */
 export function thumbnailUrl(part: LibraryPart): Promise<string> {
-  const key = `${partsBase()}${part.lod}`;
+  const look = `${part.triangles}${part.paint ? JSON.stringify(part.paint) : ""}`;
+  const key = `${partsBase()}${part.lod}?look=${encodeURIComponent(look)}`;
   let p = memory.get(key);
   if (!p) {
     p = (async () => {
@@ -57,7 +58,7 @@ export function thumbnailUrl(part: LibraryPart): Promise<string> {
 }
 
 async function render(part: LibraryPart): Promise<Blob> {
-  const mesh = await loadPartMesh(part.lod);
+  const mesh = await loadPartMesh(part.lod, part.paint);
   const { renderer, scene, camera, holder } = getStage();
   holder.clear();
   for (const prim of mesh.primitives) holder.add(new THREE.Mesh(prim.geometry, new THREE.MeshStandardMaterial({ color: prim.color, metalness: 0.15, roughness: 0.55 })));

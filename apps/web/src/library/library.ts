@@ -15,7 +15,10 @@ export interface LibraryPart {
   id: string;
   productCode: string | null;
   name: string;
+  /** Store category; parts without a product get theirs in the parts admin (ADR 0015). */
   category: string;
+  /** Colours changed in the parts admin. */
+  paint?: Record<string, string>;
   /** Lower-case text the palette search matches against. */
   search: string;
   glb: string;
@@ -57,7 +60,7 @@ export function buildLibrary(index: PartIndex, catalog: CatalogData | null, sour
   const groups = new Map<string, LibraryPart[]>();
   for (const e of index.parts) {
     const product = e.productCode ? byCode.get(e.productCode) : undefined;
-    const category = !e.productCode ? NOT_IN_STORE : (product?.category ?? OTHER);
+    const category = product?.category ?? e.category ?? (e.productCode ? OTHER : NOT_IN_STORE);
     // A product split over several STEP files (left / right) keeps the file's suffix.
     const name = product && !/\(.+\)$/.test(e.name) ? product.name : e.name;
     const part: LibraryPart = {
@@ -65,6 +68,7 @@ export function buildLibrary(index: PartIndex, catalog: CatalogData | null, sour
       productCode: e.productCode,
       name,
       category,
+      ...(e.paint ? { paint: e.paint } : {}),
       search: [e.id, e.productCode ?? "", name, category].join(" ").toLowerCase(),
       glb: e.glb,
       lod: e.lod,
@@ -83,7 +87,7 @@ export function buildLibrary(index: PartIndex, catalog: CatalogData | null, sour
     return i < 0 ? order.length : i;
   };
   const categories = [...groups.entries()]
-    .map(([name, list]) => ({ name, parts: list.sort((a, b) => (a.productCode ?? a.id).localeCompare(b.productCode ?? b.id, "en", { numeric: true })) }))
+    .map(([name, list]) => ({ name, parts: list.sort((a, b) => Number(!a.productCode) - Number(!b.productCode) || (a.productCode ?? a.id).localeCompare(b.productCode ?? b.id, "en", { numeric: true })) }))
     .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
   const products = new Map((catalog?.products ?? []).map((p) => [p.code, { name: p.name, price: num(p.price), ...packOf(p) }]));
   return { parts, categories, catalog: source, kits, products };

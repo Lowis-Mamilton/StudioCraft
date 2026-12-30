@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "id": "HC-SR04",
-  "productCode": null,
-  "name": "HC-SR04",
+  "productCode": "28015",
+  "name": "PING Ultrasonic Distance Sensor",
   "units": "mm",
   "source": {
     "file": "HC-SR04.step",
@@ -42,7 +42,7 @@
   "recognizer": "0.1.0",
   "pipeline": {
     "core": "9d9c46000af5f5c1",
-    "mesh": 2
+    "mesh": 3
   },
   "connectors": [
     {

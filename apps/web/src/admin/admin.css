@@ -77,3 +77,18 @@ tr.selected { background: var(--matrix-tint) !important; }
 .connectors select { font-size: 12px; }
 .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 .empty { padding: 24px 16px; }
+.look { display: flex; gap: 16px; margin: 0 16px 16px; font-size: 13px; }
+.look-main { flex: 1; min-width: 0; }
+.look h3 { margin: 0; font-size: 14px; }
+.look p { margin: 4px 0 8px; line-height: 1.45; }
+.look ul { list-style: none; margin: 0 0 8px; padding: 0; }
+.look li:not(.group) { display: flex; align-items: center; gap: 8px; padding: 2px 8px; border-radius: 6px; cursor: pointer; }
+.look li:not(.group):hover { background: var(--matrix-wash); }
+.look li.selected:not(.group) { background: var(--matrix-tint); }
+.look li.body { padding-left: 24px; }
+.look-label { flex: 1; }
+.look input[type="color"] { width: 44px; height: 28px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+.look figure { margin: 0; width: 150px; flex: none; text-align: center; }
+.look figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.look-fields label { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.look-fields select, .look-fields input { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; }

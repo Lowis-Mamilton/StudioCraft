@@ -64,3 +64,53 @@ test("steps through automatic steps, rearranges them and exports a PDF", async (
   expect(await page.evaluate(() => window.__sc!.instr.current)).toBeNull();
   expect(await page.evaluate(() => window.__sc!.ctl.locked)).toBe(false);
 });
+
+test("previews the printed pages and changes numbers, angles, parts and notes on them", async ({ page }, info) => {
+  await page.goto("/");
+  await expect(page.locator(".viewport canvas")).toBeVisible();
+  await build(page);
+  await openInstructions(page, info.project.name);
+  await page.getByRole("button", { name: "Pages", exact: true }).click();
+
+  // Cover, parts, two pages of steps; it opens where the first step is.
+  const count = page.getByTestId("page-count");
+  await expect(count).toHaveText("Page 3 / 4");
+  const paper = page.getByTestId("book-page");
+  const pictures = paper.locator('[data-handle="picture"] image');
+  await expect(pictures).toHaveCount(2);
+  const box = (await paper.boundingBox())!;
+  expect(box.width).toBeGreaterThan(box.height * 1.3);
+  const steps = () => page.evaluate(() => window.__sc!.store.get().model.main.steps);
+
+  // Drag the first picture to turn it: the arrangement is stored with the new angle.
+  const picture = (await pictures.first().boundingBox())!;
+  await page.mouse.move(picture.x + picture.width / 2, picture.y + picture.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(picture.x + picture.width / 2 + 60, picture.y + picture.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(async () => (await steps())?.[0]?.view?.length).toBe(3);
+
+  // Type a number, a quantity and a note.
+  await page.getByLabel("Step number").fill("5");
+  await page.getByLabel("Step number").press("Enter");
+  await expect(paper.getByText("5", { exact: true })).toBeVisible();
+  await expect(paper.getByText("6", { exact: true })).toBeVisible();
+  await page.getByLabel(/^Quantity of/).fill("3");
+  await page.getByLabel(/^Quantity of/).press("Enter");
+  await expect(paper.getByText("3×")).toBeVisible();
+  await page.getByLabel("Note", { exact: true }).fill("Lay it flat");
+  await page.getByLabel("Note", { exact: true }).blur();
+  await expect(paper.getByText("Lay it flat")).toBeVisible();
+  expect((await steps())![0]).toMatchObject({ number: 5, parts: { "04-0305": 3 }, note: "Lay it flat" });
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(paper.getByText("Lay it flat")).toHaveCount(0);
+
+  // Move the plate to the next step: one step fewer. One step per page: more pages.
+  await page.getByLabel(/^Step for/).selectOption({ index: 1 });
+  await expect(page.getByTestId("step-count")).toHaveText(/\/ 2$/);
+  await page.getByLabel("Steps per page").selectOption("1");
+  await expect(count).toHaveText(/\/ 4$/);
+  await page.getByLabel("Cover page").uncheck();
+  await expect(count).toHaveText(/\/ 3$/);
+  expect(await page.evaluate(() => window.__sc!.store.get().model.booklet)).toEqual({ perPage: 1, cover: false });
+});

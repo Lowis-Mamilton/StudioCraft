@@ -97,6 +97,27 @@ export interface Review {
   note?: string;
 }
 
+/**
+ * What people changed about a part in the parts admin, on top of the STEP file
+ * and the store catalog (ADR 0015). Kept when the part is converted again.
+ */
+export interface PartEdits {
+  /** Name shown for a part the store does not list. */
+  name?: string;
+  /** Store category for a part without a store product. */
+  category?: string;
+  /** Colours to use instead of the STEP's: "#rrggbb" (everywhere) or "#rrggbb/<body>" to the new "#rrggbb". */
+  paint?: Record<string, string>;
+}
+
+/**
+ * The painted colour of a mesh material ("#rrggbb" or "#rrggbb/<body>", see
+ * convert.ts): paint for the body, else for its colour; null keeps the STEP's.
+ */
+export function paintOf(material: string, paint: Record<string, string> | undefined): string | null {
+  return paint?.[material] ?? paint?.[material.split("/")[0]!] ?? null;
+}
+
 export interface PartFile {
   formatVersion: 1;
   /** File-safe id derived from the STEP file name, e.g. "07-0008-L". */
@@ -110,6 +131,7 @@ export interface PartFile {
   solids: number;
   mesh: { glb: string; lod: string; triangles: number; lodTriangles: number; colors: string[] };
   connectors: PartConnector[];
+  edits?: PartEdits;
   review: Review;
   /** Core version that recognized the connectors. */
   recognizer: string;
@@ -146,6 +168,9 @@ export interface PartIndexEntry {
   glb: string;
   lod: string;
   bounds: { min: Vec3; max: Vec3 };
+  /** From PartEdits. */
+  category?: string;
+  paint?: Record<string, string>;
 }
 
 export interface PartIndex {
@@ -231,6 +256,7 @@ export function mergePartFile(previous: PartFile | undefined, fresh: FreshPart):
     mesh: fresh.mesh,
     recognizer: fresh.recognizer,
     pipeline: fresh.pipeline,
+    ...(previous?.edits ? { edits: previous.edits } : {}),
   };
   const sameStep = previous?.source.sha256 === fresh.source.sha256;
   if (previous && sameStep && previous.review.status === "reviewed") {
@@ -253,7 +279,7 @@ export function indexEntry(part: PartFile): PartIndexEntry {
   return {
     id: part.id,
     productCode: part.productCode,
-    name: part.name,
+    name: part.edits?.name ?? part.name,
     status: part.review.status,
     ...(part.review.reviewedBy ? { reviewedBy: part.review.reviewedBy } : {}),
     connectors: part.connectors.length,
@@ -261,6 +287,8 @@ export function indexEntry(part: PartFile): PartIndexEntry {
     glb: part.mesh.glb,
     lod: part.mesh.lod,
     bounds: part.bounds,
+    ...(part.edits?.category ? { category: part.edits.category } : {}),
+    ...(part.edits?.paint ? { paint: part.edits.paint } : {}),
   };
 }
 

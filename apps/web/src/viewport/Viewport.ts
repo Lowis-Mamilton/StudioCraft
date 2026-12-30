@@ -4,6 +4,8 @@
 
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
+import { OutputShader } from "three/examples/jsm/shaders/OutputShader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { connectorsOf, type LibraryPart } from "../library/library";
 import { loadPartMesh, type PartMesh } from "../library/meshes";
@@ -171,7 +173,7 @@ export class Viewport {
 
   meshFile = (part: string) => {
     const p = this.library.get(part);
-    return p ? (this.lod ? p.lod : p.glb) : `${part}.glb`;
+    return p ? (this.lod || needlesslyFine(p) ? p.lod : p.glb) : `${part}.glb`;
   };
 
   /** Loads the meshes of parts; resolves when all are ready. */
@@ -183,7 +185,7 @@ export class Viewport {
     const existing = this.batches.get(part);
     if (existing) return existing;
     try {
-      const mesh = await loadPartMesh(this.meshFile(part));
+      const mesh = await loadPartMesh(this.meshFile(part), this.library.get(part)?.paint);
       if (this.batches.has(part)) return this.batches.get(part)!;
       const batch: Batch = { part, mesh, instanced: [], edges: null, keys: [], capacity: 0 };
       this.batches.set(part, batch);
@@ -445,7 +447,7 @@ export class Viewport {
    * white background, no grid, framed from `direction`. The screen is not
    * touched: the state is put back before the browser paints.
    */
-  async snapshot(state: ViewState, width: number, height: number, direction = new THREE.Vector3(1, 0.85, 1.15)): Promise<string> {
+  async snapshot(state: ViewState, width: number, height: number, direction = new THREE.Vector3(1, 0.85, 1.15), place: { zoom?: number; shift?: [number, number] } = {}): Promise<string> {
     await this.ensureMeshes(state.parts.filter((p) => !p.hidden).map((p) => p.part));
     const saved = this.state;
     this.setState(state);
@@ -453,18 +455,34 @@ export class Viewport {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     fitCamera(camera, this.boxOf(), direction, 1.0);
+    fillFrame(camera, this.boxOf(), width, height, place);
     const background = this.scene.background;
     const shown = { grid: this.grid.visible, marker: this.marker.visible, preview: this.preview.visible };
-    this.scene.background = new THREE.Color("#ffffff");
+    this.scene.background = null; // transparent, laid on white below
+    const clear = { color: this.renderer.getClearColor(new THREE.Color()), alpha: this.renderer.getClearAlpha() };
+    this.renderer.setClearColor(0x000000, 0);
     this.grid.visible = this.marker.visible = this.preview.visible = false;
-    const target = new THREE.WebGLRenderTarget(width, height, { samples: 4 });
-    this.renderer.setRenderTarget(target);
+    // three.js writes linear light without tone mapping into targets; a second
+    // pass turns it into the colours the screen shows.
+    const light = new THREE.WebGLRenderTarget(width, height, { samples: 4, type: THREE.HalfFloatType });
+    const target = new THREE.WebGLRenderTarget(width, height, { depthBuffer: false });
+    this.renderer.setRenderTarget(light);
     this.renderer.render(this.scene, camera);
+    const output = new THREE.RawShaderMaterial({ ...OutputShader, uniforms: THREE.UniformsUtils.clone(OutputShader.uniforms), defines: { NEUTRAL_TONE_MAPPING: "", SRGB_TRANSFER: "" }, depthTest: false });
+    output.uniforms.tDiffuse!.value = light.texture;
+    output.uniforms.toneMappingExposure!.value = PAPER_EXPOSURE;
+    const quad = new FullScreenQuad(output);
+    this.renderer.setRenderTarget(target);
+    quad.render(this.renderer);
+    quad.dispose();
+    output.dispose();
+    light.dispose();
     const pixels = new Uint8Array(width * height * 4);
     this.renderer.readRenderTargetPixels(target, 0, 0, width, height, pixels);
     this.renderer.setRenderTarget(null);
     target.dispose();
     this.scene.background = background;
+    this.renderer.setClearColor(clear.color, clear.alpha);
     this.grid.visible = shown.grid;
     this.marker.visible = shown.marker;
     this.preview.visible = shown.preview;
@@ -474,6 +492,11 @@ export class Viewport {
     canvas.height = height;
     const ctx = canvas.getContext("2d")!;
     const img = ctx.createImageData(width, height);
+    for (let i = 0; i < pixels.length; i += 4) {
+      const paper = 255 - pixels[i + 3]!;
+      if (paper) for (let k = 0; k < 3; k++) pixels[i + k] = Math.min(255, pixels[i + k]! + paper);
+      pixels[i + 3] = 255;
+    }
     for (let y = 0; y < height; y++) img.data.set(pixels.subarray((height - 1 - y) * width * 4, (height - y) * width * 4), y * width * 4);
     ctx.putImageData(img, 0, 0);
     return canvas.toDataURL("image/jpeg", 0.92);
@@ -545,6 +568,30 @@ function fitCamera(camera: THREE.PerspectiveCamera, box: THREE.Box3, direction: 
   camera.lookAt(center);
   camera.updateMatrixWorld();
   return center;
+}
+
+/** A few screws and spacers have 20,000 to 170,000 triangles of thread; hundreds of them would take most of the frame. */
+const needlesslyFine = (p: LibraryPart) => p.triangles > 20_000 && new THREE.Vector3(...p.bounds.min).distanceTo(new THREE.Vector3(...p.bounds.max)) < 60;
+
+/** Snapshots are a little darker than the screen: silver parts must stand out from white paper. */
+const PAPER_EXPOSURE = 0.78;
+
+/** Zooms and centres a fitted camera so the box fills the picture, then applies the wanted size and shift. */
+function fillFrame(camera: THREE.PerspectiveCamera, box: THREE.Box3, width: number, height: number, { zoom = 1, shift = [0, 0] }: { zoom?: number; shift?: [number, number] }) {
+  if (box.isEmpty()) return;
+  const lo = new THREE.Vector2(Infinity, Infinity);
+  const hi = new THREE.Vector2(-Infinity, -Infinity);
+  for (let i = 0; i < 8; i++) {
+    const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(camera);
+    lo.min(new THREE.Vector2(p.x, p.y));
+    hi.max(new THREE.Vector2(p.x, p.y));
+  }
+  // A lone screw does not fill the page: no closer than four times.
+  const scale = Math.min(4, 1.92 / Math.max(hi.x - lo.x, hi.y - lo.y, 1e-6)) * zoom;
+  camera.zoom = scale;
+  const cx = ((lo.x + hi.x) / 2) * scale;
+  const cy = ((lo.y + hi.y) / 2) * scale;
+  camera.setViewOffset(width, height, (cx / 2 - shift[0]) * width, (-cy / 2 - shift[1]) * height, width, height);
 }
 
 const edgeCache = new WeakMap<PartMesh, Float32Array>();

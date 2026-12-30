@@ -31,11 +31,6 @@
       "#a59e96"
     ]
   },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
-  },
   "connectors": [
     {
       "id": "c1",
@@ -225,9 +220,21 @@
       "radius": 1.5500000000000027
     }
   ],
+  "edits": {
+    "name": "TT Motor Bracket V2.5, right",
+    "category": "BRACKET & ACCESSORY",
+    "paint": {
+      "#a59e96": "#c0c0c0"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

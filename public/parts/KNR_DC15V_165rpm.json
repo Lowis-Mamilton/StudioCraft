@@ -26,16 +26,11 @@
     "glb": "KNR_DC15V_165rpm.glb",
     "lod": "KNR_DC15V_165rpm.lod.glb",
     "triangles": 2046,
-    "lodTriangles": 1096,
+    "lodTriangles": 1375,
     "colors": [
       "#232323",
       "#aab2c3"
     ]
-  },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
   },
   "connectors": [
     {
@@ -124,9 +119,21 @@
       "radius": 1.249999999999988
     }
   ],
+  "edits": {
+    "name": "DC Gear Motor 15V 165 rpm",
+    "category": "MOTOR",
+    "paint": {
+      "#aab2c3": "#c6c1bc"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

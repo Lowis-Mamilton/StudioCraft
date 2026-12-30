@@ -26,15 +26,10 @@
     "glb": "11-6000.glb",
     "lod": "11-6000.lod.glb",
     "triangles": 2626,
-    "lodTriangles": 762,
+    "lodTriangles": 1054,
     "colors": [
       "#e4e4e4"
     ]
-  },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
   },
   "connectors": [
     {
@@ -55,9 +50,19 @@
       "radius": 1.9750000000000005
     }
   ],
+  "edits": {
+    "paint": {
+      "#e4e4e4": "#2b2d30"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

@@ -26,16 +26,11 @@
     "glb": "Matrix-IR-Sensor.glb",
     "lod": "Matrix-IR-Sensor.lod.glb",
     "triangles": 3824,
-    "lodTriangles": 2374,
+    "lodTriangles": 2612,
     "colors": [
       "#cad1ee",
       "#b3b3b3"
     ]
-  },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
   },
   "connectors": [
     {
@@ -73,8 +68,17 @@
       "radius": 2.099999999999998
     }
   ],
+  "edits": {
+    "name": "MATRIX IR Sensor",
+    "category": "SENSOR"
+  },
   "review": {
     "status": "auto",
     "note": "No mounting holes in the model (only thin Ø5 rings); check how it mounts."
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

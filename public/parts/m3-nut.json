@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "id": "m3-nut",
-  "productCode": null,
-  "name": "m3 nut",
+  "productCode": "11-3501",
+  "name": "Nut M3 (Nickel-plated) - Compatible with SCREWM3X2.3",
   "units": "mm",
   "source": {
     "file": "m3 nut.step",
@@ -34,7 +34,7 @@
   "recognizer": "0.1.0",
   "pipeline": {
     "core": "9d9c46000af5f5c1",
-    "mesh": 2
+    "mesh": 3
   },
   "connectors": [
     {

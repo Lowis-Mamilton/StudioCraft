@@ -13,7 +13,7 @@ import { join, resolve } from "node:path";
 import { mapCatalog, type Product } from "../src/parts/catalog";
 import { MESH_VERSION } from "../src/parts/convert";
 import { buildIndex, type PartFile, planConversion } from "../src/parts/partFile";
-import { assemblePart } from "../src/parts/pipeline";
+import { assemblePart, relabel } from "../src/parts/pipeline";
 import { CORE_FINGERPRINT } from "../src/wasm/core/fingerprint";
 import { defaultJobs, Pool } from "./pool";
 
@@ -74,6 +74,14 @@ async function main() {
         } else {
           errors.push({ id: s.id, message: r.ok ? "no result" : r.error });
           note = `FAILED ${r.ok ? "no result" : r.error}`;
+        }
+      }
+      if (action === "skip") {
+        const renamed = relabel(s, previous!);
+        if (renamed) {
+          writeJson(`${s.id}.json`, renamed);
+          parts.set(s.id, renamed);
+          note = `now ${s.productCode ?? "not in the store"}`;
         }
       }
       if (!note.startsWith("FAILED")) counts[action] += 1;

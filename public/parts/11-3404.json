@@ -31,11 +31,6 @@
       "#cad1ee"
     ]
   },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
-  },
   "connectors": [
     {
       "id": "c1",
@@ -55,9 +50,19 @@
       "radius": 2
     }
   ],
+  "edits": {
+    "paint": {
+      "#cad1ee": "#2b2d30"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

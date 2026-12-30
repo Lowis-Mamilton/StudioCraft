@@ -3,11 +3,11 @@
 // cylindrical features the rules did not turn into connectors.
 
 import { MeshoptDecoder } from "meshoptimizer";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import type { ConnectorKind, FeatureInfo, PartConnector, Vec3 } from "../parts/partFile";
+import { type ConnectorKind, type FeatureInfo, paintOf, type PartConnector, type Vec3 } from "../parts/partFile";
 
 export const KIND_COLORS: Record<ConnectorKind, string> = {
   hole_m4: "#f97316",
@@ -39,6 +39,13 @@ interface Props {
   showFeatures: boolean;
   selected: string | null;
   onSelect: (id: string | null) => void;
+  /** Hides the connectors, so clicks pick colours. */
+  showConnectors: boolean;
+  paint: Record<string, string> | undefined;
+  picked: string | null;
+  onPick: (material: string | null) => void;
+  /** The mesh's colour groups, once loaded. */
+  onMaterials: (names: string[]) => void;
 }
 
 interface Stage {
@@ -64,11 +71,14 @@ function axisCylinder(start: Vec3, axis: Vec3, length: number, radius: number, m
   return mesh;
 }
 
-export function PartViewer({ glb, connectors, features, showFeatures, selected, onSelect }: Props) {
+export function PartViewer({ glb, connectors, features, showFeatures, selected, onSelect, showConnectors, paint, picked, onPick, onMaterials }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const pickRef = useRef({ onPick, onMaterials });
+  pickRef.current = { onPick, onMaterials };
+  const [loaded, setLoaded] = useState(0);
 
   // Renderer, camera, controls and picking: created once.
   useEffect(() => {
@@ -111,6 +121,8 @@ export function PartViewer({ glb, connectors, features, showFeatures, selected, 
       const ray = new THREE.Raycaster();
       ray.setFromCamera(ndc, camera);
       const hit = ray.intersectObjects(markers.children, false)[0];
+      const body = hit ? undefined : ray.intersectObject(model, true)[0];
+      if (body) pickRef.current.onPick(((body.object as THREE.Mesh).material as THREE.Material).name);
       onSelectRef.current((hit?.object.userData.id as string | undefined) ?? null);
     };
     renderer.domElement.addEventListener("pointerdown", onDown);
@@ -149,12 +161,34 @@ export function PartViewer({ glb, connectors, features, showFeatures, selected, 
       s.camera.far = radius * 100;
       s.camera.updateProjectionMatrix();
       s.controls.update();
-      s.render();
+      const names = new Set<string>();
+      gltf.scene.traverse((o) => {
+        const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+        if (m) names.add(m.name);
+      });
+      pickRef.current.onMaterials([...names]);
+      setLoaded((n) => n + 1);
     });
     return () => {
       cancelled = true;
     };
   }, [glb]);
+
+  // Colours painted over the STEP's; the picked one glows a little.
+  useEffect(() => {
+    const s = stage.current;
+    if (!s) return;
+    s.model.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+      if (!m) return;
+      m.userData.step ??= m.color.clone();
+      const painted = paintOf(m.name, paint);
+      if (painted) m.color.set(painted);
+      else m.color.copy(m.userData.step as THREE.Color);
+      m.emissive.set(picked && (m.name === picked || m.name.startsWith(`${picked}/`)) ? "#7a3a00" : "#000000");
+    });
+    s.render();
+  }, [paint, picked, loaded]);
 
   // Connector and feature markers.
   useEffect(() => {
@@ -164,6 +198,7 @@ export function PartViewer({ glb, connectors, features, showFeatures, selected, 
       (m as THREE.Mesh).geometry.dispose();
     }
     s.markers.clear();
+    if (!showConnectors) return s.render();
     connectors.forEach((c) => {
       const isSel = c.id === selected;
       const material = new THREE.MeshBasicMaterial({
@@ -187,7 +222,7 @@ export function PartViewer({ glb, connectors, features, showFeatures, selected, 
       });
     }
     s.render();
-  }, [connectors, features, showFeatures, selected]);
+  }, [connectors, features, showFeatures, selected, showConnectors]);
 
   return <div ref={host} className="viewer" data-testid="part-viewer" />;
 }

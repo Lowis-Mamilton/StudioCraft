@@ -26,15 +26,10 @@
     "glb": "TT-TIRE_B.glb",
     "lod": "TT-TIRE_B.lod.glb",
     "triangles": 36516,
-    "lodTriangles": 11590,
+    "lodTriangles": 12076,
     "colors": [
       "#cad1ee"
     ]
-  },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
   },
   "connectors": [
     {
@@ -174,9 +169,20 @@
       "radius": 2.5
     }
   ],
+  "edits": {
+    "paint": {
+      "#cad1ee": "#e8eef2",
+      "#cad1ee/1": "#1c5fae"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

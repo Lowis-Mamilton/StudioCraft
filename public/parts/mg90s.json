@@ -33,11 +33,6 @@
       "#aab2c4"
     ]
   },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
-  },
   "connectors": [
     {
       "id": "c2",
@@ -91,9 +86,21 @@
       "radius": 2.5000000000000004
     }
   ],
+  "edits": {
+    "name": "MG90S Micro Servo (old file)",
+    "category": "MOTOR",
+    "paint": {
+      "#cad1ee": "#c6c1bc"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

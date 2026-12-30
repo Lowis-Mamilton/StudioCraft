@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "id": "ME12DC-0001",
-  "productCode": null,
-  "name": "ME12DC-0001",
+  "productCode": "ME12DC-0001-BK",
+  "name": "MATRIX 12V DC High Torque Encoder Motor with Cable & Brackets",
   "units": "mm",
   "source": {
     "file": "ME12DC-0001.STEP",
@@ -26,18 +26,13 @@
     "glb": "ME12DC-0001.glb",
     "lod": "ME12DC-0001.lod.glb",
     "triangles": 20044,
-    "lodTriangles": 10822,
+    "lodTriangles": 13400,
     "colors": [
       "#e4e4e4",
       "#cad1ee",
       "#b3b3b3",
       "#c6c1bc"
     ]
-  },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
   },
   "connectors": [
     {
@@ -262,9 +257,19 @@
       "radius": 1.2499999999999993
     }
   ],
+  "edits": {
+    "paint": {
+      "#cad1ee": "#c6c1bc"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

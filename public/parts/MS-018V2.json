@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "id": "MS-018V2",
-  "productCode": null,
-  "name": "MS-018V2",
+  "productCode": "MS-018V2-JST",
+  "name": "MATRIX Line Tracer 10CH Pack V2(JST)",
   "units": "mm",
   "source": {
     "file": "MS-018V2.STEP",
@@ -40,11 +40,6 @@
       "#cad1ee",
       "#c4c4c4"
     ]
-  },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
   },
   "connectors": [
     {
@@ -116,9 +111,19 @@
       "radius": 2.099999999999998
     }
   ],
+  "edits": {
+    "paint": {
+      "#008000": "#12324a"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

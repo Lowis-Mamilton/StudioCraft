@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type CatalogMapping, mapCatalog, type PartSource, type Product } from "../parts/catalog";
 import { MESH_VERSION } from "../parts/convert";
-import { assemblePart } from "../parts/pipeline";
+import { assemblePart, relabel } from "../parts/pipeline";
 import {
   buildIndex,
   CONNECTOR_KINDS,
@@ -13,6 +13,7 @@ import {
   type FeatureInfo,
   type PartAnalysis,
   type PartConnector,
+  type PartEdits,
   type PartFile,
   planConversion,
   sha256Hex,
@@ -33,6 +34,7 @@ import {
   writeFile,
   writeJson,
 } from "./folders";
+import { LookEditor, tidyEdits } from "./LookEditor";
 import { KIND_COLORS, PartViewer } from "./PartViewer";
 
 type RowStatus = "new" | "auto" | "reviewed";
@@ -98,6 +100,20 @@ export function AdminApp() {
       setMapping(mapCatalog(prods, cad));
     })().catch((e: unknown) => notify(`Could not read the catalog: ${String(e)}`, true));
   }, [folders.catalog]);
+
+  /** The store's photo of a product, from the catalog folder; null when it has none. */
+  const loadPhoto = useCallback(
+    async (code: string): Promise<string | null> => {
+      try {
+        const file = await (await (await folders.catalog!.getDirectoryHandle("img")).getFileHandle(`${code}.png`)).getFile();
+        return URL.createObjectURL(file);
+      } catch {
+        return null;
+      }
+    },
+    [folders.catalog],
+  );
+  const categories = useMemo(() => [...new Set((mapping?.sources ?? []).flatMap((s) => (s.category ? [s.category] : [])))].sort(), [mapping]);
 
   // Existing part files in public/parts.
   useEffect(() => {
@@ -171,7 +187,11 @@ export function AdminApp() {
     const previous = partsRef.current.get(source.id);
     const pipeline = { core: CORE_FINGERPRINT, mesh: MESH_VERSION };
     const action = force ? "full" : planConversion(previous, sha256, pipeline);
-    if (action === "skip") return { part: previous!, action };
+    if (action === "skip") {
+      const renamed = relabel(source, previous!);
+      if (renamed) await writeJson(await partsDir(project), `${source.id}.json`, renamed);
+      return { part: renamed ?? previous!, action };
+    }
 
     const size = bytes.byteLength; // read before the bytes are transferred to the worker
     const result = await converter.current.convert(source.id, bytes, action === "full");
@@ -201,7 +221,7 @@ export function AdminApp() {
           const { part, action } = await convertOne(s, force);
           state.counts[action] += 1;
           next.set(s.id, part);
-          if (action !== "skip") setParts(new Map(next));
+          if (action !== "skip" || part !== partsRef.current.get(s.id)) setParts(new Map(next));
         } catch (e) {
           state.errors.push({ id: s.id, message: (e as Error).message });
         }
@@ -212,7 +232,7 @@ export function AdminApp() {
     };
     // One lane per worker: each lane holds at most one STEP file in memory.
     await Promise.all(Array.from({ length: Math.min(converter.current.size, queue.length) }, lane));
-    if (state.counts.full + state.counts.connectors > 0) {
+    if ([...next].some(([id, p]) => p !== partsRef.current.get(id)) || state.counts.full + state.counts.connectors > 0) {
       await saveIndex(next).catch((e: unknown) => state.errors.push({ id: "index.json", message: String(e) }));
     }
     setJob(null);
@@ -375,6 +395,8 @@ export function AdminApp() {
                 glbCache.current.set(part.id, bytes);
                 return bytes;
               }}
+              categories={categories}
+              loadPhoto={loadPhoto}
               analysis={analysisCache.current.get(selectedSource.id) ?? null}
               onConvert={() => convertMany([selectedSource], true)}
               onSave={savePart}
@@ -397,18 +419,42 @@ interface ReviewProps {
   part: PartFile | null;
   busy: boolean;
   analysis: PartAnalysis | null;
+  categories: string[];
+  loadPhoto: (code: string) => Promise<string | null>;
   loadGlb: (part: PartFile) => Promise<Uint8Array>;
   onConvert: () => Promise<void>;
   onSave: (part: PartFile) => Promise<void>;
   onClose: () => void;
 }
 
-function ReviewPanel({ source, part, busy, analysis, loadGlb, onConvert, onSave, onClose }: ReviewProps) {
+function ReviewPanel({ source, part, busy, analysis, categories, loadPhoto, loadGlb, onConvert, onSave, onClose }: ReviewProps) {
   const [draft, setDraft] = useState<PartConnector[]>(part?.connectors ?? []);
   const [glb, setGlb] = useState<Uint8Array | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [showFeatures, setShowFeatures] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [edits, setEdits] = useState<PartEdits>(part?.edits ?? {});
+  const [materials, setMaterials] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [showConnectors, setShowConnectors] = useState(true);
+  const [photo, setPhoto] = useState<string | null>(null);
+
+  useEffect(() => setEdits(part?.edits ?? {}), [part]);
+  const code = part?.productCode ?? null;
+  useEffect(() => {
+    if (!code) return;
+    let live = true;
+    let url: string | null = null;
+    void loadPhoto(code).then((u) => {
+      url = u;
+      if (live) setPhoto(u);
+      else if (u) URL.revokeObjectURL(u);
+    });
+    return () => {
+      live = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [code, loadPhoto]);
 
   useEffect(() => setDraft(part?.connectors ?? []), [part]);
   useEffect(() => {
@@ -421,7 +467,8 @@ function ReviewPanel({ source, part, busy, analysis, loadGlb, onConvert, onSave,
   }, [part, loadGlb]);
 
   const features: FeatureInfo[] = analysis?.features ?? [];
-  const dirty = part !== null && JSON.stringify(draft) !== JSON.stringify(part.connectors);
+  const connectorsChanged = part !== null && JSON.stringify(draft) !== JSON.stringify(part.connectors);
+  const dirty = connectorsChanged || (part !== null && JSON.stringify(tidyEdits(edits)) !== JSON.stringify(tidyEdits(part.edits ?? {})));
   const nextId = () => `c${draft.reduce((m, c) => Math.max(m, Number(c.id.slice(1)) || 0), 0) + 1}`;
 
   const setKind = (id: string, kind: ConnectorKind) => setDraft((d) => d.map((c) => (c.id === id ? { ...c, kind, origin: "manual" } : c)));
@@ -433,10 +480,14 @@ function ReviewPanel({ source, part, busy, analysis, loadGlb, onConvert, onSave,
     if (!part) return;
     setSaving(true);
     try {
+      const { edits: _old, review, ...rest } = part;
+      const kept = tidyEdits(edits);
       await onSave({
-        ...part,
+        ...rest,
         connectors: draft,
-        review: reviewed ? { status: "reviewed", reviewedAt: new Date().toISOString().slice(0, 10), reviewedBy: "person" } : { status: "auto" },
+        ...(kept ? { edits: kept } : {}),
+        // Colours and category say nothing about the connectors: the review stands.
+        review: reviewed ? { status: "reviewed", reviewedAt: new Date().toISOString().slice(0, 10), reviewedBy: "person" } : connectorsChanged ? { status: "auto" } : review,
       });
     } finally {
       setSaving(false);
@@ -469,8 +520,11 @@ function ReviewPanel({ source, part, busy, analysis, loadGlb, onConvert, onSave,
         </div>
       ) : (
         <>
-          <PartViewer glb={glb} connectors={draft} features={features} showFeatures={showFeatures} selected={selected} onSelect={setSelected} />
+          <PartViewer glb={glb} connectors={draft} features={features} showFeatures={showFeatures} selected={selected} onSelect={setSelected} showConnectors={showConnectors} paint={edits.paint} picked={picked} onPick={setPicked} onMaterials={setMaterials} />
           <div className="review-actions">
+            <label>
+              <input type="checkbox" checked={showConnectors} onChange={(e) => setShowConnectors(e.target.checked)} /> Connectors
+            </label>
             <label>
               <input type="checkbox" checked={showFeatures} onChange={(e) => setShowFeatures(e.target.checked)} disabled={!analysis} /> Show other cylinders
               {!analysis && <span className="muted"> (re-convert to list them)</span>}
@@ -505,6 +559,8 @@ function ReviewPanel({ source, part, busy, analysis, loadGlb, onConvert, onSave,
               </select>
             </div>
           )}
+
+          <LookEditor part={part} materials={materials} edits={edits} onChange={setEdits} picked={picked} onPick={setPicked} categories={categories} photo={photo} />
 
           <table className="connectors">
             <thead>

@@ -69,7 +69,7 @@ export async function buildRenderScene(items: readonly RenderItem[], library: Pi
     [...byPart.keys()].map(async (part) => {
       const info = library.parts.get(part);
       try {
-        meshes.set(part, await loadPartMesh(info ? (low.has(part) ? info.lod : info.glb) : `${part}.glb`));
+        meshes.set(part, await loadPartMesh(info ? (low.has(part) ? info.lod : info.glb) : `${part}.glb`, info?.paint));
       } catch (e) {
         console.error(e);
         missing.push(part);

@@ -39,6 +39,35 @@ export interface Group {
 export interface Step {
   items: string[];
   view?: [number, number, number];
+  // How the step is printed (ADR 0012); all optional, absent means automatic.
+  /** Printed number; the steps after it count on from here. */
+  number?: number;
+  /** Size of the picture, 1 = fills its place. */
+  zoom?: number;
+  /** Picture moved right and down, as a share of its place. */
+  shift?: [number, number];
+  /** Pieces shown per callout entry (part id, or "sub:<id>") instead of the real count; 0 leaves it out. */
+  parts?: Record<string, number>;
+  /** Text printed under the picture. */
+  note?: string;
+  /** Print "Turn the model" (or not) whatever the angles are. */
+  turn?: boolean;
+  /** Number, parts box and note dragged from their usual place (mm). */
+  move?: Partial<Record<"number" | "parts" | "note", [number, number]>>;
+}
+
+/** Settings of the printed instructions; absent values are the defaults in app/bookPages.ts. */
+export interface Booklet {
+  title?: string;
+  subtitle?: string;
+  paper?: "a4" | "letter";
+  perPage?: 1 | 2 | 4;
+  cover?: boolean;
+  partsList?: boolean;
+  /** Part codes under the pictures in the parts boxes. */
+  codes?: boolean;
+  /** Tint what each step adds. */
+  highlight?: boolean;
 }
 
 export interface Assembly {
@@ -56,6 +85,8 @@ export interface Model {
   name: string;
   main: Assembly;
   submodels: Assembly[];
+  /** Printed instructions (ADR 0012). Optional. */
+  booklet?: Booklet;
   /** Kit mode (ADR 0011): the MATRIX set the model is built from. Optional; formatVersion stays 1. */
   kit?: string | null;
 }
@@ -277,6 +308,13 @@ export function deleteSubmodel(model: Model, id: string): Model {
 
 /** Number of part instances, submodels expanded (what the BOM will count). */
 export const partCount = (model: Model, assemblyId = MAIN) => flatten(model, assemblyId).length;
+
+/** Changes settings of the printed instructions; undefined goes back to the default. */
+export function setBooklet(model: Model, patch: Booklet): Model {
+  const merged = Object.fromEntries(Object.entries({ ...model.booklet, ...patch }).filter(([, v]) => v !== undefined && v !== "")) as Booklet;
+  const { booklet: _old, ...rest } = model;
+  return Object.keys(merged).length ? { ...rest, booklet: merged } : rest;
+}
 
 /** Stores an assembly's instruction steps (null goes back to automatic steps). */
 export function setSteps(model: Model, assemblyId: string, steps: Step[] | null): Model {

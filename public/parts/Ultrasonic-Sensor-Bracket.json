@@ -31,11 +31,6 @@
       "#e4e8ed"
     ]
   },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
-  },
   "connectors": [
     {
       "id": "c1",
@@ -208,9 +203,18 @@
       "radius": 1.0000000000000009
     }
   ],
+  "edits": {
+    "name": "Ultrasonic Sensor Bracket",
+    "category": "BRACKET & ACCESSORY"
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

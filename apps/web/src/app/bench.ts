@@ -1,5 +1,5 @@
 // Generated scenes for the performance targets (SPEC §7): `?bench=2000`.
-// About half the parts are screws and nuts, as in a real MATRIX robot.
+// About half the parts are screws and nuts, as in a real MATRIX robot. Only parts the store sells, so sorting old files into categories does not change the scene.
 
 import * as THREE from "three";
 import type { Library } from "../library/library";
@@ -19,7 +19,7 @@ const MIX: [category: string, weight: number][] = [
 ];
 
 export function buildBench(library: Library, count: number): Model {
-  let pools = MIX.map(([cat, w]) => ({ parts: library.categories.find((c) => c.name === cat)?.parts ?? [], w })).filter((p) => p.parts.length);
+  let pools = MIX.map(([cat, w]) => ({ parts: (library.categories.find((c) => c.name === cat)?.parts ?? []).filter((p) => p.productCode), w })).filter((p) => p.parts.length);
   // Without the store catalog there are no categories: use every part.
   if (!pools.length) pools = [{ parts: [...library.parts.values()], w: 1 }];
   const total = pools.reduce((a, p) => a + p.w, 0);

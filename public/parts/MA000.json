@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "id": "MA000",
-  "productCode": null,
-  "name": "MA000",
+  "productCode": "MA-000 V1",
+  "name": "MATRIX R4 Controller Set",
   "units": "mm",
   "source": {
     "file": "MA000.STEP",
@@ -37,7 +37,7 @@
   "recognizer": "0.1.0",
   "pipeline": {
     "core": "9d9c46000af5f5c1",
-    "mesh": 2
+    "mesh": 3
   },
   "connectors": [
     {

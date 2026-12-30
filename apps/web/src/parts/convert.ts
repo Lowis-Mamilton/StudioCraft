@@ -38,7 +38,10 @@ export const LOD_ERROR = 0.002;
  * Bump when the GLB output changes (tessellation, LOD, materials, encoding):
  * part files record it, and the admin re-meshes parts made by an older version.
  */
-export const MESH_VERSION = 2;
+export const MESH_VERSION = 3;
+
+/** Parts with up to this many bodies keep them apart, so each body can be painted (PartEdits.paint). */
+const MAX_PAINTABLE_BODIES = 40;
 
 /** Used for faces that carry no colour in the STEP file. */
 export const DEFAULT_COLOR: Rgb = [0.7, 0.7, 0.7];
@@ -46,6 +49,8 @@ export const DEFAULT_COLOR: Rgb = [0.7, 0.7, 0.7];
 export interface ColorGroup {
   /** sRGB, 0..1. */
   color: Rgb;
+  /** Number of the body, when a part has several that can be painted. */
+  body?: number;
   positions: Float32Array<ArrayBuffer>;
   normals: Float32Array<ArrayBuffer>;
   indices: Uint32Array<ArrayBuffer>;
@@ -62,6 +67,9 @@ export interface ConvertedMesh {
   boundsMax: [number, number, number];
 }
 
+/** What a colour group is called in the GLB and in PartEdits.paint: "#rrggbb", or "#rrggbb/<body>". */
+export const groupKey = (g: Pick<ColorGroup, "color" | "body">) => colorKey(g.color) + (g.body === undefined ? "" : `/${g.body}`);
+
 export function colorKey(c: Rgb): string {
   const hex = (v: number) =>
     Math.round(Math.min(1, Math.max(0, v)) * 255)
@@ -76,18 +84,23 @@ const fromOcct = (c: Rgb): Rgb => [linearToSrgb(c[0]), linearToSrgb(c[1]), linea
 
 /**
  * Splits triangulated meshes into one indexed triangle list per distinct
- * colour. `fallback` (sRGB) is for faces without one; `paint` overrides a body.
+ * colour (and per body, for parts with a few bodies). `fallback` (sRGB) is for faces without one; `paint` overrides a body.
  */
 export function groupByColor(result: OcctResult, fallback: Rgb = DEFAULT_COLOR, paint?: (mesh: OcctResult["meshes"][number]) => Rgb | undefined): ColorGroup[] {
   interface Builder {
     color: Rgb;
+    body?: number;
     positions: number[];
     normals: number[];
     indices: number[];
   }
   const builders = new Map<string, Builder>();
+  const bodies = result.meshes.filter((m) => m.index.array.length > 0).length;
+  const split = bodies > 1 && bodies <= MAX_PAINTABLE_BODIES;
+  let count = 0;
 
   for (const mesh of result.meshes) {
+    const body = split && mesh.index.array.length > 0 ? ++count : undefined;
     const pos = mesh.attributes.position.array;
     const nrm = mesh.attributes.normal?.array;
     const idx = mesh.index.array;
@@ -100,10 +113,10 @@ export function groupByColor(result: OcctResult, fallback: Rgb = DEFAULT_COLOR, 
     for (const face of faces) {
       const reported = face.color ?? mesh.color;
       const color = painted ?? (reported ? fromOcct(reported) : fallback);
-      const key = colorKey(color);
+      const key = groupKey({ color, body });
       let b = builders.get(key);
       if (!b) {
-        b = { color, positions: [], normals: [], indices: [] };
+        b = { color, body, positions: [], normals: [], indices: [] };
         builders.set(key, b);
       }
       let remap = remaps.get(key);
@@ -131,6 +144,7 @@ export function groupByColor(result: OcctResult, fallback: Rgb = DEFAULT_COLOR, 
     .filter((b) => b.indices.length > 0)
     .map((b) => ({
       color: b.color,
+      ...(b.body === undefined ? {} : { body: b.body }),
       positions: new Float32Array(b.positions),
       normals: new Float32Array(b.normals),
       indices: new Uint32Array(b.indices),
@@ -139,14 +153,14 @@ export function groupByColor(result: OcctResult, fallback: Rgb = DEFAULT_COLOR, 
 
 const srgbToLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 
-/** A glTF document with one mesh and one primitive + material per colour. */
+/** A glTF document with one mesh and one primitive + material per colour group. */
 export function buildDocument(groups: ColorGroup[], name: string): Document {
   const doc = new Document().setLogger(new Logger(Logger.Verbosity.WARN));
   doc.getRoot().getAsset().extras = { units: "mm" };
   const buffer = doc.createBuffer();
   const mesh = doc.createMesh(name);
   for (const g of groups) {
-    const key = colorKey(g.color);
+    const key = groupKey(g);
     const material = doc
       .createMaterial(key)
       .setBaseColorFactor([srgbToLinear(g.color[0]), srgbToLinear(g.color[1]), srgbToLinear(g.color[2]), 1])
@@ -259,7 +273,7 @@ export async function encodeMesh(groups: ColorGroup[], name: string): Promise<Co
     lod: lod.glb,
     triangles: full.triangles,
     lodTriangles: lod.triangles,
-    colors: groups.map((g) => colorKey(g.color)),
+    colors: [...new Set(groups.map((g) => colorKey(g.color)))],
     boundsMin: min,
     boundsMax: max,
   };

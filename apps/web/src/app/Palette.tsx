@@ -150,7 +150,10 @@ const Tile = memo(function Tile({ part, touch, onPick, use }: { part: LibraryPar
           {use.qty === null ? `×${use.used}` : `${use.used}/${use.qty}`}
         </span>
       )}
-      <span className="tile-code">{part.productCode ?? part.id}</span>
+      <span className="tile-code">
+        {part.productCode ?? part.id}
+        {!part.productCode && <span className="tile-unsold" title="The store does not sell this one">not sold</span>}
+      </span>
       <span className="tile-name">{part.name}</span>
     </button>
   );

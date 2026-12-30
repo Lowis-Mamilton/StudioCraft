@@ -33,11 +33,6 @@
       "#dfd6c8"
     ]
   },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
-  },
   "connectors": [
     {
       "id": "c1",
@@ -278,8 +273,17 @@
       "radius": 1.6000000000000016
     }
   ],
+  "edits": {
+    "name": "MJ5 Receiver with holder",
+    "category": "JOY STICK"
+  },
   "review": {
     "status": "auto",
     "note": "Ten Ø3.2 holes in a 4 mm row are recognized as M3 holes; check whether they are for screws."
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

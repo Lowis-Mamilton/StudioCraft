@@ -26,7 +26,7 @@
     "glb": "MRC-MG15-180.glb",
     "lod": "MRC-MG15-180.lod.glb",
     "triangles": 4700,
-    "lodTriangles": 2973,
+    "lodTriangles": 3485,
     "colors": [
       "#fff2e8",
       "#1a1a1a",
@@ -36,7 +36,7 @@
   "recognizer": "0.1.0",
   "pipeline": {
     "core": "9d9c46000af5f5c1",
-    "mesh": 2
+    "mesh": 3
   },
   "connectors": [
     {

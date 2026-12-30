@@ -1,10 +1,12 @@
-// Loads part GLBs into plain float geometries, one per STEP colour, with the
+// Loads part GLBs into plain float geometries, one per colour (the STEP's, or
+// what the parts admin painted over it, ADR 0015), with the
 // node transforms baked in and a BVH for fast picking.
 
 import { MeshoptDecoder } from "meshoptimizer";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
+import { paintOf } from "../parts/partFile";
 import { partsBase } from "./library";
 
 // BVH-accelerated raycasting for every Mesh, including InstancedMesh's per-instance tests.
@@ -21,7 +23,7 @@ declare module "three" {
 
 export interface PartPrimitive {
   geometry: THREE.BufferGeometry;
-  /** STEP colour (linear). */
+  /** Colour (linear). */
   color: THREE.Color;
 }
 
@@ -44,7 +46,7 @@ function toFloat(attr: THREE.BufferAttribute | THREE.InterleavedBufferAttribute,
   return new THREE.BufferAttribute(out, size);
 }
 
-export function parsePartGlb(data: ArrayBuffer): Promise<PartMesh> {
+export function parsePartGlb(data: ArrayBuffer, paint?: Record<string, string>): Promise<PartMesh> {
   return new Promise((resolve, reject) => {
     loader.parse(
       data,
@@ -63,8 +65,10 @@ export function parsePartGlb(data: ArrayBuffer): Promise<PartMesh> {
           if (src.index) g.setIndex(src.index.clone());
           g.applyMatrix4(mesh.matrixWorld);
           if (!g.getAttribute("normal")) g.computeVertexNormals();
-          const key = material.color.getHexString();
-          if (!byColor.has(key)) byColor.set(key, { color: material.color.clone(), geometries: [] });
+          const painted = paintOf(material.name, paint);
+          const color = painted ? new THREE.Color(painted) : material.color.clone();
+          const key = color.getHexString();
+          if (!byColor.has(key)) byColor.set(key, { color, geometries: [] });
           byColor.get(key)!.geometries.push(g);
         });
         const primitives: PartPrimitive[] = [];
@@ -114,8 +118,8 @@ function mergeGeometries(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
   return out;
 }
 
-/** The mesh of a part file name (`<id>.glb` or `<id>.lod.glb`), loaded once. */
-export function loadPartMesh(file: string): Promise<PartMesh> {
+/** The mesh of a part file name (`<id>.glb` or `<id>.lod.glb`) in its colours, loaded once. */
+export function loadPartMesh(file: string, paint?: Record<string, string>): Promise<PartMesh> {
   let p = cache.get(file);
   if (!p) {
     p = fetch(`${partsBase()}${encodeURIComponent(file)}`)
@@ -123,7 +127,7 @@ export function loadPartMesh(file: string): Promise<PartMesh> {
         if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
         return r.arrayBuffer();
       })
-      .then(parsePartGlb);
+      .then((data) => parsePartGlb(data, paint));
     p.catch(() => cache.delete(file));
     cache.set(file, p);
   }

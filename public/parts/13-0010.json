@@ -26,15 +26,10 @@
     "glb": "13-0010.glb",
     "lod": "13-0010.lod.glb",
     "triangles": 6440,
-    "lodTriangles": 2622,
+    "lodTriangles": 3422,
     "colors": [
       "#cad1ee"
     ]
-  },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
   },
   "connectors": [
     {
@@ -72,10 +67,21 @@
       "radius": 2.100000000000001
     }
   ],
+  "edits": {
+    "paint": {
+      "#cad1ee": "#f4f5f5",
+      "#cad1ee/2": "#c6c1bc"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude",
     "note": "Two M4 holes cut open by the plate edge (about 240° of the circle)."
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

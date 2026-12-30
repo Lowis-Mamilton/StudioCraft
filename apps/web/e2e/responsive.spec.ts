@@ -111,6 +111,9 @@ for (const [name, width, height] of SIZES) {
     await menu("Instructions");
     await expect(page.getByTestId("step-count")).toHaveText(/Step 1/);
     await check("instructions");
+    await page.getByRole("button", { name: "Pages", exact: true }).tap();
+    await expect(page.getByTestId("page-count")).toBeVisible();
+    await check("instruction-pages");
     await page.getByRole("button", { name: "Back to building" }).tap();
     // Only the dialog's layout matters here: without float textures it does not
     // start path tracing, which would keep machines without a GPU busy.

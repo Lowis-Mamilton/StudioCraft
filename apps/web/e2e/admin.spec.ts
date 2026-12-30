@@ -29,6 +29,7 @@ async function fakeFolders(page: Page) {
       await write(catalog, "products.json", JSON.stringify(products));
       const cad = await catalog.getDirectoryHandle("cad", { create: true });
       for (const [name, b64] of Object.entries(steps)) await write(cad, name, Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+      await write(await catalog.getDirectoryHandle("img", { create: true }), "02-0007.png", "a picture");
       const project = await root.getDirectoryHandle("project", { create: true });
       await write(project, "Cargo.toml", "[workspace]\n");
       await project.getDirectoryHandle("public", { create: true });
@@ -79,7 +80,7 @@ test("converts STEP files and saves a connector review", async ({ page }, info) 
   ]);
   const converted = await readPart(page, "02-0007.json");
   expect(converted.source).toMatchObject({ file: "02-0007.step", bytes: Buffer.from(fixture("02-0007.step"), "base64").byteLength });
-  expect(converted.pipeline.mesh).toBe(2);
+  expect(converted.pipeline.mesh).toBe(3);
   expect(await readPart(page, "02-0007.glb")).toBeGreaterThan(1000);
   expect(await readPart(page, "02-0007.lod.glb")).toBeGreaterThan(500);
 
@@ -104,6 +105,16 @@ test("converts STEP files and saves a connector review", async ({ page }, info) 
   expect(part.connectors).toHaveLength(6);
   expect(part.connectors[0]).toMatchObject({ id: "c1", kind: "hole_m3", origin: "manual" });
   expect((await readPart(page, "index.json")).parts[0]).toMatchObject({ id: "02-0007", status: "reviewed", connectors: 6 });
+
+  // Paint: the new colour is kept with the part and in the index, and the review stands.
+  await expect(page.getByText("Store photo")).toBeVisible();
+  const color = page.getByLabel(/^Colour of/).first();
+  const step = await color.inputValue();
+  await color.fill("#1c5fae");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  const painted = { paint: { [step]: "#1c5fae" } };
+  await expect.poll(async () => (await readPart(page, "index.json")).parts[0].paint).toEqual(painted.paint);
+  expect(await readPart(page, "02-0007.json")).toMatchObject({ edits: painted, review: { status: "reviewed" } });
 
   // A reload reconnects both remembered folders and shows the saved review.
   await page.reload();

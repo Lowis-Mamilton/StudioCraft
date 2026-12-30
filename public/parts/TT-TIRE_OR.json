@@ -26,7 +26,7 @@
     "glb": "TT-TIRE_OR.glb",
     "lod": "TT-TIRE_OR.lod.glb",
     "triangles": 23024,
-    "lodTriangles": 8782,
+    "lodTriangles": 10178,
     "colors": [
       "#1a1a1a"
     ]
@@ -34,7 +34,7 @@
   "recognizer": "0.1.0",
   "pipeline": {
     "core": "9d9c46000af5f5c1",
-    "mesh": 2
+    "mesh": 3
   },
   "connectors": [
     {

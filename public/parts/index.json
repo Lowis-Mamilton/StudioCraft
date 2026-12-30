@@ -183,6 +183,9 @@
           24.59805679321289,
           392
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -206,6 +209,9 @@
           24.59805679321289,
           392
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -229,6 +235,9 @@
           24.59805679321289,
           392
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -252,6 +261,9 @@
           24.59805679321289,
           392
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -275,6 +287,9 @@
           24.59805679321289,
           392
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -298,6 +313,9 @@
           24.59805679321289,
           392
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -321,6 +339,9 @@
           1.600000023841858,
           4.849999904632568
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -344,6 +365,9 @@
           1.600000023841858,
           4.849999904632568
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -390,6 +414,9 @@
           1.600000023841858,
           4.849999904632568
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -413,6 +440,9 @@
           1.600000023841858,
           4.849999904632568
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -487,7 +517,7 @@
     {
       "id": "03-0004",
       "productCode": null,
-      "name": "03-0004",
+      "name": "Beam Joiner 2-Way (old no. 03-0004)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 15,
@@ -505,12 +535,13 @@
           1.734723475976807e-15,
           -1.598987102508545
         ]
-      }
+      },
+      "category": "BEAM JOINER"
     },
     {
       "id": "03-0005",
       "productCode": null,
-      "name": "03-0005",
+      "name": "Beam Joiner 3-Way (old no. 03-0005)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 21,
@@ -528,12 +559,13 @@
           1.5801468452455937e-15,
           -1.598987102508545
         ]
-      }
+      },
+      "category": "BEAM JOINER"
     },
     {
       "id": "03-0031",
       "productCode": null,
-      "name": "03-0031",
+      "name": "Beam Joiner XL (old no. 03-0031)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 54,
@@ -551,12 +583,13 @@
           37.97389602661133,
           72
         ]
-      }
+      },
+      "category": "BEAM JOINER"
     },
     {
       "id": "03-0032",
       "productCode": null,
-      "name": "03-0032",
+      "name": "Beam Joiner XL 2-Way (old no. 03-0032)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 99,
@@ -574,12 +607,13 @@
           8.673617379884035e-16,
           28.024892807006836
         ]
-      }
+      },
+      "category": "BEAM JOINER"
     },
     {
       "id": "03-0033",
       "productCode": null,
-      "name": "03-0033",
+      "name": "Beam Joiner XL 3-Way (old no. 03-0033)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 135,
@@ -597,7 +631,8 @@
           8.673617379884035e-16,
           28.024892807006836
         ]
-      }
+      },
+      "category": "BEAM JOINER"
     },
     {
       "id": "03-0301",
@@ -804,6 +839,9 @@
           1.600000023841858,
           0
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -850,6 +888,9 @@
           1.600000023841858,
           0
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -1085,7 +1126,7 @@
     {
       "id": "06-0302",
       "productCode": null,
-      "name": "06-0302",
+      "name": "C Shaped Beam 06-0302",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 161,
@@ -1103,12 +1144,13 @@
           15.020004272460938,
           216
         ]
-      }
+      },
+      "category": "C SHAPED BEAM"
     },
     {
       "id": "06-0304",
       "productCode": null,
-      "name": "06-0304",
+      "name": "C Shaped Beam 06-0304",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 233,
@@ -1126,12 +1168,13 @@
           15.020004272460938,
           312
         ]
-      }
+      },
+      "category": "C SHAPED BEAM"
     },
     {
       "id": "06-0309",
       "productCode": null,
-      "name": "06-0309",
+      "name": "C Shaped Beam 06-0309",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 305,
@@ -1149,7 +1192,8 @@
           15.020004272460938,
           408
         ]
-      }
+      },
+      "category": "C SHAPED BEAM"
     },
     {
       "id": "06-0339",
@@ -1241,6 +1285,9 @@
           48,
           24
         ]
+      },
+      "paint": {
+        "#cad1ee": "#4a4e53"
       }
     },
     {
@@ -1264,6 +1311,9 @@
           48,
           24
         ]
+      },
+      "paint": {
+        "#cad1ee": "#4a4e53"
       }
     },
     {
@@ -1287,6 +1337,9 @@
           48,
           24
         ]
+      },
+      "paint": {
+        "#cad1ee": "#4a4e53"
       }
     },
     {
@@ -1448,6 +1501,9 @@
           29,
           14
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -1471,6 +1527,9 @@
           29,
           14
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -1494,6 +1553,9 @@
           22,
           8
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -1517,6 +1579,9 @@
           22,
           12
         ]
+      },
+      "paint": {
+        "#fff2e8": "#a59e96"
       }
     },
     {
@@ -1563,6 +1628,9 @@
           1.3791051634015616e-13,
           2.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -1586,12 +1654,15 @@
           1.3791051634015616e-13,
           2.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
       "id": "08-0002",
       "productCode": null,
-      "name": "08-0002",
+      "name": "Shaft Coupling (old no. 08-0002)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 3,
@@ -1609,12 +1680,16 @@
           5.999912738800049,
           16
         ]
+      },
+      "category": "JOINER & COLLAR",
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
       "id": "08-0003",
       "productCode": null,
-      "name": "08-0003",
+      "name": "Shaft Collar (old no. 08-0003)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 2,
@@ -1632,12 +1707,16 @@
           5.999973773956299,
           7.650000095367432
         ]
+      },
+      "category": "JOINER & COLLAR",
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
       "id": "08-0005",
       "productCode": null,
-      "name": "08-0005",
+      "name": "Flange Hub (old no. 08-0005)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 6,
@@ -1655,6 +1734,10 @@
           8.800000190734863,
           16
         ]
+      },
+      "category": "HUB",
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -1678,6 +1761,9 @@
           2.4000000953674316,
           16
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -1701,6 +1787,9 @@
           8.800000190734863,
           10.5
         ]
+      },
+      "paint": {
+        "#9c9c9c": "#c4c7ca"
       }
     },
     {
@@ -1724,12 +1813,15 @@
           8.800000190734863,
           10.5
         ]
+      },
+      "paint": {
+        "#9c9c9c": "#c4c7ca"
       }
     },
     {
       "id": "08-0010",
       "productCode": null,
-      "name": "08-0010",
+      "name": "Shaft Coupling (old no. 08-0010)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 4,
@@ -1747,6 +1839,10 @@
           5.999912738800049,
           16
         ]
+      },
+      "category": "JOINER & COLLAR",
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -1770,6 +1866,9 @@
           8.800000190734863,
           16
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -1793,6 +1892,9 @@
           2.4000000953674316,
           16
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -1816,6 +1918,9 @@
           15,
           3.5
         ]
+      },
+      "paint": {
+        "#a58400": "#c9a24a"
       }
     },
     {
@@ -1839,6 +1944,9 @@
           30,
           5.099999904632568
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c9a24a"
       }
     },
     {
@@ -1862,6 +1970,9 @@
           15,
           5.099999904632568
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c9a24a"
       }
     },
     {
@@ -1885,12 +1996,15 @@
           5.999973773956299,
           7.650000095367432
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
       "id": "08-0019-screw",
       "productCode": null,
-      "name": "08-0019(screw)",
+      "name": "Set Screw for 08-0019",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -1908,7 +2022,8 @@
           5,
           2.75
         ]
-      }
+      },
+      "category": "SCREW"
     },
     {
       "id": "08-0020",
@@ -1931,6 +2046,9 @@
           6,
           16
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -1954,6 +2072,9 @@
           5.999903202056885,
           16
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -1977,6 +2098,9 @@
           8.800000190734863,
           16
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -2000,6 +2124,9 @@
           30,
           3.5
         ]
+      },
+      "paint": {
+        "#a58400": "#c9a24a"
       }
     },
     {
@@ -2023,6 +2150,9 @@
           5.99983549118042,
           7.650000095367432
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -2046,6 +2176,9 @@
           5.999903202056885,
           16
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -2092,6 +2225,9 @@
           5.999903202056885,
           16
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -2115,6 +2251,9 @@
           5,
           7.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2138,6 +2277,9 @@
           32,
           -7.16588020492566e-16
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -2161,6 +2303,9 @@
           16,
           -6.723068850155649e-16
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -2184,6 +2329,9 @@
           8,
           1.2336833282917438e-14
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -2212,7 +2360,7 @@
     {
       "id": "10-0036",
       "productCode": null,
-      "name": "10-0036",
+      "name": "D Shaft - 36mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -2230,7 +2378,8 @@
           1.5,
           36
         ]
-      }
+      },
+      "category": "D SHAFT"
     },
     {
       "id": "10-0052",
@@ -2258,7 +2407,7 @@
     {
       "id": "10-0068",
       "productCode": null,
-      "name": "10-0068",
+      "name": "D Shaft - 68mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -2276,7 +2425,8 @@
           1.5,
           68
         ]
-      }
+      },
+      "category": "D SHAFT"
     },
     {
       "id": "10-0080",
@@ -2327,7 +2477,7 @@
     {
       "id": "10-0152",
       "productCode": null,
-      "name": "10-0152",
+      "name": "D Shaft - 152mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -2345,7 +2495,8 @@
           1.5,
           152
         ]
-      }
+      },
+      "category": "D SHAFT"
     },
     {
       "id": "10-0160",
@@ -2368,6 +2519,9 @@
           1.5,
           164
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2437,6 +2591,9 @@
           30,
           3
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2460,6 +2617,9 @@
           50,
           3
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2483,6 +2643,9 @@
           80,
           3
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2506,6 +2669,9 @@
           160,
           3
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2529,6 +2695,9 @@
           300,
           3
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2552,6 +2721,9 @@
           5.550000190734863,
           2.702719211578369
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2598,6 +2770,9 @@
           8.5,
           1.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#2b2d30"
       }
     },
     {
@@ -2621,6 +2796,9 @@
           4,
           2
         ]
+      },
+      "paint": {
+        "#cad1ee": "#2b2d30"
       }
     },
     {
@@ -2644,6 +2822,9 @@
           2.75,
           -4
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2759,6 +2940,9 @@
           2.200000047683716,
           3.799999952316284
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2782,6 +2966,9 @@
           2.200000047683716,
           3.799999952316284
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2920,6 +3107,9 @@
           3.4964756965637207,
           -1
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -2943,12 +3133,15 @@
           870.2328491210938,
           1277.0565185546875
         ]
+      },
+      "paint": {
+        "#e4e4e4": "#2b2d30"
       }
     },
     {
       "id": "11-6001",
       "productCode": null,
-      "name": "11-6001",
+      "name": "Quick Connector 11-6001 (old no.)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -2966,12 +3159,13 @@
           4,
           6.800000190734863
         ]
-      }
+      },
+      "category": "NUT"
     },
     {
       "id": "11-6002",
       "productCode": null,
-      "name": "11-6002",
+      "name": "Quick Connector 11-6002 (old no.)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -2989,12 +3183,13 @@
           4,
           9
         ]
-      }
+      },
+      "category": "NUT"
     },
     {
       "id": "11-6003",
       "productCode": null,
-      "name": "11-6003",
+      "name": "Quick Connector 11-6003 (old no.)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -3012,7 +3207,8 @@
           4,
           14
         ]
-      }
+      },
+      "category": "NUT"
     },
     {
       "id": "11-6050",
@@ -3127,6 +3323,9 @@
           4,
           14
         ]
+      },
+      "paint": {
+        "#4c4c4c": "#2027a8"
       }
     },
     {
@@ -3150,6 +3349,9 @@
           4,
           14.800000190734863
         ]
+      },
+      "paint": {
+        "#0000ff": "#2027a8"
       }
     },
     {
@@ -3173,6 +3375,9 @@
           1.7624424695968628,
           18.116697311401367
         ]
+      },
+      "paint": {
+        "#e4e4e4": "#2b2d30"
       }
     },
     {
@@ -3196,12 +3401,15 @@
           5.199999809265137,
           16
         ]
+      },
+      "paint": {
+        "#cad1ee": "#1d4d96"
       }
     },
     {
       "id": "12-0001-Tooth-Belt",
       "productCode": null,
-      "name": "12-0001(Tooth Belt)",
+      "name": "Linear Slide Rack (old file, dark blue)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 14,
@@ -3219,6 +3427,10 @@
           5.199999809265137,
           16
         ]
+      },
+      "category": "LINEAR SLIDE",
+      "paint": {
+        "#001444": "#1d4d96"
       }
     },
     {
@@ -3242,12 +3454,15 @@
           24,
           11.100000381469727
         ]
+      },
+      "paint": {
+        "#cad1ee": "#1d4d96"
       }
     },
     {
       "id": "12-0002-Slide-Rail",
       "productCode": null,
-      "name": "12-0002(Slide Rail)",
+      "name": "Linear Slide Rail (old file, dark blue)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 3,
@@ -3265,6 +3480,10 @@
           24,
           11.100000381469727
         ]
+      },
+      "category": "LINEAR SLIDE",
+      "paint": {
+        "#001444": "#1d4d96"
       }
     },
     {
@@ -3311,6 +3530,9 @@
           20.899761199951172,
           15.300000190734863
         ]
+      },
+      "paint": {
+        "#7e7e7e": "#006eaa"
       }
     },
     {
@@ -3357,6 +3579,10 @@
           48,
           48
         ]
+      },
+      "paint": {
+        "#122661": "#1c5fae",
+        "#cad1ee": "#8a9096"
       }
     },
     {
@@ -3380,6 +3606,9 @@
           3.200000047683716,
           23.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#1c5fae"
       }
     },
     {
@@ -3403,6 +3632,9 @@
           23.98082733154297,
           23.98082733154297
         ]
+      },
+      "paint": {
+        "#cad1ee": "#1c5fae"
       }
     },
     {
@@ -3426,6 +3658,9 @@
           8,
           6
         ]
+      },
+      "paint": {
+        "#000080": "#1c5fae"
       }
     },
     {
@@ -3449,6 +3684,9 @@
           4,
           6
         ]
+      },
+      "paint": {
+        "#000080": "#1c5fae"
       }
     },
     {
@@ -3472,6 +3710,10 @@
           52.71430206298828,
           90.73082733154297
         ]
+      },
+      "paint": {
+        "#cad1ee": "#2b2d30",
+        "#cad1ee/1": "#1c5fae"
       }
     },
     {
@@ -3495,6 +3737,9 @@
           46.484195709228516,
           46.5
         ]
+      },
+      "paint": {
+        "#234bbf": "#1c5fae"
       }
     },
     {
@@ -3518,6 +3763,10 @@
           48.397247314453125,
           92.60082244873047
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc",
+        "#cad1ee/2": "#1c5fae"
       }
     },
     {
@@ -3541,6 +3790,10 @@
           882.1651000976562,
           1288.0216064453125
         ]
+      },
+      "paint": {
+        "#cad1ee": "#f4f5f5",
+        "#cad1ee/2": "#c6c1bc"
       }
     },
     {
@@ -3564,6 +3817,9 @@
           15.5,
           5.800000190734863
         ]
+      },
+      "paint": {
+        "#cad1ee": "#1c5fae"
       }
     },
     {
@@ -3587,6 +3843,9 @@
           53.0610466003418,
           107.94898986816406
         ]
+      },
+      "paint": {
+        "#ffffff": "#2b2d30"
       }
     },
     {
@@ -3610,6 +3869,9 @@
           57.3116455078125,
           107.94792175292969
         ]
+      },
+      "paint": {
+        "#cad1ee": "#2b2d30"
       }
     },
     {
@@ -3679,6 +3941,9 @@
           28.970592498779297,
           28.970592498779297
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -3702,12 +3967,15 @@
           52.98487091064453,
           52.98487091064453
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
       "id": "14-000",
       "productCode": null,
-      "name": "14-000",
+      "name": "MATRIX Controller (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 11,
@@ -3725,7 +3993,8 @@
           29,
           9.75
         ]
-      }
+      },
+      "category": "MOTOR CONTROLLER"
     },
     {
       "id": "14-0001",
@@ -3748,6 +4017,9 @@
           25.5,
           15.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -3840,6 +4112,14 @@
           54.609745025634766,
           97.770751953125
         ]
+      },
+      "paint": {
+        "#cad1ee": "#2b2d30",
+        "#cad1ee/1": "#1c5fae",
+        "#cad1ee/9": "#1c5fae",
+        "#cad1ee/8": "#c6c1bc",
+        "#cad1ee/16": "#c6c1bc",
+        "#cad1ee/17": "#c6c1bc"
       }
     },
     {
@@ -3863,6 +4143,14 @@
           54.609745025634766,
           97.76811218261719
         ]
+      },
+      "paint": {
+        "#cad1ee": "#2b2d30",
+        "#cad1ee/1": "#1c5fae",
+        "#cad1ee/8": "#1c5fae",
+        "#cad1ee/15": "#c6c1bc",
+        "#cad1ee/16": "#c6c1bc",
+        "#cad1ee/17": "#c6c1bc"
       }
     },
     {
@@ -3886,6 +4174,9 @@
           1.600000023841858,
           4
         ]
+      },
+      "paint": {
+        "#aab2c4": "#e5eaed"
       }
     },
     {
@@ -3909,6 +4200,9 @@
           8,
           0
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -3932,6 +4226,9 @@
           138,
           2
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
@@ -3978,6 +4275,10 @@
           3.5,
           39.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc",
+        "#cad1ee/1": "#1d4d96"
       }
     },
     {
@@ -4001,6 +4302,10 @@
           3.5,
           39.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc",
+        "#cad1ee/2": "#1d4d96"
       }
     },
     {
@@ -4024,6 +4329,10 @@
           3.5,
           46.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc",
+        "#cad1ee/2": "#1d4d96"
       }
     },
     {
@@ -4047,6 +4356,10 @@
           3.5,
           76.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc",
+        "#cad1ee/2": "#1d4d96"
       }
     },
     {
@@ -4069,12 +4382,15 @@
           19.22451400756836,
           19.221485137939453
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "25-1X480-1",
       "productCode": null,
-      "name": "25-1X480-1",
+      "name": "#25 Chain - outer link",
       "status": "auto",
       "connectors": 0,
       "triangles": 1592,
@@ -4091,12 +4407,13 @@
           3.9000000953674316,
           2.950000047683716
         ]
-      }
+      },
+      "category": "CHAIN KIT"
     },
     {
       "id": "25-1X480-2",
       "productCode": null,
-      "name": "25-1X480-2",
+      "name": "#25 Chain - inner link",
       "status": "auto",
       "connectors": 0,
       "triangles": 2240,
@@ -4113,7 +4430,8 @@
           3.9000000953674316,
           2.5250000953674316
         ]
-      }
+      },
+      "category": "CHAIN KIT"
     },
     {
       "id": "2GT-172-6",
@@ -4158,6 +4476,9 @@
           8,
           8
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -4181,6 +4502,9 @@
           13.923178672790527,
           13.923178672790527
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -4231,7 +4555,7 @@
     {
       "id": "31-0013",
       "productCode": null,
-      "name": "31-0013",
+      "name": "L Shaped Beam XL - 13 Hole (old no. 31-0013)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 78,
@@ -4249,12 +4573,13 @@
           24.59805679321289,
           392
         ]
-      }
+      },
+      "category": "L SHAPED BEAM"
     },
     {
       "id": "31-0017",
       "productCode": null,
-      "name": "31-0017",
+      "name": "L Shaped Beam XL - 17 Hole (old no. 31-0017)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 102,
@@ -4272,12 +4597,13 @@
           24.59805679321289,
           392
         ]
-      }
+      },
+      "category": "L SHAPED BEAM"
     },
     {
       "id": "31-0021",
       "productCode": null,
-      "name": "31-0021",
+      "name": "L Shaped Beam XL - 21 Hole (old no. 31-0021)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 126,
@@ -4295,12 +4621,13 @@
           24.59805679321289,
           392
         ]
-      }
+      },
+      "category": "L SHAPED BEAM"
     },
     {
       "id": "31-0029",
       "productCode": null,
-      "name": "31-0029",
+      "name": "L Shaped Beam XL - 29 Hole (old no. 31-0029)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 174,
@@ -4318,12 +4645,13 @@
           24.59805679321289,
           392
         ]
-      }
+      },
+      "category": "L SHAPED BEAM"
     },
     {
       "id": "31-0037",
       "productCode": null,
-      "name": "31-0037",
+      "name": "L Shaped Beam XL - 37 Hole (old no. 31-0037)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 222,
@@ -4341,12 +4669,13 @@
           24.59805679321289,
           392
         ]
-      }
+      },
+      "category": "L SHAPED BEAM"
     },
     {
       "id": "31-0049",
       "productCode": null,
-      "name": "31-0049",
+      "name": "L Shaped Beam XL - 49 Hole (old no. 31-0049)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 294,
@@ -4364,12 +4693,13 @@
           24.59805679321289,
           392
         ]
-      }
+      },
+      "category": "L SHAPED BEAM"
     },
     {
       "id": "4mm-hub",
       "productCode": null,
-      "name": "4mm hub",
+      "name": "4mm Flange Hub",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 5,
@@ -4387,6 +4717,10 @@
           15.488625526428223,
           15.5
         ]
+      },
+      "category": "HUB",
+      "paint": {
+        "#cad1ee": "#e5eaed"
       }
     },
     {
@@ -4410,6 +4744,9 @@
           3,
           17.926401138305664
         ]
+      },
+      "paint": {
+        "#fff2e8": "#2b2d30"
       }
     },
     {
@@ -4433,6 +4770,9 @@
           3,
           26.061513900756836
         ]
+      },
+      "paint": {
+        "#fff2e8": "#2b2d30"
       }
     },
     {
@@ -4456,6 +4796,9 @@
           3,
           34.17169189453125
         ]
+      },
+      "paint": {
+        "#fff2e8": "#2b2d30"
       }
     },
     {
@@ -4484,7 +4827,7 @@
     {
       "id": "Fastener1",
       "productCode": null,
-      "name": "Fastener1",
+      "name": "Quick Connector Pin, 5mm black",
       "status": "auto",
       "connectors": 0,
       "triangles": 4612,
@@ -4501,12 +4844,13 @@
           2,
           4
         ]
-      }
+      },
+      "category": "NUT"
     },
     {
       "id": "Fastener2",
       "productCode": null,
-      "name": "Fastener2",
+      "name": "Quick Connector Sleeve, 5mm black",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4524,12 +4868,13 @@
           1,
           2.75
         ]
-      }
+      },
+      "category": "NUT"
     },
     {
       "id": "Fastener3",
       "productCode": null,
-      "name": "Fastener3",
+      "name": "Quick Connector Pin, 7mm white",
       "status": "auto",
       "connectors": 0,
       "triangles": 4456,
@@ -4546,12 +4891,13 @@
           2,
           4
         ]
-      }
+      },
+      "category": "NUT"
     },
     {
       "id": "Fastener4",
       "productCode": null,
-      "name": "Fastener4",
+      "name": "Quick Connector Sleeve, 7mm white",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4569,12 +4915,13 @@
           3.299999952316284,
           2.75
         ]
-      }
+      },
+      "category": "NUT"
     },
     {
       "id": "Fastener5",
       "productCode": null,
-      "name": "Fastener5",
+      "name": "Quick Connector Pin, 12mm",
       "status": "auto",
       "connectors": 0,
       "triangles": 3650,
@@ -4591,12 +4938,13 @@
           2,
           4
         ]
-      }
+      },
+      "category": "NUT"
     },
     {
       "id": "Fastener6",
       "productCode": null,
-      "name": "Fastener6",
+      "name": "Quick Connector Sleeve, 12mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4614,12 +4962,13 @@
           8.300000190734863,
           2.75
         ]
-      }
+      },
+      "category": "NUT"
     },
     {
       "id": "HC-SR04",
-      "productCode": null,
-      "name": "HC-SR04",
+      "productCode": "28015",
+      "name": "PING Ultrasonic Distance Sensor",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 4,
@@ -4660,12 +5009,15 @@
           22,
           21
         ]
+      },
+      "paint": {
+        "#cad1ee": "#2b2d30"
       }
     },
     {
       "id": "IR-Sensor-FC51",
       "productCode": null,
-      "name": "IR Sensor (FC51)",
+      "name": "IR Sensor FC-51",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4683,12 +5035,16 @@
           26.288999557495117,
           5.5879998207092285
         ]
+      },
+      "category": "SENSOR",
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "KNR_DC15V_165rpm",
       "productCode": null,
-      "name": "KNR_DC15V_165rpm",
+      "name": "DC Gear Motor 15V 165 rpm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 5,
@@ -4706,12 +5062,16 @@
           16.5,
           116
         ]
+      },
+      "category": "MOTOR",
+      "paint": {
+        "#aab2c3": "#c6c1bc"
       }
     },
     {
       "id": "KNR_DC15V_425rpm",
       "productCode": null,
-      "name": "KNR_DC15V_425rpm",
+      "name": "DC Gear Motor 15V 425 rpm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 5,
@@ -4729,12 +5089,16 @@
           16.5,
           102
         ]
+      },
+      "category": "MOTOR",
+      "paint": {
+        "#aab2c3": "#c6c1bc"
       }
     },
     {
       "id": "Lego-Washer",
       "productCode": null,
-      "name": "Lego Washer",
+      "name": "Washer for brick-compatible holes",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4752,12 +5116,13 @@
           7,
           5
         ]
-      }
+      },
+      "category": "WASHER & SPACER"
     },
     {
       "id": "m2-9screw",
       "productCode": null,
-      "name": "m2-9screw",
+      "name": "M2 Screw - 9mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4775,12 +5140,16 @@
           9,
           1.75
         ]
+      },
+      "category": "SCREW",
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "m2-nut",
-      "productCode": null,
-      "name": "m2 nut",
+      "productCode": "11-2501",
+      "name": "Nut M2 (Nickel-plated) - Compatible with : SCREWM2X10",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4798,12 +5167,15 @@
           16.282291412353516,
           1.600000023841858
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "m2.5-7.5screw",
       "productCode": null,
-      "name": "m2.5-7.5screw",
+      "name": "M2.5 Screw - 7.5mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4821,12 +5193,16 @@
           7.5,
           2
         ]
+      },
+      "category": "SCREW",
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "m3-10screw",
-      "productCode": null,
-      "name": "m3-10screw",
+      "productCode": "SCREWM3X10",
+      "name": "Screw M3*10 (Nickel-plated) for Line Tracking Sensor",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4844,12 +5220,15 @@
           11,
           2.5
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "m3-30screw",
       "productCode": null,
-      "name": "m3-30screw",
+      "name": "M3 Screw - 30mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4867,12 +5246,16 @@
           31,
           2.5
         ]
+      },
+      "category": "SCREW",
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "M3-4.5mm-Set-Screw",
       "productCode": null,
-      "name": "M3 4.5mm Set Screw",
+      "name": "M3 Set Screw - 4.5mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4890,12 +5273,13 @@
           8.5,
           1.5
         ]
-      }
+      },
+      "category": "SCREW"
     },
     {
       "id": "m3-6Screw",
       "productCode": null,
-      "name": "m3-6Screw",
+      "name": "M3 Screw - 6mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4913,12 +5297,13 @@
           11.01969051361084,
           2.5
         ]
-      }
+      },
+      "category": "SCREW"
     },
     {
       "id": "m3-7.5screw",
       "productCode": null,
-      "name": "m3-7.5screw",
+      "name": "M3 Screw - 7.5mm",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4936,12 +5321,16 @@
           8.5,
           2.5
         ]
+      },
+      "category": "SCREW",
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "m3-nut",
-      "productCode": null,
-      "name": "m3 nut",
+      "productCode": "11-3501",
+      "name": "Nut M3 (Nickel-plated) - Compatible with SCREWM3X2.3",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4964,7 +5353,7 @@
     {
       "id": "M4-flat-point-set-Screw",
       "productCode": null,
-      "name": "M4 flat point set Screw",
+      "name": "M4 Set Screw, flat point",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -4982,12 +5371,13 @@
           2,
           1.9995019435882568
         ]
-      }
+      },
+      "category": "SCREW"
     },
     {
       "id": "MA000",
-      "productCode": null,
-      "name": "MA000",
+      "productCode": "MA-000 V1",
+      "name": "MATRIX R4 Controller Set",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 19,
@@ -5010,7 +5400,7 @@
     {
       "id": "Matrix-IR-Sensor",
       "productCode": null,
-      "name": "Matrix IR Sensor",
+      "name": "MATRIX IR Sensor",
       "status": "auto",
       "connectors": 2,
       "triangles": 3824,
@@ -5027,12 +5417,13 @@
           16.636720657348633,
           12
         ]
-      }
+      },
+      "category": "SENSOR"
     },
     {
       "id": "ME12DC-0001",
-      "productCode": null,
-      "name": "ME12DC-0001",
+      "productCode": "ME12DC-0001-BK",
+      "name": "MATRIX 12V DC High Torque Encoder Motor with Cable & Brackets",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 13,
@@ -5050,12 +5441,15 @@
           6.523285865783691,
           56.7721061706543
         ]
+      },
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "Mecanum-Wheel-Assembly---L",
       "productCode": null,
-      "name": "Mecanum Wheel Assembly - L",
+      "name": "Mecanum Wheel Left with hub",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 14,
@@ -5073,12 +5467,18 @@
           53.0610466003418,
           107.94898986816406
         ]
+      },
+      "category": "WHEEL",
+      "paint": {
+        "#cad1ee": "#4b4b4b",
+        "#cad1ee/1": "#2b2d30",
+        "#cad1ee/14": "#c6c1bc"
       }
     },
     {
       "id": "Mecanum-Wheel-Assembly---R",
       "productCode": null,
-      "name": "Mecanum Wheel Assembly - R",
+      "name": "Mecanum Wheel Right with hub",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 14,
@@ -5096,12 +5496,18 @@
           57.3116455078125,
           107.94830322265625
         ]
+      },
+      "category": "WHEEL",
+      "paint": {
+        "#cad1ee": "#4b4b4b",
+        "#cad1ee/1": "#2b2d30",
+        "#cad1ee/14": "#c6c1bc"
       }
     },
     {
       "id": "MG-N09H",
       "productCode": null,
-      "name": "MG N09H",
+      "name": "MGN9H Linear Rail (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 22,
@@ -5119,12 +5525,16 @@
           3.5,
           10
         ]
+      },
+      "category": "LINEAR SLIDE",
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "MG-N15H",
       "productCode": null,
-      "name": "MG N15H",
+      "name": "MGN15H Linear Rail (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 13,
@@ -5142,12 +5552,16 @@
           6,
           16
         ]
+      },
+      "category": "LINEAR SLIDE",
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "MG18-150",
       "productCode": null,
-      "name": "MG18-150",
+      "name": "MG18-150 Servo",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 6,
@@ -5165,12 +5579,13 @@
           14.15999984741211,
           10
         ]
-      }
+      },
+      "category": "MOTOR"
     },
     {
       "id": "mg90s",
       "productCode": null,
-      "name": "mg90s",
+      "name": "MG90S Micro Servo (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 3,
@@ -5188,12 +5603,16 @@
           35.58515167236328,
           12
         ]
+      },
+      "category": "MOTOR",
+      "paint": {
+        "#cad1ee": "#c6c1bc"
       }
     },
     {
       "id": "MGN12",
       "productCode": null,
-      "name": "MGN12",
+      "name": "MGN12 Linear Rail",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 19,
@@ -5211,7 +5630,8 @@
           5,
           13.5
         ]
-      }
+      },
+      "category": "LINEAR SLIDE"
     },
     {
       "id": "MGN15",
@@ -5280,12 +5700,13 @@
           904.91748046875,
           1299.1370849609375
         ]
-      }
+      },
+      "category": "JOY STICK"
     },
     {
       "id": "MJ2-Receiver-Assembly",
       "productCode": null,
-      "name": "MJ2 Receiver Assembly",
+      "name": "MJ2 Receiver with holder",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 2,
@@ -5303,12 +5724,13 @@
           925.2508544921875,
           1300.461181640625
         ]
-      }
+      },
+      "category": "JOY STICK"
     },
     {
       "id": "MJ5-Receiver-Assembly",
       "productCode": null,
-      "name": "MJ5 Receiver Assembly",
+      "name": "MJ5 Receiver with holder",
       "status": "auto",
       "connectors": 14,
       "triangles": 10101,
@@ -5325,7 +5747,8 @@
           931.3153076171875,
           1304.798828125
         ]
-      }
+      },
+      "category": "JOY STICK"
     },
     {
       "id": "MM-000-V2",
@@ -5394,12 +5817,15 @@
           58.1115837097168,
           20.941892623901367
         ]
+      },
+      "paint": {
+        "#e4e4e4": "#1d4d96"
       }
     },
     {
       "id": "Motor-Bracket-TT",
       "productCode": null,
-      "name": "Motor Bracket(TT)",
+      "name": "TT Motor Bracket, 3D printed",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 4,
@@ -5417,12 +5843,13 @@
           22.399999618530273,
           4.800000190734863
         ]
-      }
+      },
+      "category": "BRACKET & ACCESSORY"
     },
     {
       "id": "MR4-Cover-only",
       "productCode": null,
-      "name": "MR4 Cover only",
+      "name": "R4 Controller, cover only",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 4,
@@ -5440,6 +5867,11 @@
           52.099998474121094,
           8.160017967224121
         ]
+      },
+      "category": "CONTROLLER",
+      "paint": {
+        "#cad1ee": "#e4e4e4",
+        "#cad1ee/1": "#00706a"
       }
     },
     {
@@ -5467,8 +5899,8 @@
     },
     {
       "id": "MRC-TB2-180",
-      "productCode": null,
-      "name": "MRC-TB2-180",
+      "productCode": "MRC-TB2-180-2P",
+      "name": "MATRIX RC Servo with Technic Brick Form 2-Pack",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 21,
@@ -5486,12 +5918,15 @@
           40,
           12
         ]
+      },
+      "paint": {
+        "#0080ff": "#2fb4e0"
       }
     },
     {
       "id": "MS-018V2",
-      "productCode": null,
-      "name": "MS-018V2",
+      "productCode": "MS-018V2-JST",
+      "name": "MATRIX Line Tracer 10CH Pack V2(JST)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 4,
@@ -5509,12 +5944,15 @@
           28,
           6.150000095367432
         ]
+      },
+      "paint": {
+        "#008000": "#12324a"
       }
     },
     {
       "id": "MS10",
-      "productCode": null,
-      "name": "MS10",
+      "productCode": "MS-010V2-JST",
+      "name": "M-Vision Cam with Type-C Cable Pack V2(JST)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 3,
@@ -5560,7 +5998,7 @@
     {
       "id": "New-07-0010-3DP",
       "productCode": null,
-      "name": "New 07-0010-3DP",
+      "name": "Motor Mount, 3D printed",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 38,
@@ -5578,12 +6016,13 @@
           22,
           12
         ]
-      }
+      },
+      "category": "BRACKET & ACCESSORY"
     },
     {
       "id": "Omni",
       "productCode": null,
-      "name": "Omni",
+      "name": "Omni Wheel Hub",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 4,
@@ -5601,12 +6040,13 @@
           41.71330642700195,
           44.5
         ]
-      }
+      },
+      "category": "WHEEL"
     },
     {
       "id": "Omni-ball",
       "productCode": null,
-      "name": "Omni ball",
+      "name": "Ball Caster Ball",
       "status": "auto",
       "connectors": 0,
       "triangles": 5010,
@@ -5623,12 +6063,13 @@
           6,
           6
         ]
-      }
+      },
+      "category": "WHEEL"
     },
     {
       "id": "Omni-caster",
       "productCode": null,
-      "name": "Omni caster",
+      "name": "Ball Caster Holder",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 2,
@@ -5646,12 +6087,13 @@
           14.199999809265137,
           0
         ]
-      }
+      },
+      "category": "WHEEL"
     },
     {
       "id": "Servo-Bracket",
       "productCode": null,
-      "name": "Servo Bracket",
+      "name": "Servo Bracket (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 8,
@@ -5669,12 +6111,13 @@
           29.311206817626953,
           1.600000023841858
         ]
-      }
+      },
+      "category": "BRACKET & ACCESSORY"
     },
     {
       "id": "Servo-Horn-New",
       "productCode": null,
-      "name": "Servo Horn New",
+      "name": "Servo Horn (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 10,
@@ -5692,12 +6135,16 @@
           15.5,
           5.800000190734863
         ]
+      },
+      "category": "BRACKET & ACCESSORY",
+      "paint": {
+        "#cad1ee": "#1c5fae"
       }
     },
     {
       "id": "Slide-Rail",
       "productCode": null,
-      "name": "Slide Rail",
+      "name": "Linear Slide Rail (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 3,
@@ -5715,12 +6162,13 @@
           24,
           11.100000381469727
         ]
-      }
+      },
+      "category": "LINEAR SLIDE"
     },
     {
       "id": "soft",
       "productCode": null,
-      "name": "soft",
+      "name": "Omni Wheel Roller",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -5738,12 +6186,13 @@
           37.2663688659668,
           2
         ]
-      }
+      },
+      "category": "WHEEL"
     },
     {
       "id": "Tire",
       "productCode": null,
-      "name": "Tire",
+      "name": "TT Tyre",
       "status": "auto",
       "connectors": 0,
       "triangles": 16120,
@@ -5760,12 +6209,13 @@
           32.5,
           32.5
         ]
-      }
+      },
+      "category": "WHEEL"
     },
     {
       "id": "Tooth-Belt",
       "productCode": null,
-      "name": "Tooth Belt",
+      "name": "Linear Slide Rack (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 14,
@@ -5783,12 +6233,13 @@
           5.199999809265137,
           16
         ]
-      }
+      },
+      "category": "LINEAR SLIDE"
     },
     {
       "id": "TT-Bracket-V2.5-no-screw-holes",
       "productCode": null,
-      "name": "TT Bracket V2.5(no screw holes)",
+      "name": "TT Motor Bracket V2.5, right",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 11,
@@ -5806,12 +6257,16 @@
           29,
           14
         ]
+      },
+      "category": "BRACKET & ACCESSORY",
+      "paint": {
+        "#a59e96": "#c0c0c0"
       }
     },
     {
       "id": "TT-Bracket-V2.5-no-screw-holes-L",
       "productCode": null,
-      "name": "TT Bracket V2.5(no screw holes L)",
+      "name": "TT Motor Bracket V2.5, left",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 11,
@@ -5829,12 +6284,13 @@
           29,
           14
         ]
-      }
+      },
+      "category": "BRACKET & ACCESSORY"
     },
     {
       "id": "TT-Motor",
-      "productCode": null,
-      "name": "TT Motor",
+      "productCode": "MTT-SG001",
+      "name": "MATRIX TT Motor",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 7,
@@ -5857,7 +6313,7 @@
     {
       "id": "TT-Motor---Blue",
       "productCode": null,
-      "name": "TT Motor - Blue",
+      "name": "TT Motor, blue (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 8,
@@ -5875,6 +6331,10 @@
           12.050000190734863,
           27
         ]
+      },
+      "category": "MOTOR",
+      "paint": {
+        "#cad1ee": "#1c5fae"
       }
     },
     {
@@ -5898,6 +6358,10 @@
           41.77227783203125,
           -11.79227066040039
         ]
+      },
+      "paint": {
+        "#cad1ee": "#e8eef2",
+        "#cad1ee/1": "#1c5fae"
       }
     },
     {
@@ -5944,7 +6408,8 @@
           43.517921447753906,
           1.600000023841858
         ]
-      }
+      },
+      "category": "BRACKET & ACCESSORY"
     },
     {
       "id": "Ultrasonic-Sensor-Bracket-V2",
@@ -5967,12 +6432,13 @@
           43.48942184448242,
           1.600000023841858
         ]
-      }
+      },
+      "category": "BRACKET & ACCESSORY"
     },
     {
       "id": "washer",
       "productCode": null,
-      "name": "washer",
+      "name": "Washer (old file)",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -5990,12 +6456,16 @@
           3.3475418090820312,
           0.4000000059604645
         ]
+      },
+      "category": "WASHER & SPACER",
+      "paint": {
+        "#cad1ee": "#e6ffff"
       }
     },
     {
       "id": "wheel",
       "productCode": null,
-      "name": "wheel",
+      "name": "Mecanum Roller",
       "status": "auto",
       "connectors": 0,
       "triangles": 4220,
@@ -6012,12 +6482,13 @@
           9,
           9
         ]
-      }
+      },
+      "category": "WHEEL"
     },
     {
       "id": "Wheel-Frame",
       "productCode": null,
-      "name": "Wheel Frame",
+      "name": "TT Wheel Rim",
       "status": "reviewed",
       "reviewedBy": "claude",
       "connectors": 1,
@@ -6035,7 +6506,8 @@
           25,
           25
         ]
-      }
+      },
+      "category": "WHEEL"
     }
   ]
 }

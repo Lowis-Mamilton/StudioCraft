@@ -115,10 +115,16 @@ export function resolveSteps(assembly: Assembly, auto: () => string[][]): { step
 
 // ---- Edits on the step list (all return a new list) -----------------------
 
+/** A step whose items changed: counts typed over the old ones no longer apply. */
+const changed = (s: Step, items: string[]): Step => {
+  const { parts: _stale, ...rest } = s;
+  return { ...rest, items };
+};
+
 export function mergeWithPrevious(steps: Step[], index: number): Step[] {
   if (index <= 0 || index >= steps.length) return steps;
   const out = steps.slice();
-  out.splice(index - 1, 2, { ...steps[index - 1]!, items: [...steps[index - 1]!.items, ...steps[index]!.items] });
+  out.splice(index - 1, 2, changed(steps[index - 1]!, [...steps[index - 1]!.items, ...steps[index]!.items]));
   return out;
 }
 
@@ -130,21 +136,43 @@ export function splitStep(steps: Step[], index: number, chosen: ReadonlySet<stri
   const kept = s.items.filter((id) => !chosen.has(id));
   if (!moved.length || !kept.length) return steps;
   const out = steps.slice();
-  out.splice(index, 1, { ...s, items: kept }, { items: moved, view: s.view });
+  out.splice(index, 1, changed(s, kept), { items: moved, ...(s.view ? { view: s.view } : {}) });
   return out;
 }
 
 /** Moves the chosen items of a step to the step before (-1) or after (+1); empty steps go away. */
 export function moveItems(steps: Step[], index: number, chosen: ReadonlySet<string>, dir: -1 | 1): Step[] {
+  return moveItemsTo(steps, index, chosen, index + dir);
+}
+
+/** Moves the chosen items of a step into any other step; empty steps go away. */
+export function moveItemsTo(steps: Step[], index: number, chosen: ReadonlySet<string>, target: number): Step[] {
   const s = steps[index];
-  const t = steps[index + dir];
-  if (!s || !t) return steps;
+  const t = steps[target];
+  if (!s || !t || target === index) return steps;
   const moved = s.items.filter((id) => chosen.has(id));
   if (!moved.length) return steps;
   const out = steps.slice();
-  out[index] = { ...s, items: s.items.filter((id) => !chosen.has(id)) };
-  out[index + dir] = { ...t, items: dir < 0 ? [...t.items, ...moved] : [...moved, ...t.items] };
+  out[index] = changed(s, s.items.filter((id) => !chosen.has(id)));
+  out[target] = changed(t, target < index ? [...t.items, ...moved] : [...moved, ...t.items]);
   return out.filter((st) => st.items.length);
+}
+
+/** Swaps a step with the one before (-1) or after (+1). */
+export function moveStep(steps: Step[], index: number, dir: -1 | 1): Step[] {
+  const a = steps[index];
+  const b = steps[index + dir];
+  if (!a || !b) return steps;
+  const out = steps.slice();
+  out[index] = b;
+  out[index + dir] = a;
+  return out;
+}
+
+/** The printed step numbers: counting on from the last one typed in. */
+export function numbersOf(steps: Step[]): number[] {
+  let n = 0;
+  return steps.map((s) => (n = s.number ?? n + 1));
 }
 
 /** Submodels used by an assembly, deepest first, each once: the order they are built in. */

@@ -31,14 +31,18 @@
       "#ffffff"
     ]
   },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
-  },
   "connectors": [],
+  "edits": {
+    "name": "Ball Caster Ball",
+    "category": "WHEEL"
+  },
   "review": {
     "status": "auto",
     "note": "Omni wheel roller: there is no connector kind for it yet."
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }

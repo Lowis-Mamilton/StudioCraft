@@ -32,11 +32,6 @@
       "#aab2c3"
     ]
   },
-  "recognizer": "0.1.0",
-  "pipeline": {
-    "core": "9d9c46000af5f5c1",
-    "mesh": 2
-  },
   "connectors": [
     {
       "id": "c1",
@@ -124,9 +119,21 @@
       "radius": 1.249999999999988
     }
   ],
+  "edits": {
+    "name": "DC Gear Motor 15V 425 rpm",
+    "category": "MOTOR",
+    "paint": {
+      "#aab2c3": "#c6c1bc"
+    }
+  },
   "review": {
     "status": "reviewed",
     "reviewedAt": "2026-12-29",
     "reviewedBy": "claude"
+  },
+  "recognizer": "0.1.0",
+  "pipeline": {
+    "core": "9d9c46000af5f5c1",
+    "mesh": 3
   }
 }
