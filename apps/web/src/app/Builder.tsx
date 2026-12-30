@@ -11,6 +11,7 @@ import {
   FilePlus,
   FlipVertical2,
   Focus,
+  FileInput,
   FolderOpen,
   Group,
   Layers,
@@ -87,6 +88,7 @@ export function Builder({ library }: { library: Library }) {
     const actions = new Actions(store, view, ctl, notify);
     const checker = new Checker(store, library, view);
     actions.checker = checker;
+    actions.ioParts = () => [...library.parts.values()];
 
     let flatCache: { model: unknown; editing: string; parts: ReturnType<typeof flatten> } | null = null;
     const sync = () => {
@@ -177,7 +179,7 @@ export function Builder({ library }: { library: Library }) {
   const openBom = useMemo(() => () => setBomOpen(true), []);
   useKeyboard(core, openBom);
 
-  // Drop a .scft file anywhere to open it.
+  // Drop a .scft (or Studio .io) file anywhere to open it.
   useEffect(() => {
     if (!core) return;
     const over = (e: DragEvent) => e.preventDefault();
@@ -367,6 +369,9 @@ function TopBar({ core, layout, panel, setPanel, openBom }: { core: Core; layout
           </button>
           <button className="icon-btn" title="Open (Ctrl+O)" aria-label="Open" onClick={() => void actions.open()}>
             <FolderOpen size={18} />
+          </button>
+          <button className="icon-btn" title="Import a Studio 2.0 model (.io)" aria-label="Import Studio model" onClick={() => void actions.importStudio()}>
+            <FileInput size={18} />
           </button>
           <button className="icon-btn" title="Save (Ctrl+S)" aria-label="Save" onClick={() => void actions.save()}>
             <Save size={18} />
@@ -624,6 +629,9 @@ function FileMenu({ core, close, openBom }: { core: Core; close: () => void; ope
         </button>
         <button onClick={run(actions.open)}>
           <FolderOpen size={20} /> Open…
+        </button>
+        <button onClick={run(() => actions.importStudio())}>
+          <FileInput size={20} /> Import Studio model (.io)…
         </button>
         <button onClick={run(() => actions.save())}>
           <Save size={20} /> Save

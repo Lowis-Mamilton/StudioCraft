@@ -102,6 +102,7 @@ StudioCraft 是一套**只給 MATRIX 零件用**的網頁建模工具：打開�
 
 ### M8 .io 匯入
 - 解開 Studio `.io`，把 `MX<code>.dat` 對應到商品代號，換算單位與座標軸，依接點重建接合關係。
+- 設計見 ADR 0008。入口：工具列「Import Studio model」、手機選單，或直接把 `.io` / `.ldr` / `.mpd` 拖進視窗。接合關係不另存，由 M3 的接合圖從幾何重新計算。驗收：`src/io/importIo.test.ts`、`e2e/io.spec.ts`。
 - **完成標準**：匯入一個實際的 Studio 模型，零件數量與位置正確。
 
 ## 7. 效能目標

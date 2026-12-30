@@ -19,6 +19,7 @@ import {
   ungroupItems,
 } from "../editor/model";
 import { encodeScft, fileNameFor, forgetFileHandle, openFile, openFromFile, saveToFile } from "../editor/persist";
+import type { IoPart } from "../io/importIo";
 import type { EditorStore } from "../editor/store";
 import type { Controller } from "../viewport/controller";
 import type { Viewport } from "../viewport/Viewport";
@@ -38,6 +39,8 @@ export class Actions {
 
   /** Model checks and fastening, set once the builder has made them. */
   checker: Checker | null = null;
+  /** The parts library for the Studio import, set by the builder. */
+  ioParts: () => IoPart[] = () => [];
 
   private get s() {
     return this.store.get();
@@ -234,7 +237,31 @@ export class Actions {
     }
   };
 
+  /** Opens a Studio 2.0 model (.io, or LDraw .ldr / .mpd) as a new StudioCraft model (ADR 0008). */
+  importStudio = async (file?: File) => {
+    if (!file) {
+      if (this.s.dirty && !confirm("Discard the changes to this model?")) return;
+      file = (await pickFile(".io,.ldr,.mpd")) ?? undefined;
+      if (!file) return;
+    }
+    try {
+      const { importIo } = await import("../io/importIo");
+      const name = file.name.replace(/\.(io|ldr|mpd)$/i, "");
+      const { model, warnings } = await importIo(new Uint8Array(await file.arrayBuffer()), this.ioParts(), { name });
+      forgetFileHandle();
+      this.ctl.cancel();
+      this.store.load(model, null, true);
+      const count = model.main.items.length + model.submodels.reduce((n, s) => n + s.items.length, 0);
+      const more = warnings.length > 2 ? ` (+${warnings.length - 2} more)` : "";
+      this.notify(`Imported ${file.name}: ${count} items.${warnings.length ? ` ${warnings.slice(0, 2).join("; ")}${more}` : ""}`, warnings.length ? "error" : "info");
+      setTimeout(() => this.view.frame(), 50);
+    } catch (e) {
+      this.notify(`Could not import ${file.name}: ${(e as Error).message}`, "error");
+    }
+  };
+
   openDropped = async (file: File) => {
+    if (/\.(io|ldr|mpd)$/i.test(file.name)) return this.importStudio(file);
     try {
       this.loaded(await openFile(file), file.name);
     } catch (e) {
@@ -248,4 +275,16 @@ export class Actions {
     this.notify(`Opened ${name}`);
     setTimeout(() => this.view.frame(), 50);
   }
+}
+
+/** A file chosen through a hidden <input type="file">, or null when cancelled. */
+function pickFile(accept: string): Promise<File | null> {
+  return new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = accept;
+    input.onchange = () => resolve(input.files?.[0] ?? null);
+    input.addEventListener("cancel", () => resolve(null));
+    input.click();
+  });
 }
