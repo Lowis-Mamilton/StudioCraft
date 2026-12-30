@@ -33,11 +33,16 @@ const ALUMINIUM = new Set([
   "LINEAR SLIDE", "CHAIN KIT",
 ]);
 
-/** Dark (near black), grey (no hue; white when very light) or coloured, from an sRGB hex. */
+const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+
+/**
+ * Dark (near black), grey (no hue; white when very light) or coloured, from an
+ * sRGB hex. The limits are on linear light, where STEP colours split cleanly.
+ */
 export type Tone = "dark" | "grey" | "white" | "colour";
 
 export function toneOf(hex: string): Tone {
-  const [r, g, b] = rgb(hex);
+  const [r, g, b] = rgb(hex).map(toLinear) as [number, number, number];
   const max = Math.max(r, g, b);
   const chroma = max - Math.min(r, g, b);
   if (max < 0.2) return "dark";

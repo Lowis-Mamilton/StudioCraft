@@ -8,7 +8,7 @@ import { partsBase, type LibraryPart } from "./library";
 import { loadPartMesh } from "./meshes";
 
 const SIZE = 128;
-const CACHE = "studiocraft-thumbs-v2";
+const CACHE = "studiocraft-thumbs-v3";
 
 let stage: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; holder: THREE.Group } | null = null;
 

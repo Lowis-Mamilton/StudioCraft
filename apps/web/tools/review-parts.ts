@@ -106,6 +106,16 @@ const DECISIONS: Record<string, Decision> = {
   },
   "TT-Motor---Blue": { edits: [ttShaft(undefined, 2)] },
   "MTT-MG001": { edits: [ttShaft(undefined, 2)] },
+  // METT-MG001. Its STEP is an inside-out surface model, so holes read as shafts.
+  // Studio's connectors confirm the two gearbox holes and the output shaft.
+  "DC-Motor-Encorder-logo": {
+    edits: [
+      { change: { kind: "shaft3", count: 3 }, set: { kind: "hole_m3" } },
+      { remove: { kind: "hole_m2", count: 8 } }, // screws that hold the gearbox together
+      { add: { kind: "tt_shaft", position: [-47.487, 18.354, -9.266], axis: [0, -1, 0], length: 8.6, radius: 2.7 } },
+      { add: { kind: "tt_shaft", position: [-47.487, -18.354, -9.266], axis: [0, 1, 0], length: 8.6, radius: 2.7 } },
+    ],
+  },
   "08-0036": { edits: [{ promote: { concave: false, radius: [2.65, 2.7], coverage: [150, 200], near: [17.2, 0, 0], count: 1 }, to: "tt_shaft" }] },
   "TT-TIRE_B": { edits: [{ change: { kind: "hole_pin", count: 1 }, set: { kind: "tt_bore" } }] },
   "TT-TIRE_OR": { edits: [{ promote: { concave: true, radius: [2.95, 3.05], coverage: [150, 200], count: 1 }, to: "tt_bore" }] },
@@ -201,7 +211,6 @@ const DECISIONS: Record<string, Decision> = {
   "Omni-ball": noKind("Omni wheel roller"),
   wheel: noKind("Omni wheel roller"),
   "Matrix-IR-Sensor": { leave: true, note: "No mounting holes in the model (only thin Ø5 rings); check how it mounts." },
-  "DC-Motor-Encorder-logo": { leave: true, note: "Screws are modelled through the gearbox; check which holes are for mounting." },
   "MJ5-Receiver-Assembly": { leave: true, note: "Ten Ø3.2 holes in a 4 mm row are recognized as M3 holes; check whether they are for screws." },
 };
 

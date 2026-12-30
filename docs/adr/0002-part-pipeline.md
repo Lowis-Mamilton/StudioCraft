@@ -43,4 +43,7 @@
 - **已知限制**：occt-import-js 無法三角化整片電路板匯出成一個曲面模型的檔案（`MA-000.STEP`，82 MB、2238 個殼，結果是 0 個三角形）。轉換會明確失敗並提示「從 CAD 重新匯出成實體（或簡化）」，不會產生空的零件。
 - **速度**：轉換時間幾乎都花在 OpenCascade 讀 STEP（調整網格精度沒有差別）。少數有螺紋或複雜曲面的檔案要 1–5 分鐘，只在 admin 轉換時發生一次，使用者只下載轉好的 GLB。
 - **平行轉換**：admin 和 `pnpm parts:check` 都同時開多個轉換程序（邏輯核心數的一半，最多 4 個；每個 OpenCascade 讀大檔可能用到 1–2 GB），大檔先轉。處理過 8 MB 以上的檔案或累積 25 個之後，程序會換新，把記憶體還回去。全部 264 個從約 23 分鐘降到約 8 分鐘（實測 486 秒；4 個同時跑時單一檔案會變慢，最慢的 18-0256 約 6.5 分鐘，是下限）。沒變的檔案重跑約 2 秒。
+- **顏色**：OpenCascade 回報的是線性 RGB，寫進零件檔前要換回 STEP 用的 sRGB。`MESH_VERSION` 1 漏了這步，所有零件都比原色暗，版本 2 修正。整個檔只用一種顏色、而 OpenCascade 沒回報時，直接讀 STEP 的顏色。
+- **曲面模型修補**（`apps/web/src/parts/repair.ts`）：少數 STEP 匯出成曲面（`SHELL_BASED_SURFACE_MODEL`）而不是實體。朝內的開放殼會翻正，否則外殼看起來是透明的；缺面超過 1% 時改用固定 0.1 mm 精度重讀一次，留下缺面較少的結果。
+- **例外：指定顏色**。METT-MG001（`DC-Motor-Encorder-logo.STEP`）整顆馬達在 STEP 裡只有一種 CAD 灰藍色，跟實品不符，所以在 `repair.ts` 的 `PAINT` 指定藍色外殼、白色標誌、金屬軸。這是唯一不用 STEP 原色的零件；拿到有正確顏色的 STEP 就刪掉這筆。
 - **只重做變了的部分**：零件檔記錄 `pipeline`（WASM 核心的指紋 + `MESH_VERSION`）。STEP 或 `MESH_VERSION` 變了才重轉網格；只有核心變了就只重新辨識接點（每個不到 0.1 秒）；都沒變就跳過。核心指紋是建置時 WASM 檔的雜湊（`tools/build-wasm.mjs` 產生），所以改了辨識規則一定會被偵測到。改了網格輸出（精度、LOD、材質、編碼）時要手動把 `MESH_VERSION` 加一。admin 面板裡單一零件的「Re-convert」一律整個重轉。`pnpm parts:check` 用同樣的規則把結果快取在 `apps/web/node_modules/.cache/studiocraft/`（`--no-cache` 可停用）。

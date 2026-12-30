@@ -28,13 +28,13 @@
     "triangles": 1552,
     "lodTriangles": 734,
     "colors": [
-      "#c8d2d8"
+      "#e5eaed"
     ]
   },
   "recognizer": "0.1.0",
   "pipeline": {
     "core": "9d9c46000af5f5c1",
-    "mesh": 1
+    "mesh": 2
   },
   "connectors": [
     {

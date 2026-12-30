@@ -79,7 +79,7 @@ test("converts STEP files and saves a connector review", async ({ page }, info) 
   ]);
   const converted = await readPart(page, "02-0007.json");
   expect(converted.source).toMatchObject({ file: "02-0007.step", bytes: Buffer.from(fixture("02-0007.step"), "base64").byteLength });
-  expect(converted.pipeline.mesh).toBe(1);
+  expect(converted.pipeline.mesh).toBe(2);
   expect(await readPart(page, "02-0007.glb")).toBeGreaterThan(1000);
   expect(await readPart(page, "02-0007.lod.glb")).toBeGreaterThan(500);
 

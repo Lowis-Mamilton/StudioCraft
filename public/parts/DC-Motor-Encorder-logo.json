@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "id": "DC-Motor-Encorder-logo",
-  "productCode": null,
-  "name": "DC-Motor-Encorder-logo",
+  "productCode": "METT-MG001",
+  "name": "MATRIX TT Encoder Motor with metal gear box",
   "units": "mm",
   "source": {
     "file": "DC-Motor-Encorder-logo.STEP",
@@ -25,158 +25,24 @@
   "mesh": {
     "glb": "DC-Motor-Encorder-logo.glb",
     "lod": "DC-Motor-Encorder-logo.lod.glb",
-    "triangles": 12519,
-    "lodTriangles": 9074,
+    "triangles": 44274,
+    "lodTriangles": 11965,
     "colors": [
-      "#b3b3b3"
+      "#ffffff",
+      "#3d52b8",
+      "#c6c1be"
     ]
   },
   "recognizer": "0.1.0",
   "pipeline": {
     "core": "9d9c46000af5f5c1",
-    "mesh": 1
+    "mesh": 2
   },
   "connectors": [
     {
-      "id": "c1",
-      "origin": "auto",
-      "kind": "hole_m2",
-      "position": [
-        -23.9772563251512,
-        3.3463658420135496,
-        -18.624464173489695
-      ],
-      "axis": [
-        -4.358492733391724e-16,
-        -1,
-        -4.358492733391724e-16
-      ],
-      "length": 4,
-      "radius": 0.9950248756218847
-    },
-    {
-      "id": "c2",
-      "origin": "auto",
-      "kind": "hole_m2",
-      "position": [
-        -23.9772563251512,
-        3.34636584201355,
-        0.09173248945807433
-      ],
-      "axis": [
-        0,
-        -1,
-        0
-      ],
-      "length": 4.000000000000002,
-      "radius": 0.9950248756218855
-    },
-    {
-      "id": "c3",
-      "origin": "auto",
-      "kind": "hole_m2",
-      "position": [
-        -23.591087223075,
-        -0.9055949423001535,
-        -9.26636584097028
-      ],
-      "axis": [
-        -1,
-        0,
-        0
-      ],
-      "length": 9,
-      "radius": 0.9999999999999957
-    },
-    {
-      "id": "c4",
-      "origin": "auto",
-      "kind": "hole_m2",
-      "position": [
-        -11.268611299984302,
-        7.245513221531471,
-        -12.766365842781806
-      ],
-      "axis": [
-        1.7500223443092824e-15,
-        1,
-        -3.5000446886186844e-15
-      ],
-      "length": 1.0008726535498411,
-      "radius": 0.9956327535535814
-    },
-    {
-      "id": "c5",
-      "origin": "auto",
-      "kind": "hole_m2",
-      "position": [
-        -11.268611299984299,
-        7.245513221531472,
-        -5.7663658412554115
-      ],
-      "axis": [
-        1.7500223443092808e-15,
-        1,
-        -8.75011172154671e-16
-      ],
-      "length": 1.0008726535498402,
-      "radius": 0.995632758338575
-    },
-    {
-      "id": "c6",
-      "origin": "auto",
-      "kind": "hole_m2",
-      "position": [
-        -11.26861129998309,
-        -8.405594942300157,
-        -5.766365841259427
-      ],
-      "axis": [
-        -3.4953148196250133e-15,
-        -1,
-        3.495314819625209e-15
-      ],
-      "length": 0.848039416216336,
-      "radius": 0.9962996378166702
-    },
-    {
-      "id": "c7",
-      "origin": "auto",
-      "kind": "hole_m2",
-      "position": [
-        -5.851087223073209,
-        -8.405594942300159,
-        -12.766365842776887
-      ],
-      "axis": [
-        0,
-        -1,
-        0
-      ],
-      "length": 0.8480392156863026,
-      "radius": 0.9962996369417022
-    },
-    {
-      "id": "c8",
-      "origin": "auto",
-      "kind": "hole_m2",
-      "position": [
-        -5.8510872230731765,
-        -8.405594942300157,
-        -5.76636584125943
-      ],
-      "axis": [
-        3.4953148196252e-15,
-        -1,
-        -3.495314819625194e-15
-      ],
-      "length": 0.8480393034181954,
-      "radius": 0.9962996369416691
-    },
-    {
       "id": "c9",
-      "origin": "auto",
-      "kind": "shaft3",
+      "origin": "manual",
+      "kind": "hole_m3",
       "position": [
         -61.299402545311,
         -2.05363415798644,
@@ -192,8 +58,8 @@
     },
     {
       "id": "c10",
-      "origin": "auto",
-      "kind": "shaft3",
+      "origin": "manual",
+      "kind": "hole_m3",
       "position": [
         -27.4824874207437,
         7.44638587508132,
@@ -209,8 +75,8 @@
     },
     {
       "id": "c11",
-      "origin": "auto",
-      "kind": "shaft3",
+      "origin": "manual",
+      "kind": "hole_m3",
       "position": [
         -27.4824874207437,
         7.44638587508132,
@@ -223,10 +89,45 @@
       ],
       "length": 16.700020033067776,
       "radius": 1.542288557213934
+    },
+    {
+      "id": "c12",
+      "origin": "manual",
+      "kind": "tt_shaft",
+      "position": [
+        -47.487,
+        18.354,
+        -9.266
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "length": 8.6,
+      "radius": 2.7
+    },
+    {
+      "id": "c13",
+      "origin": "manual",
+      "kind": "tt_shaft",
+      "position": [
+        -47.487,
+        -18.354,
+        -9.266
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "length": 8.6,
+      "radius": 2.7
     }
   ],
   "review": {
-    "status": "auto",
-    "note": "Screws are modelled through the gearbox; check which holes are for mounting."
+    "status": "reviewed",
+    "reviewedAt": "2026-12-30",
+    "reviewedBy": "claude"
   }
 }

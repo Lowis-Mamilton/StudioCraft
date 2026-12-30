@@ -4460,11 +4460,12 @@
     },
     {
       "id": "DC-Motor-Encorder-logo",
-      "productCode": null,
-      "name": "DC-Motor-Encorder-logo",
-      "status": "auto",
-      "connectors": 11,
-      "triangles": 12519,
+      "productCode": "METT-MG001",
+      "name": "MATRIX TT Encoder Motor with metal gear box",
+      "status": "reviewed",
+      "reviewedBy": "claude",
+      "connectors": 5,
+      "triangles": 44274,
       "glb": "DC-Motor-Encorder-logo.glb",
       "lod": "DC-Motor-Encorder-logo.lod.glb",
       "bounds": {

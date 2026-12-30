@@ -11,6 +11,7 @@ import { EXTMeshoptCompression, KHRMeshQuantization } from "@gltf-transform/exte
 import { meshopt, simplify, weld } from "@gltf-transform/functions";
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer";
 import type { Occt, OcctReadParams, OcctResult, Rgb } from "occt-import-js";
+import { onlyColor, orientShells, paintOf } from "./repair";
 
 /** Tessellation: chord error 0.1% of the part's bounding box, 0.5 rad angle. */
 export const MESH_PARAMS: OcctReadParams = {
@@ -19,6 +20,14 @@ export const MESH_PARAMS: OcctReadParams = {
   linearDeflection: 0.001,
   angularDeflection: 0.5,
 };
+
+/**
+ * Second try for files where OpenCascade leaves faces out: on some surface
+ * models the size-relative tolerance is too coarse for the small faces.
+ */
+export const RETRY_PARAMS: OcctReadParams = { ...MESH_PARAMS, linearDeflectionType: "absolute_value", linearDeflection: 0.1 };
+/** Share of faces without triangles from which a second try is worth the time. */
+const RETRY_SHARE = 0.01;
 
 /** Share of vertices the LOD mesh keeps (stops earlier if error would exceed LOD_ERROR). */
 export const LOD_RATIO = 0.25;
@@ -29,7 +38,7 @@ export const LOD_ERROR = 0.002;
  * Bump when the GLB output changes (tessellation, LOD, materials, encoding):
  * part files record it, and the admin re-meshes parts made by an older version.
  */
-export const MESH_VERSION = 1;
+export const MESH_VERSION = 2;
 
 /** Used for faces that carry no colour in the STEP file. */
 export const DEFAULT_COLOR: Rgb = [0.7, 0.7, 0.7];
@@ -61,8 +70,15 @@ export function colorKey(c: Rgb): string {
   return `#${hex(c[0])}${hex(c[1])}${hex(c[2])}`;
 }
 
-/** Splits triangulated meshes into one indexed triangle list per distinct colour. */
-export function groupByColor(result: OcctResult, fallback: Rgb = DEFAULT_COLOR): ColorGroup[] {
+const linearToSrgb = (c: number) => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
+/** OpenCascade reports colours in linear RGB; STEP files and part files use sRGB. */
+const fromOcct = (c: Rgb): Rgb => [linearToSrgb(c[0]), linearToSrgb(c[1]), linearToSrgb(c[2])];
+
+/**
+ * Splits triangulated meshes into one indexed triangle list per distinct
+ * colour. `fallback` (sRGB) is for faces without one; `paint` overrides a body.
+ */
+export function groupByColor(result: OcctResult, fallback: Rgb = DEFAULT_COLOR, paint?: (mesh: OcctResult["meshes"][number]) => Rgb | undefined): ColorGroup[] {
   interface Builder {
     color: Rgb;
     positions: number[];
@@ -78,10 +94,12 @@ export function groupByColor(result: OcctResult, fallback: Rgb = DEFAULT_COLOR):
     const triangleCount = idx.length / 3;
     // Vertex remap per (mesh, colour): mesh vertex index -> group vertex index.
     const remaps = new Map<string, Int32Array>();
+    const painted = paint?.(mesh);
 
     const faces = mesh.brep_faces.length > 0 ? mesh.brep_faces : [{ first: 0, last: triangleCount - 1, color: null }];
     for (const face of faces) {
-      const color = face.color ?? mesh.color ?? fallback;
+      const reported = face.color ?? mesh.color;
+      const color = painted ?? (reported ? fromOcct(reported) : fallback);
       const key = colorKey(color);
       let b = builders.get(key);
       if (!b) {
@@ -197,13 +215,32 @@ function bounds(groups: ColorGroup[]): { min: [number, number, number]; max: [nu
   return { min, max };
 }
 
+/** Share of B-rep faces that got no triangles. */
+export function missingShare(result: OcctResult): number {
+  let faces = 0;
+  let missing = 0;
+  for (const m of result.meshes ?? []) {
+    for (const f of m.brep_faces) {
+      faces++;
+      if (f.last < f.first) missing++;
+    }
+  }
+  return faces ? missing / faces : 0;
+}
+
 /** Triangulates a STEP file with OpenCascade, grouped by colour. */
 export function triangulate(occt: Occt, step: Uint8Array, name: string): ColorGroup[] {
-  const result = occt.ReadStepFile(step, MESH_PARAMS);
+  let result = occt.ReadStepFile(step, MESH_PARAMS);
+  const missing = missingShare(result);
+  if (missing >= RETRY_SHARE) {
+    const finer = occt.ReadStepFile(step, RETRY_PARAMS);
+    if (finer.success && missingShare(finer) < missing) result = finer;
+  }
   if (!result.success || result.meshes.length === 0) {
     throw new Error(`OpenCascade could not read ${name}`);
   }
-  const groups = groupByColor(result);
+  orientShells(result);
+  const groups = groupByColor(result, onlyColor(step) ?? DEFAULT_COLOR, (m) => paintOf(name, m));
   if (groups.length === 0) {
     throw new Error(
       `OpenCascade read ${result.meshes.length} bodies from ${name} but could not triangulate any of them; re-export the STEP from CAD as solid bodies (or simplified)`,

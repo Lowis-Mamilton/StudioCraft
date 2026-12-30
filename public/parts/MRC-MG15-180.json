@@ -28,15 +28,15 @@
     "triangles": 4700,
     "lodTriangles": 2973,
     "colors": [
-      "#ffe2ce",
-      "#030303",
-      "#908880"
+      "#fff2e8",
+      "#1a1a1a",
+      "#c6c1bc"
     ]
   },
   "recognizer": "0.1.0",
   "pipeline": {
     "core": "9d9c46000af5f5c1",
-    "mesh": 1
+    "mesh": 2
   },
   "connectors": [
     {
