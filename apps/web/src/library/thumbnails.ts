@@ -34,15 +34,16 @@ function getStage() {
 
 const memory = new Map<string, Promise<string>>();
 const hurry = new Set<string>();
-/** Renders still to do, one at a time on the shared renderer. */
+/** Thumbnails still to do. A few load at once, so that one slow download does not hold up the rest. */
 const waiting: { key: string; run: () => Promise<void> }[] = [];
-let busy = false;
+const AT_ONCE = 6;
+let running = 0;
 
 async function work() {
-  if (busy) return;
-  busy = true;
+  if (running >= AT_ONCE) return;
+  running++;
   while (waiting.length) await waiting.shift()!.run();
-  busy = false;
+  running--;
 }
 
 /** Object URL of a part's thumbnail. `urgent` ones go before the palette's, which can be hundreds. */
@@ -77,6 +78,7 @@ export function thumbnailUrl(part: LibraryPart, urgent = false): Promise<string>
 
 async function render(part: LibraryPart): Promise<Blob> {
   const mesh = await loadPartMesh(part.lod, part.paint);
+  // From here to toBlob nothing waits, so the shared renderer draws one part at a time.
   const { renderer, scene, camera, holder } = getStage();
   holder.clear();
   for (const prim of mesh.primitives) holder.add(new THREE.Mesh(prim.geometry, new THREE.MeshStandardMaterial({ color: prim.color, metalness: 0.15, roughness: 0.55 })));

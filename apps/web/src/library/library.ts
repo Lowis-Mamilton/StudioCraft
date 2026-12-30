@@ -96,20 +96,22 @@ export function buildLibrary(index: PartIndex, catalog: CatalogData | null, sour
 const CACHE = "studiocraft-catalog-v1";
 
 /** The store's catalog, falling back to the last copy that loaded. */
-export async function loadCatalog(base = CATALOG_BASE): Promise<{ data: CatalogData | null; source: Library["catalog"] }> {
+export async function loadCatalog(base = CATALOG_BASE, patience = 3000): Promise<{ data: CatalogData | null; source: Library["catalog"] }> {
   const urls = { products: `${base}products.json`, categories: `${base}categories.json` };
   const cache = typeof caches !== "undefined" ? await caches.open(CACHE).catch(() => null) : null;
-  try {
+  const live = async (): Promise<{ data: CatalogData; source: "live" }> => {
     const [p, c] = await Promise.all([fetch(urls.products, { cache: "no-cache" }), fetch(urls.categories, { cache: "no-cache" })]);
     if (!p.ok || !c.ok) throw new Error(`catalog: HTTP ${p.status} / ${c.status}`);
     const data: CatalogData = { products: await p.clone().json(), categories: await c.clone().json() };
     await Promise.all([cache?.put(urls.products, p), cache?.put(urls.categories, c)]);
     return { data, source: "live" };
-  } catch {
-    const [p, c] = await Promise.all([cache?.match(urls.products), cache?.match(urls.categories)]);
-    if (p && c) return { data: { products: await p.json(), categories: await c.json() }, source: "cached" };
-    return { data: null, source: "none" };
-  }
+  };
+  const [p, c] = await Promise.all([cache?.match(urls.products), cache?.match(urls.categories)]);
+  if (!p || !c) return live().catch(() => ({ data: null, source: "none" }));
+  // On a slow line, start with the last copy; the new one is kept for next time.
+  const late = new Promise<null>((resolve) => setTimeout(resolve, patience, null));
+  const fresh = await Promise.race([live().catch(() => null), late]);
+  return fresh ?? { data: { products: await p.json(), categories: await c.json() }, source: "cached" };
 }
 
 /** Base URL of the part files, next to the page (works under the Pages project path). */

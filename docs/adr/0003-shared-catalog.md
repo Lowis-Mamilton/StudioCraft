@@ -13,5 +13,5 @@ StudioCraft 不另存商品資料：執行時從 BOM 產生器的 GitHub Pages �
 ## 影響
 
 - 商品名稱、價格、分類只在一個地方維護。
-- StudioCraft 依賴 BOM 產生器網站可連線；要做離線快取（Service Worker）避免斷線時無法使用。
+- StudioCraft 依賴 BOM 產生器網站可連線；要做離線快取（Service Worker）避免斷線時無法使用。連線很慢時，已有上次的目錄就最多等 3 秒，先用舊的開啟，新的存起來下次用。
 - `products.json` 的欄位改名會影響 StudioCraft，改之前要同步。

@@ -9,7 +9,8 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   // CI machines draw WebGL in software, two browsers at a time: page start-up
   // alone can take several seconds there.
-  expect: { timeout: process.env.CI ? 20_000 : 5_000 },
+  // Elsewhere the store catalog, read from the real site, can take as long.
+  expect: { timeout: 20_000 },
   use: {
     baseURL: "http://localhost:4173",
     // The builder needs WebGL. CI machines have no GPU, and Chrome only falls

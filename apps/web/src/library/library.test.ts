@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { type PartIndexEntry, paintOf } from "../parts/partFile";
-import { buildLibrary, NOT_IN_STORE } from "./library";
+import { buildLibrary, loadCatalog, NOT_IN_STORE } from "./library";
 
 const entry = (id: string, more: Partial<PartIndexEntry> = {}): PartIndexEntry => ({
   id, productCode: null, name: id, status: "auto", connectors: 0, triangles: 1, glb: `${id}.glb`, lod: `${id}.lod.glb`, bounds: { min: [0, 0, 0], max: [1, 1, 1] }, ...more,
@@ -13,6 +13,29 @@ describe("palette categories (ADR 0015)", () => {
     const lib = buildLibrary({ formatVersion: 1, parts }, catalog, "live");
     expect(lib.categories.map((c) => [c.name, c.parts.map((p) => p.id)])).toEqual([["SCREW", ["bolt"]], ["SPACER", ["spacer", "01-old"]], [NOT_IN_STORE, ["unknown"]]]);
     expect(lib.parts.get("bolt")!.paint).toEqual({ "#cad1ee": "#c6c1bc" });
+  });
+});
+
+describe("store catalog", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  /** Answers every request with `name` after `delay` ms, on top of what `saved` holds. */
+  const setUp = (saved: Map<string, Response>, name: string, delay: number) => {
+    vi.stubGlobal("caches", { open: async () => ({ match: async (k: string) => saved.get(k)?.clone(), put: async (k: string, r: Response) => void saved.set(k, r) }) });
+    vi.stubGlobal("fetch", () => new Promise((resolve) => setTimeout(resolve, delay, Response.json([{ name }]))));
+  };
+  const load = () => loadCatalog("https://store/", 40).then((r) => [r.source, r.data?.products[0]?.name]);
+
+  it("starts with the last copy when the store answers late, and keeps the new one for next time", async () => {
+    const saved = new Map<string, Response>();
+    setUp(saved, "first", 80);
+    expect(await load()).toEqual(["live", "first"]); // nothing saved yet: waits
+    setUp(saved, "second", 80);
+    expect(await load()).toEqual(["cached", "first"]);
+    await new Promise((r) => setTimeout(r, 80));
+    vi.stubGlobal("fetch", () => Promise.reject(new Error("offline")));
+    expect(await load()).toEqual(["cached", "second"]);
+    setUp(saved, "third", 0);
+    expect(await load()).toEqual(["live", "third"]);
   });
 });
 
