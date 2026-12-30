@@ -122,7 +122,7 @@ export function BomDialog({ store, library, onClose, notify }: { store: EditorSt
   );
 }
 
-function Thumb({ library, part }: { library: Library; part: string }) {
+export function Thumb({ library, part }: { library: Library; part: string }) {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
     const p = library.parts.get(part);

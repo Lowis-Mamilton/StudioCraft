@@ -36,6 +36,23 @@ export interface ChecksState {
 }
 
 /** Role of a part in joints, from its store category (or its code when the catalog is offline). */
+/** Part instances with their role and world connectors, for the joint graph. */
+export async function jointPartsOf(flat: FlatPart[], library: Library): Promise<JointPart[]> {
+  await ensureConnectors(flat.map((p) => p.part));
+  return flat.map((p) => {
+    const info = library.parts.get(p.part);
+    const center = centerOf(info);
+    return {
+      key: p.key,
+      top: p.top,
+      part: p.part,
+      role: roleOf(info, p.part),
+      matrix: p.matrix,
+      connectors: connectorsOf(p.part).map((c) => worldConnector(c, center, p.matrix)),
+    };
+  });
+}
+
 export function roleOf(p: LibraryPart | undefined, id: string): PartRole {
   const cat = p?.category ?? "";
   const name = p?.name ?? "";
@@ -94,22 +111,7 @@ export class Checker {
     for (const fn of this.listeners) fn();
   }
 
-  /** The joint parts of the edited assembly, with world connectors. */
-  private async jointParts(flat: FlatPart[]): Promise<JointPart[]> {
-    await ensureConnectors(flat.map((p) => p.part));
-    return flat.map((p) => {
-      const info = this.library.parts.get(p.part);
-      const center = centerOf(info);
-      return {
-        key: p.key,
-        top: p.top,
-        part: p.part,
-        role: roleOf(info, p.part),
-        matrix: p.matrix,
-        connectors: connectorsOf(p.part).map((c) => worldConnector(c, center, p.matrix)),
-      };
-    });
-  }
+  private jointParts = (flat: FlatPart[]) => jointPartsOf(flat, this.library);
 
   /** Runs every check now; resolves when the joint checks are done (collisions go on). */
   async run(): Promise<void> {

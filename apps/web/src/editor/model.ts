@@ -35,11 +35,19 @@ export interface Group {
   name: string;
 }
 
+/** A building step of the instructions (ADR 0012): items put in together, and the camera direction to show it from. */
+export interface Step {
+  items: string[];
+  view?: [number, number, number];
+}
+
 export interface Assembly {
   id: string;
   name: string;
   items: Item[];
   groups: Group[];
+  /** Arranged instruction steps; absent means automatic. */
+  steps?: Step[];
 }
 
 export interface Model {
@@ -269,3 +277,11 @@ export function deleteSubmodel(model: Model, id: string): Model {
 
 /** Number of part instances, submodels expanded (what the BOM will count). */
 export const partCount = (model: Model, assemblyId = MAIN) => flatten(model, assemblyId).length;
+
+/** Stores an assembly's instruction steps (null goes back to automatic steps). */
+export function setSteps(model: Model, assemblyId: string, steps: Step[] | null): Model {
+  return updateAssembly(model, assemblyId, (a) => {
+    const { steps: _old, ...rest } = a;
+    return steps ? { ...rest, steps } : rest;
+  });
+}

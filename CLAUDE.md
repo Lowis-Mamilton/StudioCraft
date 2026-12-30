@@ -9,9 +9,9 @@ Milestones run in order M0 → M8; **M1 (the complete parts library) must be fin
 ## Layout
 
 - `apps/web/` — Vite + React + TypeScript. `index.html` is the builder, `admin.html` the parts admin. Three.js scene is managed imperatively, not via react-three-fiber. Builder design: ADR 0007.
-  - `src/editor/` — the model document and its pure edits (`model.ts`), undo/redo store, connector snapping maths (`snap.ts`), joint graph / one-click fastening / collision check (`joints.ts`, `fasten.ts`, `collide.ts`, ADR 0010), `.scft` and autosave (`persist.ts`). No DOM or scene access; unit-tested.
+  - `src/editor/` — the model document and its pure edits (`model.ts`), undo/redo store, connector snapping maths (`snap.ts`), joint graph / one-click fastening / collision check (`joints.ts`, `fasten.ts`, `collide.ts`, ADR 0010), instruction steps (`steps.ts`, ADR 0012), bill of materials (`bom.ts`, ADR 0011), `.scft` and autosave (`persist.ts`). No DOM or scene access; unit-tested.
   - `src/viewport/` — `Viewport` (instanced rendering, BVH picking, outlines) and `Controller` (pointer state machine: place, drag with snapping, box select, gizmo).
-  - `src/library/` — parts index + store catalog, GLB loading, palette thumbnails. `src/app/` — React layouts (desktop / tablet / phone), `Actions` shared by toolbar, menus and keys, and the `Checker` that runs the model checks for the Checks panel.
+  - `src/library/` — parts index + store catalog, GLB loading, palette thumbnails. `src/app/` — React layouts (desktop / tablet / phone), `Actions` shared by toolbar, menus and keys, the `Checker` that runs the model checks for the Checks panel, instructions mode and its PDF (`InstructionsPanel`, `instructions.ts`, `instructionsPdf.ts`), and the parts list (`BomDialog`).
   - `src/io/` — import of Studio `.io` files (ADR 0008): `importIo()` (zip incl. ZipCrypto, LDraw/MPD parsing, submodels), part frame maths (`frames.ts`). No DOM or scene access; unit-tested.
   - `window.__sc` exposes the store, view, controller and actions; e2e tests drive the builder through it.
 - `crates/core/` — Rust geometry core, compiled to WASM (`pnpm wasm` → `apps/web/src/wasm/`, git-ignored) and run natively for tests.

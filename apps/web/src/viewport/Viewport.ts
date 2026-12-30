@@ -12,6 +12,8 @@ import { endOf, type SnapConnector, type TargetConnector } from "../editor/snap"
 
 const SELECTED = new THREE.Color("#2563eb");
 const HOVERED = new THREE.Color("#60a5fa");
+/** Parts new in the shown instruction step. */
+const HIGHLIGHT = new THREE.Color("#f59e0b");
 const UP = new THREE.Vector3(0, 1, 0);
 
 interface Batch {
@@ -41,6 +43,8 @@ export interface ViewState {
   isolate: ReadonlySet<string> | null;
   /** Live matrices of items being dragged, by flat key. */
   overrides: ReadonlyMap<string, THREE.Matrix4>;
+  /** Items tinted as new (the shown instruction step). */
+  highlight?: ReadonlySet<string>;
 }
 
 export interface PreviewItem {
@@ -57,6 +61,7 @@ export class Viewport {
   private readonly world = new THREE.Group();
   private readonly preview = new THREE.Group();
   private readonly marker: THREE.Mesh;
+  private readonly grid: THREE.GridHelper;
   // Faces are pushed back a little so the outlines win the depth test.
   private readonly material = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   private readonly edgeMaterial = new THREE.ShaderMaterial({
@@ -100,6 +105,7 @@ export class Viewport {
     const grid = new THREE.GridHelper(1280, 160, 0xb8c0cc, 0xd8dde4);
     (grid.material as THREE.Material).depthWrite = false;
     grid.renderOrder = -1;
+    this.grid = grid;
     this.scene.add(grid, this.world, this.preview);
 
     this.marker = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.6, 32), new THREE.MeshBasicMaterial({ color: "#16a34a", side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.9 }));
@@ -222,6 +228,7 @@ export class Viewport {
         c.copy(batch.mesh.primitives[k]!.color);
         if (this.state.selection.has(p.top)) c.lerp(SELECTED, 0.55);
         else if (this.state.hovered === p.top) c.lerp(HOVERED, 0.35);
+        else if (this.state.highlight?.has(p.top)) c.lerp(HIGHLIGHT, 0.4);
         inst.setColorAt(i, c);
       });
     });
@@ -415,15 +422,54 @@ export class Viewport {
 
   frame(box?: THREE.Box3, direction = new THREE.Vector3(1, 0.85, 1.15)) {
     const b = box && !box.isEmpty() ? box : this.boxOf();
-    if (b.isEmpty()) b.set(new THREE.Vector3(-60, 0, -60), new THREE.Vector3(60, 30, 60));
-    const center = b.getCenter(new THREE.Vector3());
-    const radius = Math.max(20, b.getSize(new THREE.Vector3()).length() / 2);
-    const fov = THREE.MathUtils.degToRad(this.camera.fov);
-    const dist = radius / Math.sin(Math.min(fov, fov * this.camera.aspect) / 2);
-    this.camera.position.copy(center).addScaledVector(direction.clone().normalize(), dist * 1.05);
+    const center = fitCamera(this.camera, b, direction);
     this.controls.target.copy(center);
     this.controls.update();
     this.requestRender();
+  }
+
+  /** Direction from the orbit target to the camera (to keep a step's view). */
+  viewDirection(): THREE.Vector3 {
+    return this.camera.position.clone().sub(this.controls.target).normalize();
+  }
+
+  /**
+   * A picture of other parts than the ones on screen (an instruction step):
+   * white background, no grid, framed from `direction`. The screen is not
+   * touched: the state is put back before the browser paints.
+   */
+  async snapshot(state: ViewState, width: number, height: number, direction = new THREE.Vector3(1, 0.85, 1.15)): Promise<string> {
+    await this.ensureMeshes(state.parts.filter((p) => !p.hidden).map((p) => p.part));
+    const saved = this.state;
+    this.setState(state);
+    const camera = this.camera.clone();
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    fitCamera(camera, this.boxOf(), direction, 1.0);
+    const background = this.scene.background;
+    const shown = { grid: this.grid.visible, marker: this.marker.visible, preview: this.preview.visible };
+    this.scene.background = new THREE.Color("#ffffff");
+    this.grid.visible = this.marker.visible = this.preview.visible = false;
+    const target = new THREE.WebGLRenderTarget(width, height, { samples: 4 });
+    this.renderer.setRenderTarget(target);
+    this.renderer.render(this.scene, camera);
+    const pixels = new Uint8Array(width * height * 4);
+    this.renderer.readRenderTargetPixels(target, 0, 0, width, height, pixels);
+    this.renderer.setRenderTarget(null);
+    target.dispose();
+    this.scene.background = background;
+    this.grid.visible = shown.grid;
+    this.marker.visible = shown.marker;
+    this.preview.visible = shown.preview;
+    this.setState(saved);
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d")!;
+    const img = ctx.createImageData(width, height);
+    for (let y = 0; y < height; y++) img.data.set(pixels.subarray((height - 1 - y) * width * 4, (height - y) * width * 4), y * width * 4);
+    ctx.putImageData(img, 0, 0);
+    return canvas.toDataURL("image/jpeg", 0.92);
   }
 
   projectToScreen(point: THREE.Vector3): { x: number; y: number } {
@@ -479,6 +525,19 @@ export class Viewport {
     ctx.putImageData(img, 0, 0);
     return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
   }
+}
+
+/** Puts the camera where the box fills the view from `direction`; returns the box centre. */
+function fitCamera(camera: THREE.PerspectiveCamera, box: THREE.Box3, direction: THREE.Vector3, margin = 1.05): THREE.Vector3 {
+  const b = box.isEmpty() ? new THREE.Box3(new THREE.Vector3(-60, 0, -60), new THREE.Vector3(60, 30, 60)) : box;
+  const center = b.getCenter(new THREE.Vector3());
+  const radius = Math.max(20, b.getSize(new THREE.Vector3()).length() / 2);
+  const fov = THREE.MathUtils.degToRad(camera.fov);
+  const dist = radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
+  camera.position.copy(center).addScaledVector(direction.clone().normalize(), dist * margin);
+  camera.lookAt(center);
+  camera.updateMatrixWorld();
+  return center;
 }
 
 const edgeCache = new WeakMap<PartMesh, Float32Array>();

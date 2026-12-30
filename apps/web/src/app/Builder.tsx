@@ -4,6 +4,7 @@
 import {
   BoxSelect,
   Boxes,
+  BookOpen,
   ClipboardList,
   Check,
   Copy,
@@ -36,6 +37,7 @@ import {
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { kitUsage } from "../library/kits";
 import { BomDialog } from "./BomDialog";
+import { type InstrView, InstructionsBar, InstructionsPanel } from "./InstructionsPanel";
 import type { Library, LibraryPart } from "../library/library";
 import { ensureConnectors } from "../library/library";
 import { flatten, getAssembly, MAIN, partCount } from "../editor/model";
@@ -59,6 +61,8 @@ interface Core {
   ctl: Controller;
   actions: Actions;
   checker: Checker;
+  /** What instructions mode shows instead of the edited assembly (ADR 0012). */
+  instr: { current: InstrView | null };
 }
 
 type Panel = "none" | "parts" | "model" | "checks" | "menu" | "bom";
@@ -91,8 +95,17 @@ export function Builder({ library }: { library: Library }) {
     actions.ioParts = () => [...library.parts.values()];
 
     let flatCache: { model: unknown; editing: string; parts: ReturnType<typeof flatten> } | null = null;
+    const instr: Core["instr"] = { current: null };
     const sync = () => {
       const s = store.get();
+      const iv = instr.current;
+      if (iv) {
+        const key = `instructions:${iv.assembly}`;
+        if (!flatCache || flatCache.model !== s.model || flatCache.editing !== key) flatCache = { model: s.model, editing: key, parts: flatten(s.model, iv.assembly) };
+        const parts = flatCache.parts.map((p) => ({ ...p, hidden: !iv.visible.has(p.top) }));
+        view.setState({ parts, selection: s.selection, hovered: ctl.hoveredItem(), isolate: null, overrides: new Map(), highlight: iv.highlight });
+        return;
+      }
       if (!flatCache || flatCache.model !== s.model || flatCache.editing !== s.editing) flatCache = { model: s.model, editing: s.editing, parts: flatten(s.model, s.editing) };
       view.setState({ parts: flatCache.parts, selection: s.selection, hovered: ctl.hoveredItem(), isolate: s.isolate, overrides: ctl.overrides() });
     };
@@ -151,7 +164,7 @@ export function Builder({ library }: { library: Library }) {
     sync();
     view.frame();
 
-    const c = { store, view, ctl, actions, checker };
+    const c = { store, view, ctl, actions, checker, instr };
     const orbit = () => {
       const target = view.controls.target.clone();
       const offset = view.camera.position.clone().sub(target);
@@ -177,7 +190,9 @@ export function Builder({ library }: { library: Library }) {
   }, [library]);
 
   const openBom = useMemo(() => () => setBomOpen(true), []);
-  useKeyboard(core, openBom);
+  const [instrOpen, setInstrOpen] = useState(false);
+  const openInstr = useMemo(() => () => setInstrOpen(true), []);
+  useKeyboard(instrOpen ? null : core, openBom);
 
   // Drop a .scft (or Studio .io) file anywhere to open it.
   useEffect(() => {
@@ -230,11 +245,18 @@ export function Builder({ library }: { library: Library }) {
     window.addEventListener("pointerup", up);
   };
 
+  const notifyToast = (text: string, kind: "info" | "error" = "info") => setToast({ text, kind, id: Date.now() });
+  const closeInstr = () => setInstrOpen(false);
+  const instrPanel = core && instrOpen && (
+    <InstructionsPanel store={core.store} view={core.view} ctl={core.ctl} actions={core.actions} instr={core.instr} library={library} touch={touch} onClose={closeInstr} notify={notifyToast} />
+  );
+
   return (
-    <div className={`app layout-${layout}`}>
-      {core && <TopBar core={core} layout={layout} panel={panel} setPanel={setPanel} openBom={() => setBomOpen(true)} />}
+    <div className={`app layout-${layout} ${instrOpen ? "instr-mode" : ""}`}>
+      {core && (instrOpen ? <InstructionsBar store={core.store} actions={core.actions} onClose={closeInstr} /> : <TopBar core={core} layout={layout} panel={panel} setPanel={setPanel} openBom={openBom} openInstr={openInstr} />)}
       <div className="main">
-        {core && (layout === "desktop" || panel === "parts") && (
+        {instrOpen && layout === "desktop" && <aside className="side side-left">{instrPanel}</aside>}
+        {core && !instrOpen && (layout === "desktop" || panel === "parts") && (
           <aside className={`side side-left ${layout !== "desktop" ? "drawer" : ""}`}>
             {layout !== "desktop" && <DrawerHeader title="Parts" onClose={() => setPanel("none")} />}
             <Palette library={library} touch={touch} onPick={pick} kitId={kitId} usage={usage} onKit={core.actions.setKit} />
@@ -242,10 +264,10 @@ export function Builder({ library }: { library: Library }) {
         )}
         <div className="viewport" ref={host}>
           {core && <BoxOverlay ctl={core.ctl} />}
-          {core && <PlacementBar core={core} touch={touch} />}
-          {core && touch && <SelectionBar core={core} layout={layout} />}
+          {core && !instrOpen && <PlacementBar core={core} touch={touch} />}
+          {core && touch && !instrOpen && <SelectionBar core={core} layout={layout} />}
         </div>
-        {core && (layout === "desktop" || panel === "model" || panel === "checks") && (
+        {core && !instrOpen && (layout === "desktop" || panel === "model" || panel === "checks") && (
           <aside className={`side side-right ${layout !== "desktop" ? "drawer" : ""}`}>
             {layout !== "desktop" && <DrawerHeader title={panel === "checks" ? "Checks" : "Model"} onClose={() => setPanel("none")} />}
             {layout === "desktop" && <RightTabs core={core} tab={rightTab} setTab={setRightTab} />}
@@ -257,10 +279,11 @@ export function Builder({ library }: { library: Library }) {
           </aside>
         )}
       </div>
-      {core && layout === "desktop" && <StatusBar core={core} />}
-      {core && layout === "phone" && <PhoneBar core={core} panel={panel} setPanel={setPanel} />}
-      {core && panel === "menu" && <FileMenu core={core} close={() => setPanel("none")} openBom={() => setBomOpen(true)} />}
-      {core && bomOpen && <BomDialog store={core.store} library={library} onClose={() => setBomOpen(false)} notify={(text, kind = "info") => setToast({ text, kind, id: Date.now() })} />}
+      {instrOpen && layout !== "desktop" && <div className="instr-sheet">{instrPanel}</div>}
+      {core && layout === "desktop" && !instrOpen && <StatusBar core={core} />}
+      {core && layout === "phone" && !instrOpen && <PhoneBar core={core} panel={panel} setPanel={setPanel} />}
+      {core && panel === "menu" && <FileMenu core={core} close={() => setPanel("none")} openBom={openBom} openInstr={() => (setPanel("none"), openInstr())} />}
+      {core && bomOpen && <BomDialog store={core.store} library={library} onClose={() => setBomOpen(false)} notify={notifyToast} />}
       <span data-testid="core-version" hidden>
         {coreVersion}
       </span>
@@ -326,7 +349,7 @@ const TOOLS: { tool: Tool; label: string; icon: React.ReactNode; key: string }[]
   { tool: "rotate", label: "Rotate", icon: <Rotate3d size={18} />, key: "E" },
 ];
 
-function TopBar({ core, layout, panel, setPanel, openBom }: { core: Core; layout: Layout; panel: string; setPanel: (p: Panel) => void; openBom: () => void }) {
+function TopBar({ core, layout, panel, setPanel, openBom, openInstr }: { core: Core; layout: Layout; panel: string; setPanel: (p: Panel) => void; openBom: () => void; openInstr: () => void }) {
   const { store, actions } = core;
   const canUndo = useEditor(store, (s) => s.canUndo);
   const canRedo = useEditor(store, (s) => s.canRedo);
@@ -418,14 +441,24 @@ function TopBar({ core, layout, panel, setPanel, openBom }: { core: Core; layout
         <ScanEye size={18} />
       </button>
       {layout === "desktop" && (
-        <button className="btn" title="Parts list, export and store cart (L)" onClick={openBom}>
-          <ClipboardList size={18} /> Parts list
-        </button>
+        <>
+          <button className="btn" title="Building instructions and PDF" onClick={() => (setPanel("none"), openInstr())}>
+            <BookOpen size={18} /> Instructions
+          </button>
+          <button className="btn" title="Parts list, export and store cart (L)" onClick={openBom}>
+            <ClipboardList size={18} /> Parts list
+          </button>
+        </>
       )}
       {layout === "tablet" && (
-        <button className="icon-btn" title="Parts list, export and store cart" aria-label="Parts list" onClick={openBom}>
-          <ClipboardList size={18} />
-        </button>
+        <>
+          <button className="icon-btn" title="Building instructions" aria-label="Instructions" onClick={() => (setPanel("none"), openInstr())}>
+            <BookOpen size={18} />
+          </button>
+          <button className="icon-btn" title="Parts list, export and store cart" aria-label="Parts list" onClick={openBom}>
+            <ClipboardList size={18} />
+          </button>
+        </>
       )}
       {layout === "tablet" && (
         <>
@@ -613,7 +646,7 @@ function PhoneBar({ core, panel, setPanel }: { core: Core; panel: string; setPan
   );
 }
 
-function FileMenu({ core, close, openBom }: { core: Core; close: () => void; openBom: () => void }) {
+function FileMenu({ core, close, openBom, openInstr }: { core: Core; close: () => void; openBom: () => void; openInstr: () => void }) {
   const { actions, store } = core;
   const spinStep = useEditor(store, (s) => s.spinStep);
   const isolating = useEditor(store, (s) => !!s.isolate);
@@ -638,6 +671,9 @@ function FileMenu({ core, close, openBom }: { core: Core; close: () => void; ope
         </button>
         <button onClick={run(openBom)}>
           <ClipboardList size={20} /> Parts list
+        </button>
+        <button onClick={openInstr}>
+          <BookOpen size={20} /> Instructions
         </button>
         <button onClick={run(actions.showAll)}>
           <EyeOff size={20} /> Show all{isolating ? " (end isolate)" : ""}

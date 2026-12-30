@@ -100,6 +100,8 @@ export class Controller {
   /** Orientation last used for each part, so the next one comes the same way round. */
   private lastRot = new Map<string, THREE.Quaternion>();
   private down: { id: number; x: number; y: number; button: number; touch: boolean; hit: string | null; started: boolean; point: THREE.Vector3 | null } | null = null;
+  /** Instructions mode: clicks select, nothing moves. */
+  locked = false;
   private lastPointer: { x: number; y: number } | null = null;
   private keepPlacing = false;
   private hovered: string | null = null;
@@ -384,13 +386,14 @@ export class Controller {
       return;
     }
     const hit = this.view.pick(e.clientX, e.clientY);
-    if (hit || !touch || s.boxMode) this.take(e);
+    // Locked (instructions): a finger always turns the view; taps still select.
+    if (this.locked ? !touch : hit || !touch || s.boxMode) this.take(e);
     this.down = { id: e.pointerId, x: e.clientX, y: e.clientY, button: e.button, touch, hit: hit?.top ?? null, started: false, point: hit?.point ?? null };
   }
 
   /** Is the pointer on the move / rotate handle? (Touch has no hover, so test here.) */
   private onGizmo(e: PointerEvent): boolean {
-    if (!this.gizmo.object) return false;
+    if (this.locked || !this.gizmo.object) return false;
     const g = this.gizmo as unknown as { pointerHover(p: { x: number; y: number; button: number }): void; _getPointer(e: PointerEvent): { x: number; y: number; button: number } };
     g.pointerHover(g._getPointer(e));
     return this.gizmo.axis !== null;
@@ -420,7 +423,9 @@ export class Controller {
     const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y) > (d.touch ? DRAG_START_PX * 2 : DRAG_START_PX);
     if (!d.started && moved) {
       d.started = true;
-      if (d.hit) void this.beginMove(d.hit, d.point, e.shiftKey || e.ctrlKey || e.metaKey);
+      if (d.hit && this.locked) {
+        // Locked: nothing moves.
+      } else if (d.hit) void this.beginMove(d.hit, d.point, e.shiftKey || e.ctrlKey || e.metaKey);
       else if (!d.touch || this.store.get().boxMode) this.set({ mode: "box", box: { x0: d.x, y0: d.y, x1: e.clientX, y1: e.clientY } });
     }
     if (this.st.mode === "moving") this.updateUnit(e.clientX, e.clientY);
