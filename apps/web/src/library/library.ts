@@ -4,6 +4,7 @@
 
 import type { Category, Product } from "../parts/catalog";
 import type { PartConnector, PartFile, PartIndex, Vec3 } from "../parts/partFile";
+import { type Kit, loadKits } from "./kits";
 
 /** Where the MATRIX store publishes its catalog (same GitHub Pages host as StudioCraft). */
 export const CATALOG_BASE = "https://lowis-mamilton.github.io/MATRIX-BOM-GENERATOR/";
@@ -21,7 +22,9 @@ export interface LibraryPart {
   lod: string;
   bounds: { min: Vec3; max: Vec3 };
   triangles: number;
+  /** Store price (NT$) and minimum order quantity, when the catalog has them. */
   price?: number;
+  moq?: number;
 }
 
 export interface LibraryCategory {
@@ -34,7 +37,16 @@ export interface Library {
   categories: LibraryCategory[];
   /** Where the catalog came from: the store, the offline copy, or nowhere (part names only). */
   catalog: "live" | "cached" | "none";
+  /** MATRIX sets for kit mode (ADR 0011). */
+  kits: Kit[];
+  /** Store product names by code (also for products without a 3D part). */
+  products: Map<string, { name: string; price?: number; moq?: number }>;
 }
+
+const num = (v: unknown) => {
+  const n = Number(v);
+  return v !== undefined && v !== null && v !== "" && Number.isFinite(n) ? n : undefined;
+};
 
 export interface CatalogData {
   products: Product[];
@@ -42,7 +54,7 @@ export interface CatalogData {
 }
 
 /** Builds the palette from the parts index and the catalog (pure, for tests). */
-export function buildLibrary(index: PartIndex, catalog: CatalogData | null, source: Library["catalog"]): Library {
+export function buildLibrary(index: PartIndex, catalog: CatalogData | null, source: Library["catalog"], kits: Kit[] = []): Library {
   const byCode = new Map((catalog?.products ?? []).map((p) => [p.code, p]));
   const parts = new Map<string, LibraryPart>();
   const groups = new Map<string, LibraryPart[]>();
@@ -61,7 +73,8 @@ export function buildLibrary(index: PartIndex, catalog: CatalogData | null, sour
       lod: e.lod,
       bounds: e.bounds,
       triangles: e.triangles,
-      price: product?.price,
+      price: num(product?.price),
+      moq: num(product?.moq),
     };
     parts.set(e.id, part);
     if (!groups.has(category)) groups.set(category, []);
@@ -77,7 +90,8 @@ export function buildLibrary(index: PartIndex, catalog: CatalogData | null, sour
   const categories = [...groups.entries()]
     .map(([name, list]) => ({ name, parts: list.sort((a, b) => (a.productCode ?? a.id).localeCompare(b.productCode ?? b.id, "en", { numeric: true })) }))
     .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
-  return { parts, categories, catalog: source };
+  const products = new Map((catalog?.products ?? []).map((p) => [p.code, { name: p.name, price: num(p.price), moq: num(p.moq) }]));
+  return { parts, categories, catalog: source, kits, products };
 }
 
 const CACHE = "studiocraft-catalog-v1";
@@ -103,9 +117,9 @@ export async function loadCatalog(base = CATALOG_BASE): Promise<{ data: CatalogD
 export const partsBase = () => new URL("parts/", document.baseURI).href;
 
 export async function loadLibrary(): Promise<Library> {
-  const [indexRes, catalog] = await Promise.all([fetch(`${partsBase()}index.json`), loadCatalog()]);
+  const [indexRes, catalog, kits] = await Promise.all([fetch(`${partsBase()}index.json`), loadCatalog(), loadKits()]);
   if (!indexRes.ok) throw new Error(`parts/index.json: HTTP ${indexRes.status}`);
-  return buildLibrary((await indexRes.json()) as PartIndex, catalog.data, catalog.source);
+  return buildLibrary((await indexRes.json()) as PartIndex, catalog.data, catalog.source, kits);
 }
 
 const partFiles = new Map<string, Promise<PartFile>>();

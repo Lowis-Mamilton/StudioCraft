@@ -1,0 +1,125 @@
+{
+  "kits": [
+    {
+      "id": "missiongo",
+      "name": "MATRIX MissionGo Set",
+      "product": "MA321",
+      "source": "Studio palette \"MATRIX Mission Go Set\"",
+      "parts": [
+        {
+          "part": "01-0003",
+          "qty": null
+        },
+        {
+          "part": "01-0021",
+          "qty": null
+        },
+        {
+          "part": "02-0007",
+          "qty": null
+        },
+        {
+          "part": "02-0011",
+          "qty": null
+        },
+        {
+          "part": "03-0001",
+          "qty": null
+        },
+        {
+          "part": "03-0002",
+          "qty": null
+        },
+        {
+          "part": "04-0305",
+          "qty": null
+        },
+        {
+          "part": "05-0303",
+          "qty": null
+        },
+        {
+          "part": "05-0305",
+          "qty": null
+        },
+        {
+          "part": "05-0307",
+          "qty": null
+        },
+        {
+          "part": "06-0013",
+          "qty": null
+        },
+        {
+          "part": "11-4403",
+          "qty": null
+        },
+        {
+          "part": "11-6000",
+          "qty": null
+        },
+        {
+          "part": "11-6050",
+          "qty": null
+        },
+        {
+          "part": "11-6070",
+          "qty": null
+        },
+        {
+          "part": "11-6120",
+          "qty": null
+        },
+        {
+          "part": "11-7050",
+          "qty": null
+        },
+        {
+          "part": "MMRC-MG90S",
+          "qty": null
+        },
+        {
+          "part": "MTT-MG001",
+          "qty": null
+        },
+        {
+          "part": "TT-TIRE_B",
+          "qty": null
+        },
+        {
+          "part": "13-0010",
+          "qty": null
+        },
+        {
+          "part": "MA000",
+          "qty": null
+        },
+        {
+          "part": "HD-18650",
+          "qty": null
+        },
+        {
+          "part": "MS-018V2",
+          "qty": null
+        },
+        {
+          "part": "07-0001",
+          "qty": null
+        },
+        {
+          "part": "07-0008-L",
+          "qty": null
+        },
+        {
+          "part": "07-0008-R",
+          "qty": null
+        }
+      ],
+      "missing": [
+        "5521DC-06V2 6 Cell AA Battery Box",
+        "MS-002V3 MATRIX Color Sensor V3",
+        "07-0009 RC Servo Bracket"
+      ]
+    }
+  ]
+}

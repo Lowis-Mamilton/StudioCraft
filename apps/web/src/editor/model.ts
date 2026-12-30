@@ -48,6 +48,8 @@ export interface Model {
   name: string;
   main: Assembly;
   submodels: Assembly[];
+  /** Kit mode (ADR 0011): the MATRIX set the model is built from. Optional; formatVersion stays 1. */
+  kit?: string | null;
 }
 
 export const MAIN = "main";

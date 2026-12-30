@@ -1,7 +1,7 @@
 // Checks panel (ADR 0010): what is wrong with the model, each problem a row
 // that selects and frames the parts involved, plus one-click fastening.
 
-import { AlertTriangle, Copy, Link2Off, Loader2, RotateCw, Wrench, Unplug } from "lucide-react";
+import { AlertTriangle, Copy, Link2Off, Loader2, PackageX, RotateCw, Wrench, Unplug } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import type { Actions } from "./actions";
 import type { Checker, IssueKind } from "./checks";
@@ -12,8 +12,9 @@ const KIND: Record<IssueKind, { label: string; icon: React.ReactNode }> = {
   turn: { label: "Can turn", icon: <RotateCw size={16} /> },
   unfastened: { label: "Holes without a screw", icon: <Link2Off size={16} /> },
   duplicate: { label: "Duplicates", icon: <Copy size={16} /> },
+  kit: { label: "Beyond the kit", icon: <PackageX size={16} /> },
 };
-const ORDER: IssueKind[] = ["collision", "floating", "unfastened", "turn", "duplicate"];
+const ORDER: IssueKind[] = ["collision", "floating", "unfastened", "turn", "kit", "duplicate"];
 
 export function useChecks(checker: Checker) {
   return useSyncExternalStore(checker.subscribe, checker.get);

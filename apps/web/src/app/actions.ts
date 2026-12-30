@@ -186,6 +186,9 @@ export class Actions {
     this.notify(`Fastened ${plural(r.fastened, "hole stack")}: ${plural(r.screws, "screw")}${r.nuts ? ` and ${plural(r.nuts, "nut")}` : ""}.${left}`);
   };
 
+  /** Kit mode (ADR 0011): the set the model is built from; undoable, saved with the model. */
+  setKit = (id: string | null) => this.store.edit((m) => ((m.kit ?? null) === id ? m : { ...m, kit: id }));
+
   /** Selects the parts of a check result and brings them into view. */
   showIssue = (tops: string[]) => {
     this.store.select(tops);

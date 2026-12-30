@@ -4,6 +4,7 @@
 import {
   BoxSelect,
   Boxes,
+  ClipboardList,
   Check,
   Copy,
   EyeOff,
@@ -31,7 +32,9 @@ import {
   X,
   ShieldCheck,
 } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { kitUsage } from "../library/kits";
+import { BomDialog } from "./BomDialog";
 import type { Library, LibraryPart } from "../library/library";
 import { ensureConnectors } from "../library/library";
 import { flatten, getAssembly, MAIN, partCount } from "../editor/model";
@@ -57,7 +60,7 @@ interface Core {
   checker: Checker;
 }
 
-type Panel = "none" | "parts" | "model" | "checks" | "menu";
+type Panel = "none" | "parts" | "model" | "checks" | "menu" | "bom";
 
 declare global {
   interface Window {
@@ -171,7 +174,8 @@ export function Builder({ library }: { library: Library }) {
     };
   }, [library]);
 
-  useKeyboard(core);
+  const openBom = useMemo(() => () => setBomOpen(true), []);
+  useKeyboard(core, openBom);
 
   // Drop a .scft file anywhere to open it.
   useEffect(() => {
@@ -198,6 +202,13 @@ export function Builder({ library }: { library: Library }) {
   }, [toast]);
 
   const touch = isTouchLayout(layout);
+  const [bomOpen, setBomOpen] = useState(false);
+  const model = useEditorMaybe(core, (s) => s.model);
+  const kitId = model?.kit ?? null;
+  const usage = useMemo(() => {
+    const kit = kitId ? library.kits.find((k) => k.id === kitId) : undefined;
+    return kit && model ? kitUsage(kit, flatten(model, MAIN).map((p) => p.part)) : null;
+  }, [kitId, model, library]);
 
   const pick = (part: LibraryPart, e: React.PointerEvent) => {
     if (!core) return;
@@ -219,12 +230,12 @@ export function Builder({ library }: { library: Library }) {
 
   return (
     <div className={`app layout-${layout}`}>
-      {core && <TopBar core={core} layout={layout} panel={panel} setPanel={setPanel} />}
+      {core && <TopBar core={core} layout={layout} panel={panel} setPanel={setPanel} openBom={() => setBomOpen(true)} />}
       <div className="main">
         {core && (layout === "desktop" || panel === "parts") && (
           <aside className={`side side-left ${layout !== "desktop" ? "drawer" : ""}`}>
             {layout !== "desktop" && <DrawerHeader title="Parts" onClose={() => setPanel("none")} />}
-            <Palette library={library} touch={touch} onPick={pick} />
+            <Palette library={library} touch={touch} onPick={pick} kitId={kitId} usage={usage} onKit={core.actions.setKit} />
           </aside>
         )}
         <div className="viewport" ref={host}>
@@ -246,7 +257,8 @@ export function Builder({ library }: { library: Library }) {
       </div>
       {core && layout === "desktop" && <StatusBar core={core} />}
       {core && layout === "phone" && <PhoneBar core={core} panel={panel} setPanel={setPanel} />}
-      {core && panel === "menu" && <FileMenu core={core} close={() => setPanel("none")} />}
+      {core && panel === "menu" && <FileMenu core={core} close={() => setPanel("none")} openBom={() => setBomOpen(true)} />}
+      {core && bomOpen && <BomDialog store={core.store} library={library} onClose={() => setBomOpen(false)} notify={(text, kind = "info") => setToast({ text, kind, id: Date.now() })} />}
       <span data-testid="core-version" hidden>
         {coreVersion}
       </span>
@@ -296,6 +308,12 @@ function DrawerHeader({ title, onClose }: { title: string; onClose: () => void }
   );
 }
 
+/** Editor state before the core exists (first render) reads as undefined. */
+function useEditorMaybe<T>(core: Core | null, pick: (s: ReturnType<EditorStore["get"]>) => T): T | undefined {
+  return useSyncExternalStore(core?.store.subscribe ?? noSubscribe, () => (core ? pick(core.store.get()) : undefined));
+}
+const noSubscribe = () => () => {};
+
 function useController<T>(ctl: Controller, pick: (s: ReturnType<Controller["get"]>) => T): T {
   return useSyncExternalStore(ctl.subscribe, () => pick(ctl.get()));
 }
@@ -306,7 +324,7 @@ const TOOLS: { tool: Tool; label: string; icon: React.ReactNode; key: string }[]
   { tool: "rotate", label: "Rotate", icon: <Rotate3d size={18} />, key: "E" },
 ];
 
-function TopBar({ core, layout, panel, setPanel }: { core: Core; layout: Layout; panel: string; setPanel: (p: Panel) => void }) {
+function TopBar({ core, layout, panel, setPanel, openBom }: { core: Core; layout: Layout; panel: string; setPanel: (p: Panel) => void; openBom: () => void }) {
   const { store, actions } = core;
   const canUndo = useEditor(store, (s) => s.canUndo);
   const canRedo = useEditor(store, (s) => s.canRedo);
@@ -394,6 +412,16 @@ function TopBar({ core, layout, panel, setPanel }: { core: Core; layout: Layout;
       <button className="icon-btn" title="Zoom to fit (F)" aria-label="Zoom to fit" onClick={actions.frameAll}>
         <ScanEye size={18} />
       </button>
+      {layout === "desktop" && (
+        <button className="btn" title="Parts list, export and store cart (L)" onClick={openBom}>
+          <ClipboardList size={18} /> Parts list
+        </button>
+      )}
+      {layout === "tablet" && (
+        <button className="icon-btn" title="Parts list, export and store cart" aria-label="Parts list" onClick={openBom}>
+          <ClipboardList size={18} />
+        </button>
+      )}
       {layout === "tablet" && (
         <>
           <button className={`btn ${panel === "parts" ? "active" : ""}`} onClick={() => setPanel(panel === "parts" ? "none" : "parts")}>
@@ -580,7 +608,7 @@ function PhoneBar({ core, panel, setPanel }: { core: Core; panel: string; setPan
   );
 }
 
-function FileMenu({ core, close }: { core: Core; close: () => void }) {
+function FileMenu({ core, close, openBom }: { core: Core; close: () => void; openBom: () => void }) {
   const { actions, store } = core;
   const spinStep = useEditor(store, (s) => s.spinStep);
   const isolating = useEditor(store, (s) => !!s.isolate);
@@ -600,6 +628,9 @@ function FileMenu({ core, close }: { core: Core; close: () => void }) {
         <button onClick={run(() => actions.save())}>
           <Save size={20} /> Save
         </button>
+        <button onClick={run(openBom)}>
+          <ClipboardList size={20} /> Parts list
+        </button>
         <button onClick={run(actions.showAll)}>
           <EyeOff size={20} /> Show all{isolating ? " (end isolate)" : ""}
         </button>
@@ -618,7 +649,7 @@ function FileMenu({ core, close }: { core: Core; close: () => void }) {
   );
 }
 
-function useKeyboard(core: Core | null) {
+function useKeyboard(core: Core | null, openBom: () => void) {
   useEffect(() => {
     if (!core) return;
     const { store, ctl, actions } = core;
@@ -658,6 +689,7 @@ function useKeyboard(core: Core | null) {
         else if (k === "i") actions.isolate();
         else if (k === "g") e.shiftKey ? actions.ungroup() : actions.group();
         else if (k === "b") void actions.fasten();
+        else if (k === "l") openBom();
         else if (k === "f") actions.frameSelection();
         else if (k === "q") store.setTool("select");
         else if (k === "w") store.setTool("move");
@@ -670,6 +702,6 @@ function useKeyboard(core: Core | null) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [core]);
+  }, [core, openBom]);
 }
 

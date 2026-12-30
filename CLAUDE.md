@@ -15,7 +15,7 @@ Milestones run in order M0 → M8; **M1 (the complete parts library) must be fin
   - `window.__sc` exposes the store, view, controller and actions; e2e tests drive the builder through it.
 - `crates/core/` — Rust geometry core, compiled to WASM (`pnpm wasm` → `apps/web/src/wasm/`, git-ignored) and run natively for tests.
 - `public/parts/` — generated part assets (`<id>.glb`, `<id>.lod.glb`, `<id>.json`, `index.json`), written by the parts admin (`admin.html`), committed and deployed. Format: `apps/web/src/parts/partFile.ts`.
-- `public/kits/` — kit definitions. `tools/` — WASM build script. `crates/oracle/` — connector oracle against Studio `.conn` files.
+- `public/kits/index.json` — kits for kit mode (ADR 0011); `pnpm --filter @studiocraft/web kits:import <Studio palette file> --id … --name … --product …` creates one, keeping quantities already filled in. `tools/` — WASM build script. `crates/oracle/` — connector oracle against Studio `.conn` files.
 
 ## Commands
 

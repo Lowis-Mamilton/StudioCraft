@@ -9,10 +9,11 @@ import { analyzeJoints, type JointGraph, type JointPart, type PartRole } from ".
 import { addItems, flatten, type FlatPart, type Item, uid } from "../editor/model";
 import type { SnapConnector } from "../editor/snap";
 import type { EditorStore } from "../editor/store";
+import { kitUsage, overLimit } from "../library/kits";
 import { connectorsOf, ensureConnectors, type Library, type LibraryPart } from "../library/library";
 import { type Viewport, worldConnector } from "../viewport/Viewport";
 
-export type IssueKind = "collision" | "floating" | "turn" | "unfastened" | "duplicate";
+export type IssueKind = "collision" | "floating" | "turn" | "unfastened" | "duplicate" | "kit";
 
 export interface Issue {
   id: string;
@@ -125,7 +126,7 @@ export class Checker {
     const ta = performance.now();
     const graph = analyzeJoints(parts);
     const t1 = performance.now();
-    const base = this.issuesOf(graph, parts);
+    const base = [...this.kitIssues(), ...this.issuesOf(graph, parts)];
     this.set({ running: false, colliding: true, issues: base, unfastened: graph.stacks.filter((st) => !st.fastened).length });
 
     const joined = new Set(graph.joints.map((j) => [j.shaft.owner, j.hole.owner].sort().join("|")));
@@ -145,6 +146,22 @@ export class Checker {
       tops: [...new Set([topOf.get(a)!, topOf.get(b)!])],
     }));
     this.set({ colliding: false, issues: [...collisions, ...base], timing: { connectors: ta - t0, joints: t1 - ta, collisions: performance.now() - t1 } });
+  }
+
+  /** Parts beyond the chosen kit: not in it, or more than it has. Counted over the whole model. */
+  private kitIssues(): Issue[] {
+    const s = this.store.get();
+    const kit = s.model.kit ? this.library.kits.find((k) => k.id === s.model.kit) : undefined;
+    if (!kit) return [];
+    const here = flatten(s.model, s.editing);
+    const used = flatten(s.model, "main").map((p) => p.part);
+    const out: Issue[] = [];
+    for (const u of kitUsage(kit, used).values()) {
+      if (u.qty !== 0 && !overLimit(u)) continue;
+      const text = u.qty === 0 ? `${this.nameOf(u.part)} is not in ${kit.name}${u.used > 1 ? ` (${u.used} used)` : ""}` : `${this.nameOf(u.part)}: ${u.used} used, ${kit.name} has ${u.qty}`;
+      out.push({ id: `k:${u.part}`, kind: "kit", text, tops: [...new Set(here.filter((p) => p.part === u.part).map((p) => p.top))] });
+    }
+    return out;
   }
 
   private nameOf(part: string) {

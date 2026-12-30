@@ -9,8 +9,11 @@ export interface Product {
   name: string;
   category: string;
   subCategory?: string;
-  price?: number;
-  weight?: number;
+  /** Numbers in products.json are often strings ("400"). */
+  price?: number | string;
+  weight?: number | string;
+  /** Minimum order quantity in the store. */
+  moq?: number | string;
   eol?: boolean;
   /** Explicit CAD file names in cad/; replaces the <code>.step lookup. */
   cad?: string[];

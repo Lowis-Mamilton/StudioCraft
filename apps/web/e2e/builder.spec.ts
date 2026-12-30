@@ -19,8 +19,8 @@ async function touchDrag(page: Page, from: { x: number; y: number }, to: { x: nu
 }
 
 async function openParts(page: Page, project: string) {
-  if (project === "phone") await page.getByRole("navigation", { name: "Tools" }).getByRole("button", { name: "Parts" }).click();
-  else if (project === "tablet") await page.getByRole("button", { name: "Parts" }).click();
+  if (project === "phone") await page.getByRole("navigation", { name: "Tools" }).getByRole("button", { name: "Parts", exact: true }).click();
+  else if (project === "tablet") await page.getByRole("button", { name: "Parts", exact: true }).click();
 }
 
 async function pickPart(page: Page, project: string, id: string) {
