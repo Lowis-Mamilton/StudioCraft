@@ -1,7 +1,7 @@
 // BOM exports (ADR 0011): Excel and PDF with part pictures. The libraries
 // load only when an export is asked for.
 
-import type { Bom } from "../editor/bom";
+import { type Bom, orderText } from "../editor/bom";
 import type { Library } from "../library/library";
 import { thumbnailUrl } from "../library/thumbnails";
 
@@ -43,13 +43,14 @@ export async function exportExcel(bom: Bom, modelName: string, library: Library)
     { header: "Name", key: "name", width: 44 },
     { header: "Category", key: "category", width: 20 },
     { header: "Qty in model", key: "qty", width: 12 },
-    { header: "Order qty", key: "order", width: 11 },
-    { header: "Unit price (NT$)", key: "price", width: 15 },
+    { header: "Pieces per pack", key: "pack", width: 15 },
+    { header: "Packs to order", key: "order", width: 14 },
+    { header: "Price per pack (NT$)", key: "price", width: 19 },
     { header: "Subtotal (NT$)", key: "subtotal", width: 15 },
   ];
   ws.getRow(1).font = { bold: true };
   for (const [i, r] of bom.rows.entries()) {
-    const row = ws.addRow({ code: r.product ?? `${r.key} (not in store)`, name: r.name, category: r.category, qty: r.qty, order: r.product ? r.orderQty : "", price: r.price ?? "", subtotal: r.subtotal ?? "" });
+    const row = ws.addRow({ code: r.product ?? `${r.key} (not in store)`, name: r.name, category: r.category, qty: r.qty, pack: r.product ? r.pack : "", order: r.product ? r.orderQty : "", price: r.price ?? "", subtotal: r.subtotal ?? "" });
     row.height = 48;
     row.alignment = { vertical: "middle", wrapText: true };
     const png = await picture(library, r.parts[0]!);
@@ -76,7 +77,7 @@ export async function exportPdf(bom: Bom, modelName: string, library: Library) {
     doc.setTextColor(0);
     y += 17;
     doc.setFont("helvetica", "bold").setFontSize(8.5);
-    const cols: [string, number, "left" | "right"][] = [["Code", M + 18, "left"], ["Name", M + 48, "left"], ["Qty", 150, "right"], ["Order", 164, "right"], ["Unit", 181, "right"], ["Subtotal", W - M, "right"]];
+    const cols: [string, number, "left" | "right"][] = [["Code", M + 18, "left"], ["Name", M + 48, "left"], ["Qty", 150, "right"], ["Order", 164, "right"], ["Price", 181, "right"], ["Subtotal", W - M, "right"]];
     for (const [t, x, align] of cols) doc.text(t, x, y, { align });
     doc.setDrawColor(200).line(M, y + 1.5, W - M, y + 1.5);
     y += 4;
@@ -94,10 +95,10 @@ export async function exportPdf(bom: Bom, modelName: string, library: Library) {
     doc.setFontSize(8.5);
     const mid = y + 8;
     doc.text(r.product ?? r.key, M + 18, mid);
-    const name = doc.splitTextToSize(r.product ? r.name : `${r.name} (not in store)`, 92) as string[];
+    const name = doc.splitTextToSize(!r.product ? `${r.name} (not in store)` : r.pack > 1 ? `${r.name} (pack of ${r.pack})` : r.name, 84) as string[];
     doc.text(name.slice(0, 2), M + 48, mid - (name.length > 1 ? 2 : 0));
     doc.text(String(r.qty), 150, mid, { align: "right" });
-    if (r.product) doc.text(String(r.orderQty), 164, mid, { align: "right" });
+    if (r.product) doc.text(orderText(r), 164, mid, { align: "right" });
     doc.text(money(r.price), 181, mid, { align: "right" });
     doc.text(money(r.subtotal), W - M, mid, { align: "right" });
     doc.setDrawColor(235).line(M, y + 15.5, W - M, y + 15.5);

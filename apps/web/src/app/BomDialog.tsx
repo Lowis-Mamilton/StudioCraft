@@ -3,7 +3,7 @@
 
 import { FileSpreadsheet, FileText, ShoppingCart, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { buildBom, cartHash } from "../editor/bom";
+import { buildBom, cartHash, orderText } from "../editor/bom";
 import { flatten, MAIN } from "../editor/model";
 import { type EditorStore, useEditor } from "../editor/store";
 import { CATALOG_BASE, type Library, NOT_IN_STORE } from "../library/library";
@@ -21,7 +21,7 @@ export function BomDialog({ store, library, onClose, notify }: { store: EditorSt
         (part, product) => {
           const lp = library.parts.get(part);
           const prod = product ? library.products.get(product) : undefined;
-          return { name: prod?.name ?? lp?.name ?? part, category: lp?.category ?? NOT_IN_STORE, price: prod?.price ?? lp?.price, moq: prod?.moq ?? lp?.moq };
+          return { name: prod?.name ?? lp?.name ?? part, category: lp?.category ?? NOT_IN_STORE, price: prod?.price, pack: prod?.pack, moq: prod?.moq };
         },
       ),
     [model, library],
@@ -71,10 +71,12 @@ export function BomDialog({ store, library, onClose, notify }: { store: EditorSt
                   <th>Code</th>
                   <th>Name</th>
                   <th className="num">Qty</th>
-                  <th className="num" title="The store's minimum order quantity applies">
+                  <th className="num" title="Packs to order; the store's minimum applies">
                     Order
                   </th>
-                  <th className="num">Unit</th>
+                  <th className="num" title="Price of one pack">
+                    Price
+                  </th>
                   <th className="num">Subtotal</th>
                 </tr>
               </thead>
@@ -88,9 +90,10 @@ export function BomDialog({ store, library, onClose, notify }: { store: EditorSt
                     <td>
                       {r.name}
                       {!r.product && <span className="muted"> · not in store</span>}
+                      {r.pack > 1 && <span className="muted"> · pack of {r.pack}</span>}
                     </td>
                     <td className="num">{r.qty}</td>
-                    <td className="num">{r.product ? r.orderQty : ""}</td>
+                    <td className="num">{r.product ? orderText(r) : ""}</td>
                     <td className="num">{money(r.price)}</td>
                     <td className="num">{money(r.subtotal)}</td>
                   </tr>

@@ -4,10 +4,10 @@
 import { expect, test } from "@playwright/test";
 
 const products = [
-  { code: "01-0009", name: "L Shaped Beam - 9 Hole", category: "L SHAPED BEAM", price: "240", moq: "1" },
+  { code: "01-0009", name: "L Shaped Beam - 9 Hole", category: "L SHAPED BEAM", price: "240", pack: 6, moq: "1" },
   { code: "02-0005", name: "Flat Beam - 5 Hole", category: "FLAT BEAM", price: "160", moq: "1" },
   { code: "01-0003", name: "L Shaped Beam - 3 Hole", category: "L SHAPED BEAM", price: "120", moq: "1" },
-  { code: "11-4108", name: "M4 Button Head Screw - 8mm", category: "SCREW", price: "400", moq: "100" },
+  { code: "11-4108", name: "M4 Button Head Screw - 8mm", category: "SCREW", price: "400", moq: "100", specs: { Notes: "100 pcs / pack" } },
   { code: "11-4501", name: "M4 Hex Nut", category: "NUT", price: "100", moq: "100" },
 ];
 const categories = [{ name: "L SHAPED BEAM" }, { name: "FLAT BEAM" }, { name: "SCREW" }, { name: "NUT" }];
@@ -62,10 +62,11 @@ test("the parts list counts by product, exports Excel and PDF, and links to the 
   await expect(dialog.locator("tbody tr")).toHaveCount(3);
   await expect(dialog.locator("tbody tr").first()).toContainText("01-0009");
   await expect(dialog).toContainText("4 pieces");
-  // 2 × 240 + 160 + 100 screws (minimum order) × 400
-  await expect(dialog).toContainText("NT$40,640");
+  // One pack each: 6 beams at 240, a flat beam at 160, 100 screws at 400.
+  await expect(dialog).toContainText("total NT$800");
+  await expect(dialog.locator("tbody tr").last()).toContainText("pack of 100");
   const cart = dialog.getByRole("link", { name: /Add to MATRIX Store cart/ });
-  await expect(cart).toHaveAttribute("href", /MATRIX-BOM-GENERATOR\/#cart\/01-0009:2,02-0005:1,11-4108:100$/);
+  await expect(cart).toHaveAttribute("href", /MATRIX-BOM-GENERATOR\/#cart\/01-0009:1,02-0005:1,11-4108:1$/);
 
   if (info.project.name !== "desktop") return; // downloads once is enough
   const [xlsx] = await Promise.all([page.waitForEvent("download"), dialog.getByRole("button", { name: "Excel" }).click()]);

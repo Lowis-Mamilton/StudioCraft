@@ -2,7 +2,7 @@
 // merged with the shared MATRIX catalog (products.json, categories.json,
 // ADR 0003). Part files with connectors are loaded on demand.
 
-import type { Category, Product } from "../parts/catalog";
+import { type Category, packOf, type Product } from "../parts/catalog";
 import type { PartConnector, PartFile, PartIndex, Vec3 } from "../parts/partFile";
 import { type Kit, loadKits } from "./kits";
 
@@ -22,9 +22,6 @@ export interface LibraryPart {
   lod: string;
   bounds: { min: Vec3; max: Vec3 };
   triangles: number;
-  /** Store price (NT$) and minimum order quantity, when the catalog has them. */
-  price?: number;
-  moq?: number;
 }
 
 export interface LibraryCategory {
@@ -39,8 +36,8 @@ export interface Library {
   catalog: "live" | "cached" | "none";
   /** MATRIX sets for kit mode (ADR 0011). */
   kits: Kit[];
-  /** Store product names by code (also for products without a 3D part). */
-  products: Map<string, { name: string; price?: number; moq?: number }>;
+  /** Store products by code (also those without a 3D part): price per pack in NT$, pieces per pack, minimum packs. */
+  products: Map<string, { name: string; price?: number; pack: number; moq: number }>;
 }
 
 const num = (v: unknown) => {
@@ -73,8 +70,6 @@ export function buildLibrary(index: PartIndex, catalog: CatalogData | null, sour
       lod: e.lod,
       bounds: e.bounds,
       triangles: e.triangles,
-      price: num(product?.price),
-      moq: num(product?.moq),
     };
     parts.set(e.id, part);
     if (!groups.has(category)) groups.set(category, []);
@@ -90,7 +85,7 @@ export function buildLibrary(index: PartIndex, catalog: CatalogData | null, sour
   const categories = [...groups.entries()]
     .map(([name, list]) => ({ name, parts: list.sort((a, b) => (a.productCode ?? a.id).localeCompare(b.productCode ?? b.id, "en", { numeric: true })) }))
     .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
-  const products = new Map((catalog?.products ?? []).map((p) => [p.code, { name: p.name, price: num(p.price), moq: num(p.moq) }]));
+  const products = new Map((catalog?.products ?? []).map((p) => [p.code, { name: p.name, price: num(p.price), ...packOf(p) }]));
   return { parts, categories, catalog: source, kits, products };
 }
 

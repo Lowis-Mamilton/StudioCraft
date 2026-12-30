@@ -12,8 +12,11 @@ export interface Product {
   /** Numbers in products.json are often strings ("400"). */
   price?: number | string;
   weight?: number | string;
-  /** Minimum order quantity in the store. */
+  /** Pieces in one sales unit; price, moq and cart quantities count units. */
+  pack?: number | string;
+  /** Minimum order quantity in the store, in units. */
   moq?: number | string;
+  specs?: Record<string, string>;
   eol?: boolean;
   /** Explicit CAD file names in cad/; replaces the <code>.step lookup. */
   cad?: string[];
@@ -24,6 +27,20 @@ export interface Product {
 export interface Category {
   name: string;
   sub?: string[];
+}
+
+/**
+ * Pieces per sales unit and the minimum number of units. Catalogs without a
+ * `pack` field say it in the Notes spec ("Pack of 6", "100 pcs / pack"), and
+ * gave screws the pack size as their minimum, which would mean 100 packs.
+ */
+export function packOf(p: Pick<Product, "pack" | "moq" | "specs">): { pack: number; moq: number } {
+  const whole = (v: unknown) => Math.max(1, Math.floor(Number(v)) || 1);
+  const moq = whole(p.moq);
+  if (p.pack !== undefined) return { pack: whole(p.pack), moq };
+  const m = /\b(?:pack|set) of (\d+)|(\d+) ?pcs \/ ?(?:pack|set)/i.exec(p.specs?.Notes ?? "");
+  const pack = whole(m?.[1] ?? m?.[2]);
+  return { pack, moq: pack > 1 && moq === pack ? 1 : moq };
 }
 
 /** One STEP file to convert into a part. */

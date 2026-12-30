@@ -88,8 +88,8 @@ StudioCraft 是一套**只給 MATRIX 零件用**的網頁建模工具：打開�
 - 設計見 ADR 0011。套組數量目前未知（Studio 面板檔只有零件清單），由 MATRIX 人員填入 `public/kits/index.json`。
 
 ### M5 BOM
-- 依商品代號彙總，匯出 Excel 與 PDF（圖片、代號、名稱、數量、單價）。
-- 「Add to MATRIX Store cart」按鈕：開啟商店並帶入數量（商店端需支援 `#cart/<code>:<qty>,…`）。
+- 依商品代號彙總，匯出 Excel 與 PDF（圖片、代號、名稱、用量、訂購包數、每包價格）。商店以包計價，用量無條件進位成整包。
+- 「Add to MATRIX Store cart」按鈕：開啟商店並帶入數量（商店端需支援 `#cart/<code>:<packs>,…`）。
 - 設計見 ADR 0011。驗收：`e2e/bom.spec.ts`、`bom.test.ts`。
 
 ### M6 說明書
