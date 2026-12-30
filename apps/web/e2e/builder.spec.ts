@@ -150,9 +150,38 @@ test("undo, redo, delete and autosave restore", async ({ page }, info) => {
   await expect.poll(async () => (await items(page)).length).toBe(0);
   await page.keyboard.press("Control+z");
   await expect.poll(async () => (await items(page)).length).toBe(1);
-  // The browser save lands one second after the last change; a reload restores it.
-  await page.waitForTimeout(1500);
+  // The browser save lands a second after the last change; a reload restores it.
+  const saved = () =>
+    page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          const req = indexedDB.open("studiocraft");
+          req.onsuccess = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains("autosave")) return resolve(-1);
+            const get = db.transaction("autosave").objectStore("autosave").get("current");
+            get.onsuccess = () => resolve((get.result?.model.main.items.length as number | undefined) ?? -1);
+            get.onerror = () => resolve(-1);
+          };
+          req.onerror = () => resolve(-1);
+        }),
+    );
+  await expect.poll(saved, { timeout: 15_000 }).toBe(1);
   await page.reload();
   await expect.poll(async () => (await page.evaluate(() => window.__sc?.store.get().model.main.items.length ?? -1))).toBe(1);
   await expect(page.getByRole("status")).toContainText("Restored");
+});
+
+test("a reload right after a change keeps it", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "layout independent");
+  await page.goto("/");
+  await expect(page.locator(".viewport canvas")).toBeVisible();
+  await page.evaluate(async () => {
+    const sc = window.__sc!;
+    await sc.ctl.placePart("01-0005");
+    sc.ctl.commit();
+  });
+  // Well within the one-second delay: leaving the page saves at once.
+  await page.reload();
+  await expect.poll(async () => await page.evaluate(() => window.__sc?.store.get().model.main.items.length ?? -1)).toBe(1);
 });

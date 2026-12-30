@@ -127,13 +127,36 @@ export function forgetFileHandle() {
 const DB = "studiocraft";
 const STORE = "autosave";
 
+// One connection kept open: a save made while the page is being left must be
+// issued synchronously, with no time to open the database first.
+let conn: IDBDatabase | null = null;
+let opening: Promise<IDBDatabase> | null = null;
+
 function db(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
+  if (conn) return Promise.resolve(conn);
+  opening ??= new Promise<IDBDatabase>((resolve, reject) => {
     const req = indexedDB.open(DB, 1);
     req.onupgradeneeded = () => req.result.createObjectStore(STORE);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+    req.onsuccess = () => {
+      const d = req.result;
+      const drop = () => {
+        conn = null;
+        opening = null;
+      };
+      d.onversionchange = () => {
+        d.close();
+        drop();
+      };
+      d.onclose = drop;
+      conn = d;
+      resolve(d);
+    };
+    req.onerror = () => {
+      opening = null;
+      reject(req.error);
+    };
   });
+  return opening;
 }
 
 export interface Autosave {
@@ -143,15 +166,18 @@ export interface Autosave {
   savedAt: string;
 }
 
-export async function writeAutosave(data: Autosave): Promise<void> {
-  const d = await db();
-  await new Promise<void>((resolve, reject) => {
-    const tx = d.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).put(data, "current");
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-  d.close();
+export function writeAutosave(data: Autosave): Promise<void> {
+  const put = (d: IDBDatabase) =>
+    new Promise<void>((resolve, reject) => {
+      const tx = d.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(data, "current");
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+      tx.commit?.();
+    });
+  // Synchronous when the connection is open (always, after the startup read).
+  return conn ? put(conn) : db().then(put);
 }
 
 export async function readAutosave(): Promise<Autosave | null> {
@@ -162,7 +188,6 @@ export async function readAutosave(): Promise<Autosave | null> {
       req.onsuccess = () => resolve(req.result as Autosave | undefined);
       req.onerror = () => reject(req.error);
     });
-    d.close();
     if (!value) return null;
     return { ...value, model: parseModel(value.model) };
   } catch (e) {

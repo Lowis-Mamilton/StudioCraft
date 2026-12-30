@@ -93,18 +93,31 @@ export function Builder({ library }: { library: Library }) {
       void ensureConnectors(flatten(m, MAIN).map((p) => p.part)).then(() => view.requestRender());
     });
 
-    // Automatic browser save, one second after the last change.
+    // Automatic browser save, one second after the last change, and right
+    // away when the page is left or hidden so a quick reload loses nothing.
     let timer = 0;
     let lastSaved: unknown = null;
-    const unsubSave = store.subscribe(() => {
+    const saveNow = () => {
+      clearTimeout(timer);
+      timer = 0;
       const s = store.get();
       if (s.model === lastSaved) return;
+      lastSaved = s.model;
+      void writeAutosave({ model: s.model, fileName: s.fileName, dirty: s.dirty, savedAt: new Date().toISOString() }).catch((e) => console.warn("Autosave failed", e));
+    };
+    const unsubSave = store.subscribe(() => {
+      if (store.get().model === lastSaved) return;
       clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        lastSaved = s.model;
-        void writeAutosave({ model: s.model, fileName: s.fileName, dirty: s.dirty, savedAt: new Date().toISOString() }).catch((e) => console.warn("Autosave failed", e));
-      }, 1000);
+      timer = window.setTimeout(saveNow, 1000);
     });
+    const flush = () => {
+      if (timer) saveNow();
+    };
+    const onHidden = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onHidden);
 
     const bench = new URLSearchParams(location.search).get("bench");
     if (bench) {
@@ -139,6 +152,8 @@ export function Builder({ library }: { library: Library }) {
       unsubscribe();
       unsubConnectors();
       unsubSave();
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onHidden);
       clearTimeout(timer);
       ctl.dispose();
       view.dispose();
