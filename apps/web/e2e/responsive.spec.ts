@@ -54,6 +54,8 @@ for (const [name, width, height] of SIZES) {
     test.setTimeout(120_000);
     await page.setViewportSize({ width, height });
     await page.goto("/");
+    // Devices have their own fonts: leave room for a wide one.
+    await page.addStyleTag({ content: ":root, .render-backdrop { font-family: Verdana, 'DejaVu Sans', sans-serif !important; }" });
     await expect(page.locator(".viewport canvas")).toBeVisible();
     await expect(page.locator(".topbar")).toBeVisible();
     const found: string[] = [];
