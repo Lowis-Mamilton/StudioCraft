@@ -9,7 +9,7 @@ import type { Plugin } from "vite";
 /** Needed to open the app and use everything in it, except the parts. Not the parts admin and its STEP converter. */
 export const inShell = (path: string) =>
   (/^assets\//.test(path) && !/^assets\/(admin-|convertWorker-|occt-)/.test(path)) ||
-  (/^(brand|examples|kits|io)\/.*\.(png|scft|json)$/.test(path) && path !== "brand/icon-maskable-512.png") ||
+  (/^(brand|examples|kits|io)\/.*\.(png|scft|json)$/.test(path) && path !== "brand/app-icon-maskable-512.png") ||
   ["index.html", "manifest.webmanifest", "parts/index.json"].includes(path);
 
 /** Saved when used: the parts' meshes and connectors. */

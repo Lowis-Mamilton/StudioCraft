@@ -36,6 +36,15 @@
 
 `public/brand/` 由商店 repo 的官方圖檔（`MATRIX-BOM-GENERATOR/img/Matrix-icon.png`、`Matrix-icon-2.png`）去背、裁切與改單色而來，沒有重畫。換 logo 時換掉這裡的檔案即可；分享縮圖 `public/about/card.jpg` 要重做。
 
+## App 圖示（2026-12-31）
+
+原本的 App 圖示直接用 MATRIX 的公司標誌，看不出是哪個產品，縮到分頁大小時也糊掉。改成 StudioCraft 專用的圖示：
+
+- 三支樑用兩顆螺絲接成一個 **S**：圓頭連桿與關節的留縫沿用 MATRIX 標誌裡手臂的畫法，底色是 MATRIX 藍，螺絲是橘色（「正在組裝的東西」）。
+- 64 px 以下用簡化版：拿掉小孔與六角孔、間隙加寬，16 px 仍看得出 S。
+- 由 `apps/web/tools/icons.ts` 畫出 SVG 原稿與各尺寸 PNG（分頁、iPhone／iPad、Android 可裁切版、Windows）。改圖示時要換檔名，已安裝的 App 才會更新。
+- 只代表 App。介面頂端、介紹頁與說明書仍用 MATRIX 官方 logo。
+
 ## 影響
 
 - 驗收：`e2e/workspace.spec.ts`（新功能，三種裝置）、`e2e/responsive.spec.ts`（13 種尺寸，每個控制項都看得到、按得到）。
