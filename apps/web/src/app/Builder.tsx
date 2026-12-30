@@ -4,6 +4,7 @@
 import {
   BoxSelect,
   Boxes,
+  Aperture,
   BookOpen,
   ClipboardList,
   Check,
@@ -34,10 +35,13 @@ import {
   X,
   ShieldCheck,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { kitUsage } from "../library/kits";
 import { BomDialog } from "./BomDialog";
 import { type InstrView, InstructionsBar, InstructionsPanel } from "./InstructionsPanel";
+
+// The path tracer is big; it loads when Render is first opened (ADR 0009).
+const RenderDialog = lazy(() => import("../render/RenderDialog"));
 import type { Library, LibraryPart } from "../library/library";
 import { ensureConnectors } from "../library/library";
 import { flatten, getAssembly, MAIN, partCount } from "../editor/model";
@@ -192,6 +196,8 @@ export function Builder({ library }: { library: Library }) {
   const openBom = useMemo(() => () => setBomOpen(true), []);
   const [instrOpen, setInstrOpen] = useState(false);
   const openInstr = useMemo(() => () => setInstrOpen(true), []);
+  const [renderOpen, setRenderOpen] = useState(false);
+  const openRender = useMemo(() => () => setRenderOpen(true), []);
   useKeyboard(instrOpen ? null : core, openBom);
 
   // Drop a .scft (or Studio .io) file anywhere to open it.
@@ -253,7 +259,7 @@ export function Builder({ library }: { library: Library }) {
 
   return (
     <div className={`app layout-${layout} ${instrOpen ? "instr-mode" : ""}`}>
-      {core && (instrOpen ? <InstructionsBar store={core.store} actions={core.actions} onClose={closeInstr} /> : <TopBar core={core} layout={layout} panel={panel} setPanel={setPanel} openBom={openBom} openInstr={openInstr} />)}
+      {core && (instrOpen ? <InstructionsBar store={core.store} actions={core.actions} onClose={closeInstr} /> : <TopBar core={core} layout={layout} panel={panel} setPanel={setPanel} openBom={openBom} openInstr={openInstr} openRender={openRender} />)}
       <div className="main">
         {instrOpen && layout === "desktop" && <aside className="side side-left">{instrPanel}</aside>}
         {core && !instrOpen && (layout === "desktop" || panel === "parts") && (
@@ -282,7 +288,12 @@ export function Builder({ library }: { library: Library }) {
       {instrOpen && layout !== "desktop" && <div className="instr-sheet">{instrPanel}</div>}
       {core && layout === "desktop" && !instrOpen && <StatusBar core={core} />}
       {core && layout === "phone" && !instrOpen && <PhoneBar core={core} panel={panel} setPanel={setPanel} />}
-      {core && panel === "menu" && <FileMenu core={core} close={() => setPanel("none")} openBom={openBom} openInstr={() => (setPanel("none"), openInstr())} />}
+      {core && panel === "menu" && <FileMenu core={core} close={() => setPanel("none")} openBom={openBom} openInstr={() => (setPanel("none"), openInstr())} openRender={openRender} />}
+      {core && renderOpen && (
+        <Suspense fallback={null}>
+          <RenderDialog items={renderItems(core)} library={library} camera={core.view.camera} onClose={() => setRenderOpen(false)} fileName={core.store.get().model.name || "StudioCraft render"} />
+        </Suspense>
+      )}
       {core && bomOpen && <BomDialog store={core.store} library={library} onClose={() => setBomOpen(false)} notify={notifyToast} />}
       <span data-testid="core-version" hidden>
         {coreVersion}
@@ -349,7 +360,23 @@ const TOOLS: { tool: Tool; label: string; icon: React.ReactNode; key: string }[]
   { tool: "rotate", label: "Rotate", icon: <Rotate3d size={18} />, key: "E" },
 ];
 
-function TopBar({ core, layout, panel, setPanel, openBom, openInstr }: { core: Core; layout: Layout; panel: string; setPanel: (p: Panel) => void; openBom: () => void; openInstr: () => void }) {
+function TopBar({
+  core,
+  layout,
+  panel,
+  setPanel,
+  openBom,
+  openInstr,
+  openRender,
+}: {
+  core: Core;
+  layout: Layout;
+  panel: string;
+  setPanel: (p: Panel) => void;
+  openBom: () => void;
+  openInstr: () => void;
+  openRender: () => void;
+}) {
   const { store, actions } = core;
   const canUndo = useEditor(store, (s) => s.canUndo);
   const canRedo = useEditor(store, (s) => s.canRedo);
@@ -442,6 +469,9 @@ function TopBar({ core, layout, panel, setPanel, openBom, openInstr }: { core: C
       </button>
       {layout === "desktop" && (
         <>
+          <button className="btn" title="Realistic picture of the model (path traced)" onClick={openRender}>
+            <Aperture size={18} /> Render
+          </button>
           <button className="btn" title="Building instructions and PDF" onClick={() => (setPanel("none"), openInstr())}>
             <BookOpen size={18} /> Instructions
           </button>
@@ -452,6 +482,9 @@ function TopBar({ core, layout, panel, setPanel, openBom, openInstr }: { core: C
       )}
       {layout === "tablet" && (
         <>
+          <button className="icon-btn" title="Realistic picture of the model" aria-label="Render" onClick={openRender}>
+            <Aperture size={18} />
+          </button>
           <button className="icon-btn" title="Building instructions" aria-label="Instructions" onClick={() => (setPanel("none"), openInstr())}>
             <BookOpen size={18} />
           </button>
@@ -646,7 +679,7 @@ function PhoneBar({ core, panel, setPanel }: { core: Core; panel: string; setPan
   );
 }
 
-function FileMenu({ core, close, openBom, openInstr }: { core: Core; close: () => void; openBom: () => void; openInstr: () => void }) {
+function FileMenu({ core, close, openBom, openInstr, openRender }: { core: Core; close: () => void; openBom: () => void; openInstr: () => void; openRender: () => void }) {
   const { actions, store } = core;
   const spinStep = useEditor(store, (s) => s.spinStep);
   const isolating = useEditor(store, (s) => !!s.isolate);
@@ -674,6 +707,9 @@ function FileMenu({ core, close, openBom, openInstr }: { core: Core; close: () =
         </button>
         <button onClick={openInstr}>
           <BookOpen size={20} /> Instructions
+        </button>
+        <button onClick={run(openRender)}>
+          <Aperture size={20} /> Render
         </button>
         <button onClick={run(actions.showAll)}>
           <EyeOff size={20} /> Show all{isolating ? " (end isolate)" : ""}
@@ -749,3 +785,9 @@ function useKeyboard(core: Core | null, openBom: () => void) {
   }, [core, openBom]);
 }
 
+
+/** What the render shows: the edited assembly as on screen (hidden and isolated parts respected). */
+function renderItems(core: Core) {
+  const s = core.store.get();
+  return flatten(s.model, s.editing).map((p) => ({ part: p.part, matrix: p.matrix, hidden: p.hidden || (!!s.isolate && !s.isolate.has(p.top)) }));
+}
