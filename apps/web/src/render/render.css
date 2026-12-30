@@ -15,7 +15,8 @@
 
 .render-dialog {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   width: min(1180px, 100%);
   height: min(780px, 100%);
   overflow: hidden;
@@ -117,13 +118,24 @@
 .render-progress-text { overflow: hidden; font-size: 12px; color: var(--muted, #6b7280); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .render-error { color: var(--danger, #dc2626); }
 
-/* Phones: full screen, controls under the preview in two columns. */
-@media (max-width: 760px) {
+/* Touch: the dialog is outside the app's layout, so it sets its own sizes. */
+@media (pointer: coarse) {
+  .render-backdrop { --hit: 44px; font-size: 15px; }
+  .render-field select { font-size: 16px; } /* iOS zooms into smaller fields */
+}
+@media (max-height: 500px) {
   .render-backdrop { padding: 0; }
   .render-dialog { width: 100%; height: 100%; border-radius: 0; }
-  .render-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(180px, 1fr) auto; }
+  .render-stage { padding: 8px; }
+}
+
+/* Phones and upright tablets: full screen, controls under the preview in two columns. */
+@media (max-width: 1100px) and (orientation: portrait) {
+  .render-backdrop { padding: 0; }
+  .render-dialog { width: 100%; height: 100%; border-radius: 0; }
+  .render-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(150px, 1fr) fit-content(62%); }
   .render-stage { padding: 10px; }
-  .render-side { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px; overflow: visible; border-top: 1px solid var(--line, #dde1e7); border-left: 0; }
+  .render-side { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px; min-height: 0; border-top: 1px solid var(--line, #dde1e7); border-left: 0; }
   .render-wide { grid-column: 1 / -1; }
   .render-foot { flex-wrap: wrap; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
   .render-progress { flex-basis: 100%; }

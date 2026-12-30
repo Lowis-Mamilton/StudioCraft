@@ -8,7 +8,7 @@ import { partsBase, type LibraryPart } from "./library";
 import { loadPartMesh } from "./meshes";
 
 const SIZE = 128;
-const CACHE = "studiocraft-thumbs-v3";
+const CACHE = "studiocraft-thumbs-v4";
 
 let stage: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; holder: THREE.Group } | null = null;
 
@@ -17,10 +17,11 @@ function getStage() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setSize(SIZE, SIZE, false);
   renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 0.72; // white parts must stand out from the light tile
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.45;
   pmrem.dispose();
   const sun = new THREE.DirectionalLight(0xffffff, 2);
   sun.position.set(3, 6, 4);

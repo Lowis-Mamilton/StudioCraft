@@ -20,8 +20,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("kit mode limits the palette, counts parts and flags parts beyond the kit", async ({ page }, info) => {
-  test.skip(info.project.name === "phone", "the palette drawer is covered on desktop and tablet");
-  if (info.project.name === "tablet") await page.getByRole("button", { name: "Parts", exact: true }).click();
+  test.skip(info.project.name === "phone", "the palette is covered on desktop and tablet");
   await page.getByLabel("Kit").selectOption("missiongo");
   await expect(page.locator(".palette-grid .tile")).toHaveCount(27);
   await expect(page.getByText("quantities are not known yet")).toBeVisible();

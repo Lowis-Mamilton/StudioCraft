@@ -27,12 +27,11 @@ interface Props {
   actions: Actions;
   instr: { current: InstrView | null };
   library: Library;
-  touch: boolean;
   onClose: () => void;
   notify: (text: string, kind?: "info" | "error") => void;
 }
 
-export function InstructionsPanel({ store, view, ctl, actions, instr, library, touch, onClose, notify }: Props) {
+export function InstructionsPanel({ store, view, ctl, actions, instr, library, onClose, notify }: Props) {
   const model = useEditor(store, (s) => s.model);
   const selection = useEditor(store, (s) => s.selection);
   const [assembly, setAssembly] = useState(MAIN);
@@ -130,7 +129,7 @@ export function InstructionsPanel({ store, view, ctl, actions, instr, library, t
   const nameOf = (id: string) => (id === MAIN ? "Main model" : getAssembly(model, id).name);
 
   return (
-    <div className={`instr ${touch ? "instr-touch" : ""}`} aria-label="Instructions">
+    <div className="instr" aria-label="Instructions">
       <div className="instr-head">
         {assemblies.length > 1 ? (
           <select value={current} onChange={(e) => (setAssembly(e.target.value), setIndex(0))} aria-label="Assembly">
@@ -186,17 +185,15 @@ export function InstructionsPanel({ store, view, ctl, actions, instr, library, t
         </button>
       </div>
       {resolved?.added ? <p className="palette-note">{resolved.added} item(s) added after the steps were arranged are in the last step.</p> : null}
-      {!touch && (
-        <ol className="instr-list">
-          {steps.map((s, i) => (
-            <li key={i} className={i === at ? "active" : ""}>
-              <button onClick={() => go(i)}>
-                Step {i + 1} <span className="muted">· {s.items.length} item{s.items.length === 1 ? "" : "s"}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      )}
+      <ol className="instr-list">
+        {steps.map((s, i) => (
+          <li key={i} className={i === at ? "active" : ""}>
+            <button onClick={() => go(i)}>
+              Step {i + 1} <span className="muted">· {s.items.length} item{s.items.length === 1 ? "" : "s"}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
       <div className="instr-foot">
         <button className="btn primary" onClick={() => void exportPdf()} disabled={!!progress || !steps.length}>
           <FileDown size={16} /> {progress ?? "Export PDF"}

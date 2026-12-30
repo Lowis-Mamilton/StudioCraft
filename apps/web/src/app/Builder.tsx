@@ -54,7 +54,7 @@ import { Actions } from "./actions";
 import { Checker } from "./checks";
 import { ChecksPanel, useChecks } from "./ChecksPanel";
 import { buildBench, measureFps } from "./bench";
-import { isTouchLayout, type Layout, useLayout } from "./layout";
+import { currentLayout, isTouchLayout, type Layout, useLandscape, useLayout } from "./layout";
 import { ModelTree } from "./ModelTree";
 import { Palette } from "./Palette";
 import { TapButton } from "./TapButton";
@@ -80,10 +80,11 @@ declare global {
 
 export function Builder({ library }: { library: Library }) {
   const layout = useLayout();
+  const landscape = useLandscape();
   const host = useRef<HTMLDivElement>(null);
   const [core, setCore] = useState<Core | null>(null);
   const [toast, setToast] = useState<{ text: string; kind: "info" | "error"; id: number } | null>(null);
-  const [panel, setPanel] = useState<Panel>("none");
+  const [panel, setPanel] = useState<Panel>(() => homePanel(currentLayout()));
   const [rightTab, setRightTab] = useState<"model" | "checks">("model");
   const coreVersion = useCoreVersion();
 
@@ -225,7 +226,17 @@ export function Builder({ library }: { library: Library }) {
     return () => clearTimeout(t);
   }, [toast]);
 
+  // Turning the device or resizing the window can change the layout.
+  const shownLayout = useRef(layout);
+  useEffect(() => {
+    if (shownLayout.current === layout) return;
+    shownLayout.current = layout;
+    setPanel(homePanel(layout));
+  }, [layout]);
+
   const touch = isTouchLayout(layout);
+  // One place in the page for the instructions panel, so turning the device keeps the step.
+  const instrBeside = layout === "desktop" || (layout === "tablet" && landscape);
   const [bomOpen, setBomOpen] = useState(false);
   const model = useEditorMaybe(core, (s) => s.model);
   const kitId = model?.kit ?? null;
@@ -255,14 +266,14 @@ export function Builder({ library }: { library: Library }) {
   const notifyToast = (text: string, kind: "info" | "error" = "info") => setToast({ text, kind, id: Date.now() });
   const closeInstr = () => setInstrOpen(false);
   const instrPanel = core && instrOpen && (
-    <InstructionsPanel store={core.store} view={core.view} ctl={core.ctl} actions={core.actions} instr={core.instr} library={library} touch={touch} onClose={closeInstr} notify={notifyToast} />
+    <InstructionsPanel store={core.store} view={core.view} ctl={core.ctl} actions={core.actions} instr={core.instr} library={library} onClose={closeInstr} notify={notifyToast} />
   );
 
   return (
-    <div className={`app layout-${layout} ${instrOpen ? "instr-mode" : ""}`}>
+    <div className={`app layout-${layout} ${instrOpen ? `instr-mode ${instrBeside ? "instr-beside" : "instr-below"}` : ""}`}>
       {core && (instrOpen ? <InstructionsBar store={core.store} actions={core.actions} onClose={closeInstr} /> : <TopBar core={core} layout={layout} panel={panel} setPanel={setPanel} openBom={openBom} openInstr={openInstr} openRender={openRender} />)}
       <div className="main">
-        {instrOpen && layout === "desktop" && <aside className="side side-left">{instrPanel}</aside>}
+        {instrPanel && <aside className="side instr-side">{instrPanel}</aside>}
         {core && !instrOpen && (layout === "desktop" || panel === "parts") && (
           <aside className={`side side-left ${layout !== "desktop" ? "drawer" : ""}`}>
             {layout !== "desktop" && <DrawerHeader title="Parts" onClose={() => setPanel("none")} />}
@@ -271,6 +282,7 @@ export function Builder({ library }: { library: Library }) {
         )}
         <div className="viewport" ref={host}>
           {core && <BoxOverlay ctl={core.ctl} />}
+          {core && touch && !instrOpen && <EditingChip core={core} />}
           {core && !instrOpen && <PlacementBar core={core} touch={touch} />}
           {core && touch && !instrOpen && <SelectionBar core={core} layout={layout} />}
         </div>
@@ -286,7 +298,6 @@ export function Builder({ library }: { library: Library }) {
           </aside>
         )}
       </div>
-      {instrOpen && layout !== "desktop" && <div className="instr-sheet">{instrPanel}</div>}
       {core && layout === "desktop" && !instrOpen && <StatusBar core={core} />}
       {core && layout === "phone" && !instrOpen && <PhoneBar core={core} panel={panel} setPanel={setPanel} />}
       {core && panel === "menu" && <FileMenu core={core} close={() => setPanel("none")} openBom={openBom} openInstr={() => (setPanel("none"), openInstr())} openRender={openRender} />}
@@ -307,6 +318,9 @@ export function Builder({ library }: { library: Library }) {
     </div>
   );
 }
+
+/** Tablets have room for the parts beside the view; phones start with the view alone. */
+const homePanel = (layout: Layout): Panel => (layout === "tablet" ? "parts" : "none");
 
 function currentLodChoice() {
   const p = new URLSearchParams(location.search).get("lod");
@@ -387,17 +401,17 @@ function TopBar({
   const spinStep = useEditor(store, (s) => s.spinStep);
   const editing = useEditor(store, (s) => (s.editing === MAIN ? null : getAssembly(s.model, s.editing).name));
   const boxMode = useEditor(store, (s) => s.boxMode);
-  const phone = layout === "phone";
+  const desktop = layout === "desktop";
 
   return (
     <header className="topbar">
-      {phone ? (
+      {!desktop ? (
         <button className="icon-btn" aria-label="Menu" onClick={() => setPanel(panel === "menu" ? "none" : "menu")}>
           <Menu size={22} />
         </button>
       ) : (
         <span className="brand">
-          <Package size={20} /> StudioCraft
+          <Package size={20} /> <span className="brand-name">StudioCraft</span>
         </span>
       )}
       <input
@@ -408,12 +422,12 @@ function TopBar({
         title={dirty ? "Unsaved changes" : "Saved"}
       />
       {dirty && <span className="dirty-dot" title="Unsaved changes" />}
-      {editing && !phone && (
+      {editing && desktop && (
         <button className="btn crumb" onClick={actions.backToMain} title="Back to the main model">
-          Editing: {editing} ✕
+          <span className="crumb-name">Editing: {editing}</span> ✕
         </button>
       )}
-      {!phone && (
+      {desktop && (
         <div className="toolgroup">
           <button className="icon-btn" title="New (Ctrl+N)" aria-label="New" onClick={actions.newModel}>
             <FilePlus size={18} />
@@ -437,7 +451,7 @@ function TopBar({
           <Redo2 size={18} />
         </button>
       </div>
-      {!phone && (
+      {layout !== "phone" && (
         <div className="toolgroup" role="radiogroup" aria-label="Tool">
           {TOOLS.map((t) => (
             <button key={t.tool} className={`icon-btn ${tool === t.tool ? "active" : ""}`} title={`${t.label} (${t.key})`} aria-label={t.label} aria-pressed={tool === t.tool} onClick={() => store.setTool(t.tool)}>
@@ -453,8 +467,8 @@ function TopBar({
       )}
       {layout === "desktop" && <EditButtons core={core} />}
       <div className="spacer" />
-      {!phone && (
-        <label className="step-select" title="Rotation step while placing">
+      {layout !== "phone" && (
+        <label className="step-select if-wide" title="Rotation step while placing">
           <RotateCw size={15} />
           <select value={spinStep} onChange={(e) => store.setSpinStep(Number(e.target.value))} aria-label="Rotation step">
             {[90, 45, 15].map((d) => (
@@ -470,39 +484,39 @@ function TopBar({
       </button>
       {layout === "desktop" && (
         <>
-          <button className="btn" title="Realistic picture of the model (path traced)" onClick={openRender}>
-            <Aperture size={18} /> Render
+          <button className="btn" title="Realistic picture of the model (path traced)" aria-label="Render" onClick={openRender}>
+            <Aperture size={18} /> <span className="btn-text">Render</span>
           </button>
-          <button className="btn" title="Building instructions and PDF" onClick={() => (setPanel("none"), openInstr())}>
-            <BookOpen size={18} /> Instructions
+          <button className="btn" title="Building instructions and PDF" aria-label="Instructions" onClick={() => (setPanel("none"), openInstr())}>
+            <BookOpen size={18} /> <span className="btn-text">Instructions</span>
           </button>
-          <button className="btn" title="Parts list, export and store cart (L)" onClick={openBom}>
-            <ClipboardList size={18} /> Parts list
+          <button className="btn" title="Parts list, export and store cart (L)" aria-label="Parts list" onClick={openBom}>
+            <ClipboardList size={18} /> <span className="btn-text">Parts list</span>
           </button>
         </>
       )}
       {layout === "tablet" && (
         <>
-          <button className="icon-btn" title="Realistic picture of the model" aria-label="Render" onClick={openRender}>
+          <button className="icon-btn if-wide" title="Realistic picture of the model" aria-label="Render" onClick={openRender}>
             <Aperture size={18} />
           </button>
-          <button className="icon-btn" title="Building instructions" aria-label="Instructions" onClick={() => (setPanel("none"), openInstr())}>
+          <button className="icon-btn if-wide" title="Building instructions" aria-label="Instructions" onClick={() => (setPanel("none"), openInstr())}>
             <BookOpen size={18} />
           </button>
-          <button className="icon-btn" title="Parts list, export and store cart" aria-label="Parts list" onClick={openBom}>
+          <button className="icon-btn if-wide" title="Parts list, export and store cart" aria-label="Parts list" onClick={openBom}>
             <ClipboardList size={18} />
           </button>
         </>
       )}
       {layout === "tablet" && (
         <>
-          <button className={`btn ${panel === "parts" ? "active" : ""}`} onClick={() => setPanel(panel === "parts" ? "none" : "parts")}>
+          <button className={`panel-btn ${panel === "parts" ? "active" : ""}`} onClick={() => setPanel(panel === "parts" ? "none" : "parts")}>
             <Package size={18} /> Parts
           </button>
-          <button className={`btn ${panel === "model" ? "active" : ""}`} onClick={() => setPanel(panel === "model" ? "none" : "model")}>
+          <button className={`panel-btn ${panel === "model" ? "active" : ""}`} onClick={() => setPanel(panel === "model" ? "none" : "model")}>
             <Layers size={18} /> Model
           </button>
-          <button className={`btn ${panel === "checks" ? "active" : ""}`} onClick={() => setPanel(panel === "checks" ? "none" : "checks")}>
+          <button className={`panel-btn ${panel === "checks" ? "active" : ""}`} onClick={() => setPanel(panel === "checks" ? "none" : "checks")}>
             <ShieldCheck size={18} /> Checks <ChecksBadge checker={core.checker} />
           </button>
         </>
@@ -568,6 +582,18 @@ function StatusBar({ core }: { core: Core }) {
         About
       </a>
     </footer>
+  );
+}
+
+/** Touch layouts: which submodel is being edited, and the way back. */
+function EditingChip({ core }: { core: Core }) {
+  const editing = useEditor(core.store, (s) => (s.editing === MAIN ? null : getAssembly(s.model, s.editing).name));
+  const mode = useController(core.ctl, (s) => s.mode);
+  if (!editing || mode !== "idle") return null;
+  return (
+    <button className="btn crumb editing-chip" onClick={core.actions.backToMain} title="Back to the main model">
+      <span className="crumb-name">Editing: {editing}</span> ✕
+    </button>
   );
 }
 

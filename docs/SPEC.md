@@ -100,11 +100,11 @@ StudioCraft 是一套**只給 MATRIX 零件用**的網頁建模工具：打開�
 ### M7 擬真渲染
 - 瀏覽器內路徑追蹤；依 STEP 顏色與分類對應材質（陽極鋁、塑膠、橡膠、金屬）。
 - 燈光與背景預設，匯出高解析 PNG。手機上只保證能跑。
-- 設計見 ADR 0009。入口：工具列「Render」（平板是圖示、手機在選單），渲染目前編輯中的組件（隱藏與單獨顯示照畫面）。驗收：`src/render/*.test.ts`、`e2e/render.spec.ts`；這台筆電（RTX 3050）12 個零件 1920×1080、64 samples 約 15 秒，Windows 第一次編譯 shader 另需 30–45 秒。
+- 設計見 ADR 0009。入口：工具列「Render」（寬平板是圖示，窄平板與手機在選單），渲染目前編輯中的組件（隱藏與單獨顯示照畫面）。驗收：`src/render/*.test.ts`、`e2e/render.spec.ts`；這台筆電（RTX 3050）12 個零件 1920×1080、64 samples 約 15 秒，Windows 第一次編譯 shader 另需 30–45 秒。
 
 ### M8 .io 匯入
 - 解開 Studio `.io`，把 `MX<code>.dat` 對應到商品代號，換算單位與座標軸，依接點重建接合關係。
-- 設計見 ADR 0008。入口：工具列「Import Studio model」、手機選單，或直接把 `.io` / `.ldr` / `.mpd` 拖進視窗。接合關係不另存，由 M3 的接合圖從幾何重新計算。驗收：`src/io/importIo.test.ts`、`e2e/io.spec.ts`。
+- 設計見 ADR 0008。入口：工具列「Import Studio model」、平板與手機選單，或直接把 `.io` / `.ldr` / `.mpd` 拖進視窗。接合關係不另存，由 M3 的接合圖從幾何重新計算。驗收：`src/io/importIo.test.ts`、`e2e/io.spec.ts`。
 - **完成標準**：匯入一個實際的 Studio 模型，零件數量與位置正確。
 
 ## 7. 效能目標

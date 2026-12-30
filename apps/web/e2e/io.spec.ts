@@ -15,7 +15,7 @@ test("imports a Studio model as a new model, skipping parts it does not know", a
   await page.goto("/");
   await expect(page.locator(".viewport canvas")).toBeVisible();
   const chooser = page.waitForEvent("filechooser");
-  if (info.project.name !== "phone") await page.getByRole("button", { name: "Import Studio model" }).click();
+  if (info.project.name === "desktop") await page.getByRole("button", { name: "Import Studio model" }).click();
   else {
     await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("menu").getByRole("button", { name: /Import Studio model/ }).click();

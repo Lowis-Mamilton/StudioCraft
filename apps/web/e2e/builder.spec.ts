@@ -20,7 +20,7 @@ async function touchDrag(page: Page, from: { x: number; y: number }, to: { x: nu
 
 async function openParts(page: Page, project: string) {
   if (project === "phone") await page.getByRole("navigation", { name: "Tools" }).getByRole("button", { name: "Parts", exact: true }).click();
-  else if (project === "tablet") await page.getByRole("button", { name: "Parts", exact: true }).click();
+  else if (project === "tablet" && !(await page.locator(".palette").isVisible())) await page.getByRole("button", { name: "Parts", exact: true }).click();
 }
 
 async function pickPart(page: Page, project: string, id: string) {
@@ -109,7 +109,7 @@ test("place, snap, save and reopen a model", async ({ page }, info) => {
 
   // 3. Save (downloads, since the native picker is stubbed out).
   const download = page.waitForEvent("download");
-  if (project === "phone") {
+  if (isTouch(project)) {
     await page.getByRole("button", { name: "Menu" }).tap();
     await page.getByRole("menu").getByRole("button", { name: "Save" }).tap();
   } else if (touch) await page.getByRole("button", { name: "Save" }).tap();
@@ -121,7 +121,7 @@ test("place, snap, save and reopen a model", async ({ page }, info) => {
   await page.evaluate(() => window.__sc!.actions.newModel());
   await expect.poll(async () => (await items(page)).length).toBe(0);
   const chooser = page.waitForEvent("filechooser");
-  if (project === "phone") {
+  if (isTouch(project)) {
     await page.getByRole("button", { name: "Menu" }).tap();
     await page.getByRole("menu").getByRole("button", { name: "Open…" }).tap();
   } else if (touch) await page.getByRole("button", { name: "Open" }).tap();
