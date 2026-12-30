@@ -1,5 +1,8 @@
-// Connector snapping (ADR 0007): which connector under the pointer to attach
-// to, and the transform that puts the moving part's connector there.
+// Connector snapping (ADR 0007, revised): the feel of the owner's earlier
+// MATRIX builder. The moving part follows the pointer freely; when one of its
+// connectors comes within SNAP_RADIUS of a compatible connector whose axis is
+// already parallel, the part jumps there by translation only, never turning.
+// Among the candidates, the pose that lines up the most connectors wins.
 // Pure maths on THREE vectors, no scene access, so it is unit-tested.
 
 import * as THREE from "three";
@@ -84,219 +87,287 @@ export function transformConnector(c: SnapConnector, m: THREE.Matrix4): SnapConn
   return { ...c, start, axis: length > 1e-9 ? end.sub(start).divideScalar(length) : c.axis.clone().transformDirection(m), length, center: c.center.clone().applyMatrix4(m) };
 }
 
-/** What the pointer is on: where the moving connector must go and which way. */
-export interface TargetPick {
-  connector: SnapConnector;
-  /** World rotation of the target part, used to align the moving part to it. */
-  frame: THREE.Quaternion;
-  /** Point the moving connector's contact end goes to. */
-  anchor: THREE.Vector3;
-  /**
-   * Hole target: points out of the hole mouth. Shaft target: the direction the
-   * moving hole runs along the shaft from the anchor.
-   */
-  direction: THREE.Vector3;
-  /** Distance along the ray. */
-  t: number;
-}
 
-export interface PickOptions {
-  /** Angle one pixel spans at the camera (radians). */
-  pixelAngle: number;
-  /** How far from the pointer a connector still snaps, in pixels. */
-  tolerancePx: number;
-  /** Nearest surface hit along the ray: connectors behind it are hidden. */
-  maxT: number;
-  /** Target kinds the moving part can attach to. */
-  accepts: (kind: ConnectorKind) => boolean;
-}
-
-export interface TargetPart {
-  connectors: SnapConnector[];
-  frame: THREE.Quaternion;
-}
-
-/** Shaft ends within this distance (mm) snap the moving part to the end. */
+/** Less than half the 8 mm hole pitch, so a part never hesitates between two neighbouring holes. */
+export const SNAP_RADIUS = 6;
+/** A connector counts as lined up when its seat is this close after the snap. */
+export const ALIGN_TOL = 0.5;
+/** Axes count as parallel within this angle. */
+export const PARALLEL_COS = Math.cos(THREE.MathUtils.degToRad(2));
+/** Grid of the spatial index: the hole pitch. */
+const CELL = 8;
+/** Only the nearest candidates get the (costly) multi-connector count. */
+const MAX_SCORED = 24;
+/** A sliding part snaps flush with a shaft end this close. */
 const END_SNAP = 2;
 
-/** The connector end nearest the pointer ray that the moving part can attach to. */
-export function pickTarget(ray: THREE.Ray, parts: TargetPart[], o: PickOptions): TargetPick | null {
-  const tolAngle = o.tolerancePx * o.pixelAngle;
-  const found: { pick: TargetPick; angle: number }[] = [];
-  const tmp = new THREE.Vector3();
-  for (const part of parts) {
-    for (const c of part.connectors) {
-      if (!o.accepts(c.kind)) continue;
-      if (!isShaft(c.kind)) {
-        for (const which of [0, 1] as const) {
-          const end = endOf(c, which);
-          const outward = which === 0 ? c.axis.clone().negate() : c.axis.clone();
-          if (outward.dot(ray.direction) > -0.05) continue; // mouth faces away
-          const t = tmp.copy(end).sub(ray.origin).dot(ray.direction);
-          if (t <= 0 || t > o.maxT + 1) continue;
-          const dist = ray.distanceToPoint(end);
-          const angle = dist / t;
-          if (angle > tolAngle && dist > c.radius) continue;
-          found.push({ pick: { connector: c, frame: part.frame, anchor: end, direction: outward, t }, angle });
-        }
-      } else {
-        // Closest point on the shaft segment to the ray.
-        const end = endOf(c, 1);
-        const onRay = new THREE.Vector3();
-        const onShaft = new THREE.Vector3();
-        ray.distanceSqToSegment(c.start, end, onRay, onShaft);
-        const t = onRay.clone().sub(ray.origin).dot(ray.direction);
-        if (t <= 0 || t > o.maxT + c.radius + 1) continue;
-        const dist = onRay.distanceTo(onShaft);
-        const angle = Math.max(0, dist - c.radius) / t;
-        if (angle > tolAngle) continue;
-        const root = rootEnd(c);
-        const rootPoint = endOf(c, root);
-        const tip = endOf(c, root === 0 ? 1 : 0);
-        const toTip = tip.clone().sub(rootPoint).normalize();
-        let s = onShaft.distanceTo(rootPoint);
-        let direction = toTip;
-        if (s < END_SNAP) s = 0;
-        else if (s > c.length - END_SNAP) {
-          // At the tip the moving part ends flush with it, running back along the shaft.
-          s = c.length;
-          direction = toTip.clone().negate();
-        } else s = Math.round(s * 2) / 2;
-        found.push({ pick: { connector: c, frame: part.frame, anchor: rootPoint.clone().addScaledVector(toTip, s), direction, t }, angle });
+/** A target connector in world space, tagged with the item it belongs to. */
+export interface TargetConnector extends SnapConnector {
+  owner: string;
+}
+
+/**
+ * Target connectors in an 8 mm grid, built once when a drag starts (the
+ * targets do not move during it).
+ */
+export class SnapIndex {
+  private cells = new Map<string, TargetConnector[]>();
+
+  constructor(readonly targets: readonly TargetConnector[]) {
+    for (const t of targets) {
+      const end = endOf(t, 1);
+      for (const key of cellsOfBox(t.start, end, 0)) {
+        const list = this.cells.get(key);
+        if (list) list.push(t);
+        else this.cells.set(key, [t]);
       }
     }
   }
-  if (!found.length) return null;
-  // Nearest to the pointer, but prefer what is in front: aligned holes in a
-  // stack all line up with the pointer, and the top one is meant.
-  const tMin = Math.min(...found.map((f) => f.pick.t));
-  let best = found[0]!;
-  let bestScore = Infinity;
-  for (const f of found) {
-    const score = f.angle / tolAngle + (f.pick.t - tMin) / 10;
-    if (score < bestScore) {
-      bestScore = score;
-      best = f;
-    }
+
+  /** Targets that may lie within `r` of the segment a–b. */
+  near(a: THREE.Vector3, b: THREE.Vector3, r: number): TargetConnector[] {
+    const seen = new Set<TargetConnector>();
+    for (const key of cellsOfBox(a, b, r)) for (const t of this.cells.get(key) ?? []) seen.add(t);
+    return [...seen];
   }
-  return best.pick;
 }
 
-/** The 24 rotations that map coordinate axes onto coordinate axes. */
-export const CUBE_ROTATIONS: THREE.Quaternion[] = (() => {
-  const out: THREE.Quaternion[] = [];
-  const axes = [0, 1, 2];
-  const perms = [
-    [0, 1, 2],
-    [0, 2, 1],
-    [1, 0, 2],
-    [1, 2, 0],
-    [2, 0, 1],
-    [2, 1, 0],
-  ];
-  for (const p of perms)
-    for (let s = 0; s < 8; s++) {
-      const signs = axes.map((i) => ((s >> i) & 1 ? -1 : 1));
-      const m = new THREE.Matrix4();
-      const e = new Array(16).fill(0);
-      for (let col = 0; col < 3; col++) e[col * 4 + p[col]!] = signs[col]!;
-      e[15] = 1;
-      m.fromArray(e);
-      if (m.determinant() > 0) out.push(new THREE.Quaternion().setFromRotationMatrix(m));
-    }
-  return out;
-})();
-
-export interface SnapState {
-  /** Which compatible moving connector to use (cycles). */
-  active: number;
-  /** Use the other end of the moving connector. */
-  flip: boolean;
-  /** Extra rotation steps about the connection axis. */
-  spin: number;
-  /** Degrees per spin step. */
-  spinStep: number;
-}
-
-export interface SnapResult {
-  /** New world transform of the moving unit's frame. */
-  matrix: THREE.Matrix4;
-  moving: SnapConnector;
-  mating: Mating;
-}
-
-/** Rotation closeness: 1 for equal, 0 for opposite. */
-const closeness = (a: THREE.Quaternion, b: THREE.Quaternion) => Math.abs(a.dot(b));
-
-/**
- * Rotation that turns local direction `d` into world direction `n`, aligned to
- * the target frame when possible and otherwise as close to `pref` as it can be.
- */
-function orient(d: THREE.Vector3, n: THREE.Vector3, frame: THREE.Quaternion, pref: THREE.Quaternion): { q: THREE.Quaternion; score: number } {
-  let best: THREE.Quaternion | null = null;
-  let bestScore = -1;
-  const v = new THREE.Vector3();
-  for (const c of CUBE_ROTATIONS) {
-    const q = frame.clone().multiply(c);
-    if (v.copy(d).applyQuaternion(q).dot(n) < 0.999) continue;
-    const score = closeness(q, pref);
-    if (score > bestScore + 1e-9) {
-      bestScore = score;
-      best = q;
-    }
-  }
-  if (best) return { q: best, score: bestScore };
-  const current = d.clone().applyQuaternion(pref);
-  const q = new THREE.Quaternion().setFromUnitVectors(current, n).multiply(pref);
-  return { q, score: closeness(q, pref) - 0.5 };
+function* cellsOfBox(a: THREE.Vector3, b: THREE.Vector3, r: number) {
+  if (![a.x, a.y, a.z, b.x, b.y, b.z].every(Number.isFinite)) return;
+  const lo = (v: number, w: number) => Math.floor((Math.min(v, w) - r) / CELL);
+  const hi = (v: number, w: number) => Math.floor((Math.max(v, w) + r) / CELL);
+  const [x0, x1, y0, y1, z0, z1] = [lo(a.x, b.x), hi(a.x, b.x), lo(a.y, b.y), hi(a.y, b.y), lo(a.z, b.z), hi(a.z, b.z)];
+  // A degenerate (huge) box would mean a broken transform: give up rather than spin.
+  if ((x1 - x0 + 1) * (y1 - y0 + 1) * (z1 - z0 + 1) > 20000) return;
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) yield `${x},${y},${z}`;
 }
 
 /**
- * Where the moving unit goes so that one of its connectors (in the unit's own
- * frame) attaches to the target. `pref` is the unit's rotation when the drag
- * started; the result keeps as close to it as the attachment allows.
+ * The translation that seats moving connector `m` on target `t`, both in
+ * world space with parallel axes, or null when they cannot mate.
+ * - flush (hole on hole): coaxial, the moving hole ends where the target hole begins;
+ * - insert (moving shaft into hole): coaxial; a screw's head side rests on the
+ *   face it enters through; a plain shaft keeps its depth unless its end is near;
+ * - slide (moving hole onto shaft): coaxial, keeping its place along the shaft,
+ *   flush with a shaft end when close.
  */
-export function solveSnap(moving: SnapConnector[], pref: THREE.Quaternion, target: TargetPick, state: SnapState): SnapResult | null {
-  const options = moving.filter((c) => mating(c.kind, target.connector.kind));
-  if (!options.length) return null;
-  const c = options[((state.active % options.length) + options.length) % options.length]!;
-  const mode = mating(c.kind, target.connector.kind)!;
-  // Each candidate: the moving connector's contact point and the local
-  // direction that must line up with `want`.
-  const want = mode === "insert" ? target.direction.clone().negate() : target.direction.clone();
-  const candidates = ([0, 1] as const).map((which) => {
-    const point = endOf(c, which);
-    const into = which === 0 ? c.axis.clone() : c.axis.clone().negate();
-    return { point, into, ...orient(into, want, target.frame, pref) };
-  });
-  let pick: (typeof candidates)[number];
-  if (mode === "insert") {
-    // The shaft goes in root first; flipping uses the tip.
-    const root = rootEnd(c);
-    pick = candidates[state.flip ? 1 - root : root]!;
+export function seat(m: SnapConnector, t: SnapConnector): THREE.Vector3 | null {
+  const how = mating(m.kind, t.kind);
+  if (!how) return null;
+  const u = t.axis;
+  const w = t.start.clone().sub(m.start);
+  const lateral = w.clone().addScaledVector(u, -w.dot(u));
+  const a = -w.dot(u); // moving start along the target axis, target start = 0
+  const b = a + m.axis.dot(u) * m.length;
+  const [lo, hi] = a <= b ? [a, b] : [b, a];
+  const L = t.length;
+  let axial: number;
+  if (how === "flush") {
+    const below = -hi;
+    const above = L - lo;
+    axial = Math.abs(below) <= Math.abs(above) ? below : above;
+  } else if (how === "insert") {
+    const root = rootEnd(m) === 0 ? a : b;
+    const tip = root === a ? b : a;
+    const seatAt = (tip >= root ? 0 : L) - root;
+    // A screw (the part's middle sits off the shaft's middle, towards the head)
+    // always rests on its head; a plain shaft keeps its depth unless an end is near.
+    const mid = m.start.clone().addScaledVector(m.axis, m.length / 2);
+    const headed = Math.abs(m.center.clone().sub(mid).dot(m.axis)) > 0.5;
+    if (headed || Math.abs(seatAt) <= SNAP_RADIUS || hi - lo < L) axial = seatAt;
+    else axial = clamp(0, L - hi, -lo);
   } else {
-    const best = candidates[0]!.score >= candidates[1]!.score - 1e-9 ? 0 : 1;
-    pick = candidates[state.flip ? 1 - best : best]!;
+    const min = -lo;
+    const max = L - hi;
+    if (min > max) axial = (min + max) / 2;
+    else {
+      axial = clamp(0, min, max);
+      if (axial - min < END_SNAP) axial = min;
+      else if (max - axial < END_SNAP) axial = max;
+    }
   }
-  const spin = new THREE.Quaternion().setFromAxisAngle(want, THREE.MathUtils.degToRad(state.spin * state.spinStep));
-  const q = spin.multiply(pick.q);
-  const position = target.anchor.clone().sub(pick.point.clone().applyQuaternion(q));
-  return { matrix: new THREE.Matrix4().compose(position, q, new THREE.Vector3(1, 1, 1)), moving: c, mating: mode };
+  return lateral.addScaledVector(u, axial);
 }
 
-/** Index of the moving connector nearest a point (the grab point), among those of `kinds`. */
-export function nearestConnector(moving: SnapConnector[], point: THREE.Vector3): SnapConnector | null {
-  let best: SnapConnector | null = null;
-  let d = Infinity;
-  const line = new THREE.Line3();
-  const tmp = new THREE.Vector3();
-  for (const c of moving) {
-    line.set(c.start, endOf(c, 1));
-    const dist = line.closestPointToPoint(point, true, tmp).distanceTo(point);
-    if (dist < d) {
-      d = dist;
-      best = c;
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+export interface SnapPair {
+  moving: SnapConnector;
+  target: TargetConnector;
+}
+
+export interface SnapCandidate {
+  /** World transform to apply on top of the free pose. */
+  delta: THREE.Matrix4;
+  /** The pair that produced it. */
+  primary: SnapPair;
+  /** Every pair lined up by it, the primary included. */
+  pairs: SnapPair[];
+  /** How far the snap moved the part (mm). */
+  distance: number;
+  /** Turn applied (degrees): always 0 unless rotation is allowed. */
+  turn: number;
+  score: number;
+}
+
+export interface SnapOptions {
+  radius?: number;
+  /** Ctrl while dragging: allow turning the part so the axes line up. */
+  allowRotation?: boolean;
+  /**
+   * The view ray's direction: distance then counts across the screen only, and
+   * the snap may move the part up to `maxDepth` along the ray, so what looks
+   * lined up on screen snaps even when the drag plane sits at another depth.
+   */
+  depthAxis?: THREE.Vector3;
+  maxDepth?: number;
+  /** Where the user is aiming (grabbed point, touching point): its nearest connectors search in depth. */
+  focus?: THREE.Vector3;
+}
+
+/** Moving connectors nearest the focus that also search along the view ray. */
+const DEPTH_SEARCHERS = 16;
+
+/**
+ * Best snap for the moving connectors (world space, at the free pose), or
+ * null. Candidates come from every moving connector within reach of a
+ * compatible, parallel target; each is scored by how many connectors it lines
+ * up (×100) minus its distance (×10) and turn.
+ */
+export function findSnap(moving: readonly SnapConnector[], index: SnapIndex, options: SnapOptions = {}): SnapCandidate | null {
+  const radius = options.radius ?? SNAP_RADIUS;
+  interface Viable {
+    pair: SnapPair;
+    delta: THREE.Matrix4;
+    distance: number;
+    turn: number;
+    depth: number;
+  }
+  const viable: Viable[] = [];
+  const D = options.depthAxis;
+  const maxDepth = D ? (options.maxDepth ?? 48) : 0;
+  const focus = options.focus;
+  const searchers = new Set(
+    D && focus
+      ? [...moving].sort((p, q) => midOf(p).distanceToSquared(focus) - midOf(q).distanceToSquared(focus)).slice(0, DEPTH_SEARCHERS)
+      : [],
+  );
+  for (const m of moving) {
+    const end = endOf(m, 1);
+    const deep = searchers.has(m);
+    const candidates = deep ? index.near(m.start.clone().addScaledVector(D!, -maxDepth), end.clone().addScaledVector(D!, maxDepth), radius) : index.near(m.start, end, radius);
+    for (const t of candidates) {
+      if (!mating(m.kind, t.kind)) continue;
+      const cos = m.axis.dot(t.axis);
+      let mm = m;
+      let rot: THREE.Matrix4 | null = null;
+      let turn = 0;
+      if (Math.abs(cos) < PARALLEL_COS) {
+        if (!options.allowRotation) continue;
+        const want = cos >= 0 ? t.axis : t.axis.clone().negate();
+        const q = new THREE.Quaternion().setFromUnitVectors(m.axis, want);
+        const pivot = m.start.clone().addScaledVector(m.axis, m.length / 2);
+        rot = new THREE.Matrix4().makeTranslation(pivot.x, pivot.y, pivot.z).multiply(new THREE.Matrix4().makeRotationFromQuaternion(q)).multiply(new THREE.Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z));
+        mm = transformConnector(m, rot);
+        turn = THREE.MathUtils.radToDeg(2 * Math.acos(Math.min(1, Math.abs(q.w))));
+      }
+      const d = seat(mm, t);
+      if (!d) continue;
+      let distance = d.length();
+      let depth = 0;
+      if (D) {
+        depth = Math.abs(d.dot(D));
+        distance = Math.sqrt(Math.max(0, distance * distance - depth * depth));
+        if (!deep && depth > radius) continue;
+        if (depth > maxDepth) continue;
+      }
+      if (distance > radius) continue;
+      const delta = new THREE.Matrix4().makeTranslation(d.x, d.y, d.z);
+      if (rot) delta.multiply(rot);
+      viable.push({ pair: { moving: m, target: t }, delta, distance, turn, depth });
+    }
+  }
+  if (!viable.length) return null;
+  const cost = (v: Viable) => v.distance + v.turn / 10 + v.depth / 20;
+  viable.sort((x, y) => cost(x) - cost(y));
+
+  let best: SnapCandidate | null = null;
+  for (const v of viable.slice(0, MAX_SCORED)) {
+    const pairs = alignedPairs(moving, v.delta, index);
+    if (!pairs.some((p) => p.moving === v.pair.moving)) pairs.unshift(v.pair);
+    // Nearer the camera wins over hidden ones behind, by a little.
+    const score = pairs.length * 100 - v.distance * 10 - v.turn - v.depth * 0.5;
+    if (!best || score > best.score + 1e-9) best = { delta: v.delta, primary: v.pair, pairs, distance: v.distance, turn: v.turn, score };
+  }
+  return best;
+}
+
+const midOf = (c: SnapConnector) => c.start.clone().addScaledVector(c.axis, c.length / 2);
+
+/**
+ * The hole opening the ray passes through, nearest the eye and not behind
+ * `maxT`: pointing at a hole sees through it, so its mouth stands in for the
+ * surface (point, and outward normal) when placing a part.
+ */
+export function mouthUnderRay(ray: THREE.Ray, targets: readonly SnapConnector[], maxT = Infinity): { point: THREE.Vector3; normal: THREE.Vector3; t: number } | null {
+  let best: { point: THREE.Vector3; normal: THREE.Vector3; t: number } | null = null;
+  const p = new THREE.Vector3();
+  for (const c of targets) {
+    if (isShaft(c.kind)) continue;
+    for (const which of [0, 1] as const) {
+      const normal = which === 0 ? c.axis.clone().negate() : c.axis.clone();
+      if (normal.dot(ray.direction) > -0.2) continue;
+      const end = endOf(c, which);
+      const t = p.copy(end).sub(ray.origin).dot(ray.direction);
+      if (t <= 0 || t > maxT + 2 || (best && t >= best.t)) continue;
+      if (ray.distanceSqToPoint(end) > c.radius * c.radius) continue;
+      best = { point: end, normal, t };
     }
   }
   return best;
+}
+
+/** Connectors lined up once `delta` is applied: each target and each moving connector counted once. */
+function alignedPairs(moving: readonly SnapConnector[], delta: THREE.Matrix4, index: SnapIndex): SnapPair[] {
+  const taken = new Set<TargetConnector>();
+  const pairs: SnapPair[] = [];
+  for (const m of moving) {
+    const mm = transformConnector(m, delta);
+    let best: { t: TargetConnector; err: number } | null = null;
+    for (const t of index.near(mm.start, endOf(mm, 1), ALIGN_TOL + 0.01)) {
+      if (taken.has(t) || !mating(mm.kind, t.kind) || Math.abs(mm.axis.dot(t.axis)) < PARALLEL_COS) continue;
+      const d = seat(mm, t);
+      if (!d) continue;
+      const err = d.length();
+      if (err <= ALIGN_TOL && (!best || err < best.err)) best = { t, err };
+    }
+    if (best) {
+      taken.add(best.t);
+      pairs.push({ moving: m, target: best.t });
+    }
+  }
+  return pairs;
+}
+
+/**
+ * Where a part being placed touches the surface under the pointer: the end of
+ * its connector that faces the surface (axis along the normal) nearest the
+ * part's middle, or else the part's lowest point along the normal. `skip`
+ * picks a further connector (C key cycles).
+ */
+export function anchorFor(connectors: readonly SnapConnector[], box: THREE.Box3, normal: THREE.Vector3, skip = 0): { point: THREE.Vector3; connector: SnapConnector | null } {
+  const center = box.getCenter(new THREE.Vector3());
+  const along = connectors
+    .filter((c) => Math.abs(c.axis.dot(normal)) >= PARALLEL_COS)
+    .sort((p, q) => p.start.clone().addScaledVector(p.axis, p.length / 2).distanceToSquared(center) - q.start.clone().addScaledVector(q.axis, q.length / 2).distanceToSquared(center));
+  if (along.length) {
+    const c = along[skip % along.length]!;
+    const e0 = endOf(c, 0);
+    const e1 = endOf(c, 1);
+    return { point: e0.dot(normal) <= e1.dot(normal) ? e0 : e1, connector: c };
+  }
+  // Lowest corner along the normal, under the middle.
+  const corners = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
+  const depth = Math.min(...corners.map((p) => p.dot(normal)));
+  return { point: center.clone().addScaledVector(normal, depth - center.dot(normal)), connector: null };
 }

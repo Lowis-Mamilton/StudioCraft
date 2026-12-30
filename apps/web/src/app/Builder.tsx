@@ -412,7 +412,7 @@ function StatusBar({ core }: { core: Core }) {
   const snap = useController(core.ctl, (s) => s.snap);
   const hint =
     mode === "placing" || mode === "moving"
-      ? "R / Shift+R rotate · F flip · C next connector · Esc cancel" + (mode === "placing" ? " · Shift+click keeps placing" : "")
+      ? "R / ← → turn · F / ↑ ↓ tip over · Ctrl: snap may turn the part · Alt: no snapping · Esc cancel" + (mode === "placing" ? " · C next connector · Shift+click keeps placing" : "")
       : "Left drag: move part or box select · Right drag: orbit · Middle drag: pan · Wheel: zoom";
   return (
     <footer className="statusbar">
@@ -450,7 +450,7 @@ function PlacementBar({ core, touch }: { core: Core; touch: boolean }) {
       <TapButton className="icon-btn" title="Rotate right (R)" aria-label="Rotate right" onTap={() => ctl.spin(1)}>
         <RotateCw size={20} />
       </TapButton>
-      <TapButton className="icon-btn" title="Flip (F)" aria-label="Flip" onTap={() => ctl.flip()}>
+      <TapButton className="icon-btn" title="Tip over (F)" aria-label="Tip over" onTap={() => ctl.flip()}>
         <FlipVertical2 size={20} />
       </TapButton>
       <TapButton className="icon-btn" title="Next connector (C)" aria-label="Next connector" onTap={() => ctl.cycle()}>
@@ -585,6 +585,8 @@ function useKeyboard(core: Core | null) {
           if (k === "escape") ctl.cancel();
           else if (k === "r" || k === "arrowright") ctl.spin(e.shiftKey ? -1 : 1);
           else if (k === "arrowleft") ctl.spin(-1);
+          else if (k === "arrowup") ctl.flip(1);
+          else if (k === "arrowdown") ctl.flip(-1);
           else if (k === "f") ctl.flip();
           else if (k === "c" || k === "tab") ctl.cycle();
           else if (k === "enter") ctl.commit();

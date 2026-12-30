@@ -1,12 +1,19 @@
 // Pointer interaction (ADR 0007): placing new parts, dragging parts with
 // connector snapping, click and box selection, hover. Mouse and touch share
 // the same state machine; only the gestures that start a mode differ.
+//
+// Snapping feel (the owner's earlier builder): a placed part being dragged
+// moves on one screen-parallel plane fixed when the drag starts, 1:1 with the
+// pointer; a new part touches the surface under the pointer. Either way it
+// snaps by translation only when a parallel, compatible connector is within
+// 6 mm, and it never turns by itself: R / F / arrows turn it, Ctrl allows the
+// snap to turn it, Alt switches snapping off.
 
 import * as THREE from "three";
 import { TransformControls } from "three/examples/jsm/controls/TransformControls.js";
 import { connectorsOf, ensureConnectors, type LibraryPart } from "../library/library";
 import { addItems, cleanMat, flatten, flattenItems, getAssembly, type Item, toMatrix, transformItems, uid } from "../editor/model";
-import { mating, nearestConnector, pickTarget, solveSnap, type SnapConnector, type SnapState } from "../editor/snap";
+import { anchorFor, findSnap, mouthUnderRay, type SnapCandidate, SnapIndex, type SnapConnector, transformConnector } from "../editor/snap";
 import type { EditorStore } from "../editor/store";
 import { type Viewport, worldConnector } from "./Viewport";
 
@@ -44,9 +51,20 @@ interface Unit {
   box: THREE.Box3;
   /** Unit frame at the start; the result is a new frame. */
   frame0: THREE.Matrix4;
-  pref: THREE.Quaternion;
+  /** Orientation of the unit frame; changed only by the user (R, F, arrows). */
+  rot: THREE.Quaternion;
   frame: THREE.Matrix4;
+  /** Dragging a placed part: the fixed screen-parallel plane, and the grabbed point in the unit frame. */
+  plane: THREE.Plane | null;
+  grabLocal: THREE.Vector3;
+  lastRef: THREE.Vector3;
+  /** Snap targets, indexed once per drag. */
+  index: SnapIndex;
+  snapped: SnapCandidate | null;
 }
+
+const UP = new THREE.Vector3(0, 1, 0);
+const GROUND = new THREE.Plane(UP, 0);
 
 const LABELS: Record<string, string> = {
   hole_m4: "M4 hole",
@@ -75,7 +93,12 @@ export class Controller {
   private listeners = new Set<() => void>();
   private st: ControllerState = { mode: "idle", snap: null, box: null, awaitingConfirm: false };
   private unit: Unit | null = null;
-  readonly snapState: SnapState = { active: 0, flip: false, spin: 0, spinStep: 90 };
+  /** Which facing connector of a part being placed touches the surface (C cycles). */
+  readonly snapState = { active: 0 };
+  /** Alt: no snapping; Ctrl: the snap may turn the part. */
+  private mods = { alt: false, ctrl: false };
+  /** Orientation last used for each part, so the next one comes the same way round. */
+  private lastRot = new Map<string, THREE.Quaternion>();
   private down: { id: number; x: number; y: number; button: number; touch: boolean; hit: string | null; started: boolean; point: THREE.Vector3 | null } | null = null;
   private lastPointer: { x: number; y: number } | null = null;
   private keepPlacing = false;
@@ -103,6 +126,12 @@ export class Controller {
     on(window, "pointerup", (e) => this.onUp(e));
     on(window, "pointercancel", (e) => this.onUp(e, true));
     on(c, "contextmenu", (e) => e.preventDefault());
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Alt" && this.unit) e.preventDefault(); // no menu-bar focus mid-drag
+      this.setModifiers(e.altKey, e.ctrlKey || e.metaKey);
+    };
+    on(window, "keydown", onKey);
+    on(window, "keyup", onKey);
     on(c, "pointerleave", () => this.setHover(null));
 
     this.gizmo = new TransformControls(view.camera, c);
@@ -159,26 +188,29 @@ export class Controller {
       }
       return { key: p.key, part: p.part, local };
     });
-    if (grab) {
-      // The connector nearest where the part was grabbed is tried first.
-      const g = grab.clone().applyMatrix4(inv);
-      const first = nearestConnector(connectors, g);
-      if (first) connectors.sort((a, b) => (a === first ? -1 : b === first ? 1 : 0));
-    }
     if (box.isEmpty()) box.set(new THREE.Vector3(-1, -1, -1), new THREE.Vector3(1, 1, 1));
-    const pref = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(frame0));
-    return { items, moving, parts, connectors, box, frame0, pref, frame: frame0.clone() };
+    const rot = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(frame0));
+    // Positions are relative to the frame's origin; its rotation lives in `rot`.
+    const unrotate = new THREE.Matrix4().makeRotationFromQuaternion(rot.clone().invert());
+    for (const p of parts) p.local.premultiply(new THREE.Matrix4().makeRotationFromQuaternion(rot)).premultiply(unrotate);
+    const g = grab ? grab.clone().applyMatrix4(inv) : new THREE.Vector3();
+    const index = new SnapIndex(this.view.snapTargets(moving));
+    return { items, moving, parts, connectors, box, frame0, rot, frame: frame0.clone(), plane: null, grabLocal: g, lastRef: grab?.clone() ?? new THREE.Vector3(), index, snapped: null };
   }
 
   /** Starts placing new items (a palette part, a paste, a submodel). */
   async beginPlacing(items: Item[], opts: { touch?: boolean; keepPlacing?: boolean } = {}) {
     this.cancel();
     this.keepPlacing = !!opts.keepPlacing;
-    Object.assign(this.snapState, { active: 0, flip: false, spin: 0 });
+    this.snapState.active = 0;
     // Unit frame: the first item's frame, so a paste keeps its orientation.
     const first = items[0] ? toMatrix(items[0].matrix) : new THREE.Matrix4();
     const frame0 = new THREE.Matrix4().extractRotation(first).setPosition(new THREE.Vector3().setFromMatrixPosition(first));
     const unit = await this.makeUnit(items, new Set(), frame0);
+    const single = items.length === 1 && items[0]!.type === "part" ? items[0]!.part : null;
+    const identity = new THREE.Matrix4().elements;
+    const remembered = single && items[0]!.matrix.every((v, i) => Math.abs(v - identity[i]!) < 1e-9) ? this.lastRot.get(single) : undefined;
+    if (remembered) unit.rot.copy(remembered);
     this.unit = unit;
     this.store.clearSelection();
     await this.view.setPreview(unit.parts.map((p) => ({ part: p.part, matrix: unit.frame.clone().multiply(p.local) })));
@@ -194,55 +226,62 @@ export class Controller {
     return this.beginPlacing([{ id: uid("i"), type: "part", part, product: info?.productCode ?? null, matrix: new THREE.Matrix4().elements.slice() }], opts);
   }
 
-  /** Puts the moving unit where the pointer at (x, y) attaches it. */
+  /** Puts the moving unit where the pointer at (x, y) takes it, snapped when a connector is in reach. */
   private updateUnit(x: number, y: number) {
     const unit = this.unit;
     if (!unit) return;
     const ray = this.view.rayAt(x, y);
-    const hit = this.view.pick(x, y, unit.moving);
-    const touch = this.down?.touch ?? this.st.awaitingConfirm;
-    const pixelAngle = this.view.pixelAngle();
-    const tolerancePx = touch ? 28 : 16;
-    const kinds = new Set(unit.connectors.map((c) => c.kind));
-    const accepts = (k: SnapConnector["kind"]) => [...kinds].some((m) => mating(m, k));
-    const targets = this.view.targetsNear(ray, unit.moving, tolerancePx * pixelAngle);
-    const target = pickTarget(ray, targets, { pixelAngle, tolerancePx, maxT: hit?.distance ?? Infinity, accepts });
-    const result = target ? solveSnap(unit.connectors, unit.pref, target, this.snapState) : null;
-    if (target && result) {
-      unit.frame.copy(result.matrix);
-      this.view.showMarker(target.anchor, target.direction);
-      this.set({ snap: `${LABELS[result.moving.kind] ?? result.moving.kind} → ${LABELS[target.connector.kind] ?? target.connector.kind}` });
+    const R = new THREE.Matrix4().makeRotationFromQuaternion(unit.rot);
+    const free = R.clone();
+    let focus: THREE.Vector3;
+    if (unit.plane) {
+      // Dragging a placed part: the plane fixed at the start, so it follows the pointer 1:1.
+      const ref = ray.intersectPlane(unit.plane, new THREE.Vector3()) ?? unit.lastRef.clone();
+      unit.lastRef.copy(ref);
+      focus = ref.clone();
+      free.setPosition(ref.sub(unit.grabLocal.clone().applyMatrix4(R)));
     } else {
+      // Placing: the part touches the surface under the pointer, or the ground.
+      const hit = this.view.pick(x, y, unit.moving);
+      const ground = ray.intersectPlane(GROUND, new THREE.Vector3());
+      const box = unit.box.clone().applyMatrix4(R);
+      const rotated = unit.connectors.map((c) => transformConnector(c, R));
+      const surfaceT = hit ? hit.distance : ground ? ray.origin.distanceTo(ground) : Infinity;
+      // Pointing at a hole looks through it: its mouth is the surface then.
+      const mouth = mouthUnderRay(ray, unit.index.targets, surfaceT);
+      const surface = mouth ?? (hit && (!ground || hit.distance < ray.origin.distanceTo(ground)) ? { point: hit.point, normal: hit.normal.clone().normalize() } : null);
+      if (surface) {
+        const a = anchorFor(rotated, box, surface.normal, this.snapState.active);
+        free.setPosition(surface.point.clone().sub(a.point));
+        focus = surface.point.clone();
+      } else {
+        const point = ground ?? ray.at(this.view.camera.position.distanceTo(this.view.controls.target), new THREE.Vector3());
+        const a = anchorFor(rotated, box, UP, this.snapState.active);
+        // On the ground: resting on it, the touching hole on the 8 mm grid.
+        const x0 = Math.round(point.x / PITCH) * PITCH - a.point.x;
+        const z0 = Math.round(point.z / PITCH) * PITCH - a.point.z;
+        free.setPosition(x0, ground ? -box.min.y : point.y - a.point.y, z0);
+        focus = point.clone();
+      }
+    }
+    const snap = this.mods.alt ? null : findSnap(unit.connectors.map((c) => transformConnector(c, free)), unit.index, { allowRotation: this.mods.ctrl, depthAxis: ray.direction, focus });
+    unit.snapped = snap;
+    if (snap) {
+      unit.frame.copy(snap.delta).multiply(free);
+      const { moving, target } = snap.primary;
+      const m = transformConnector(moving, snap.delta);
+      const mid = m.start.clone().addScaledVector(m.axis, m.length / 2);
+      const e0 = target.start.clone();
+      const e1 = target.start.clone().addScaledVector(target.axis, target.length);
+      this.view.showMarker(e0.distanceToSquared(mid) <= e1.distanceToSquared(mid) ? e0 : e1, target.axis);
+      const label = `${LABELS[moving.kind] ?? moving.kind} → ${LABELS[target.kind] ?? target.kind}`;
+      this.set({ snap: snap.pairs.length > 1 ? `${label} ×${snap.pairs.length}` : label });
+    } else {
+      unit.frame.copy(free);
       this.view.showMarker(null);
-      const spin = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(this.snapState.spin * this.snapState.spinStep));
-      const q = spin.multiply(unit.pref);
-      const ground = ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3());
-      const onPart = hit && (!ground || hit.distance < ray.origin.distanceTo(ground));
-      if (onPart) this.restOn(unit, q, hit.point, hit.normal);
-      else if (ground) this.restOn(unit, q, ground, new THREE.Vector3(0, 1, 0), true);
       this.set({ snap: null });
     }
     this.applyUnit();
-  }
-
-  /** Free placement: the unit's box rests on a plane through `point`. */
-  private restOn(unit: Unit, q: THREE.Quaternion, point: THREE.Vector3, normal: THREE.Vector3, grid = false) {
-    const center = unit.box.getCenter(new THREE.Vector3());
-    let support = 0;
-    const corner = new THREE.Vector3();
-    for (let i = 0; i < 8; i++) {
-      corner.set(i & 1 ? unit.box.max.x : unit.box.min.x, i & 2 ? unit.box.max.y : unit.box.min.y, i & 4 ? unit.box.max.z : unit.box.min.z);
-      support = Math.max(support, corner.sub(center).applyQuaternion(q).dot(normal) * -1);
-    }
-    const worldCenter = point.clone().addScaledVector(normal, support);
-    if (grid) {
-      // Line the first hole up with the 8 mm grid so parts on the ground align.
-      const ref = unit.connectors[0] ? unit.connectors[0].start.clone().sub(center).applyQuaternion(q) : new THREE.Vector3();
-      worldCenter.x = Math.round((worldCenter.x + ref.x) / PITCH) * PITCH - ref.x;
-      worldCenter.z = Math.round((worldCenter.z + ref.z) / PITCH) * PITCH - ref.z;
-    }
-    const position = worldCenter.sub(center.clone().applyQuaternion(q));
-    unit.frame.compose(position, q, new THREE.Vector3(1, 1, 1));
   }
 
   private applyUnit() {
@@ -261,6 +300,7 @@ export class Controller {
       const delta = unit.frame.clone().multiply(unit.frame0.clone().invert());
       const items = unit.items.map((i) => ({ ...i, id: uid("i"), matrix: cleanMat(delta.clone().multiply(toMatrix(i.matrix))) }));
       this.store.edit((m) => addItems(m, s.editing, items), items.map((i) => i.id));
+      if (unit.items.length === 1 && unit.items[0]!.type === "part") this.lastRot.set(unit.items[0]!.part, unit.rot.clone());
       if (this.keepPlacing) {
         // Shift-click: keep the part on the pointer for the next one.
         unit.items = unit.items.map((i) => ({ ...i, id: uid("i") }));
@@ -287,24 +327,32 @@ export class Controller {
     this.refresh();
   }
 
-  /** Rotate (R), flip (F) and cycle (C) while placing or dragging. */
+  /** R / Shift+R, ← →: turn the part about the vertical by the rotation step. */
   spin(dir: 1 | -1) {
-    if (this.unit) {
-      this.snapState.spin += dir;
-      this.reupdate();
-    }
+    if (!this.unit) return;
+    const step = THREE.MathUtils.degToRad(this.store.get().spinStep * dir);
+    this.unit.rot.premultiply(new THREE.Quaternion().setFromAxisAngle(UP, step)).normalize();
+    this.reupdate();
   }
-  flip() {
-    if (this.unit) {
-      this.snapState.flip = !this.snapState.flip;
-      this.reupdate();
-    }
+  /** F, ↑ ↓: tip the part over by 90° about the horizontal axis facing the viewer. */
+  flip(dir: 1 | -1 = 1) {
+    if (!this.unit) return;
+    const right = new THREE.Vector3().setFromMatrixColumn(this.view.camera.matrixWorld, 0);
+    const axis = Math.abs(right.x) >= Math.abs(right.z) ? new THREE.Vector3(Math.sign(right.x) || 1, 0, 0) : new THREE.Vector3(0, 0, Math.sign(right.z) || 1);
+    this.unit.rot.premultiply(new THREE.Quaternion().setFromAxisAngle(axis, (Math.PI / 2) * dir)).normalize();
+    this.reupdate();
   }
+  /** C: a part being placed touches the surface with its next connector. */
   cycle() {
-    if (this.unit) {
-      this.snapState.active++;
-      this.reupdate();
-    }
+    if (!this.unit) return;
+    this.snapState.active++;
+    this.reupdate();
+  }
+  /** Alt / Ctrl pressed or released mid-drag. */
+  setModifiers(alt: boolean, ctrl: boolean) {
+    if (alt === this.mods.alt && ctrl === this.mods.ctrl) return;
+    this.mods = { alt, ctrl };
+    if (this.unit) this.reupdate();
   }
   private reupdate() {
     const p = this.lastPointer ?? this.centerOfCanvas();
@@ -324,6 +372,7 @@ export class Controller {
 
   private onDown(e: PointerEvent) {
     const touch = e.pointerType !== "mouse";
+    this.mods = { alt: e.altKey, ctrl: e.ctrlKey || e.metaKey };
     this.lastPointer = { x: e.clientX, y: e.clientY };
     if (this.down || this.onGizmo(e)) return;
     if (!touch && e.button !== 0) return; // right / middle: camera
@@ -356,6 +405,7 @@ export class Controller {
 
   private onMove(e: PointerEvent) {
     const d = this.down;
+    this.mods = { alt: e.altKey, ctrl: e.ctrlKey || e.metaKey };
     if (!d || d.id === e.pointerId) this.lastPointer = { x: e.clientX, y: e.clientY };
     if (this.st.mode === "placing" && (!d || d.id === e.pointerId)) {
       // Mouse: the part follows the pointer; touch: only while dragging.
@@ -383,10 +433,13 @@ export class Controller {
     const moving = new Set(this.store.get().selection);
     const flat = flatten(s.model, s.editing).find((p) => p.top === top);
     if (!flat) return;
-    Object.assign(this.snapState, { active: 0, flip: false, spin: 0 });
+    this.snapState.active = 0;
     this.set({ mode: "moving" });
-    const unit = await this.makeUnit(null, moving, flat.matrix.clone(), point ?? undefined);
+    const frame0 = flat.matrix.clone();
+    const grab = point ?? new THREE.Vector3().setFromMatrixPosition(frame0);
+    const unit = await this.makeUnit(null, moving, frame0, grab);
     if (this.st.mode !== "moving") return; // released before the unit was ready
+    unit.plane = new THREE.Plane().setFromNormalAndCoplanarPoint(this.view.camera.getWorldDirection(new THREE.Vector3()).negate(), grab);
     this.unit = unit;
     if (this.lastPointer) this.updateUnit(this.lastPointer.x, this.lastPointer.y);
   }
@@ -474,7 +527,7 @@ export class Controller {
       const parts = flatten(s.model, s.editing)
         .filter((p) => moving.has(p.top))
         .map((p) => ({ key: p.key, part: p.part, local: this.gizmoStart!.clone().invert().multiply(p.matrix) }));
-      this.unit = { items: null, moving, parts, connectors: [], box: new THREE.Box3(), frame0: this.gizmoStart.clone(), pref: new THREE.Quaternion(), frame: this.gizmoStart.clone() };
+      this.unit = { items: null, moving, parts, connectors: [], box: new THREE.Box3(), frame0: this.gizmoStart.clone(), rot: new THREE.Quaternion(), frame: this.gizmoStart.clone(), plane: null, grabLocal: new THREE.Vector3(), lastRef: new THREE.Vector3(), index: new SnapIndex([]), snapped: null };
     } else if (this.unit && this.gizmoStart) {
       this.pivot.updateMatrixWorld();
       this.unit.frame.copy(this.pivot.matrixWorld);

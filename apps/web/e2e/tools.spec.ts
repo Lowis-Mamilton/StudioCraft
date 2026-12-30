@@ -70,6 +70,9 @@ test("drag a placed part to another hole", async ({ page }, info) => {
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   }
   await expect.poll(async () => JSON.stringify((await state(page)).items[1]!.matrix)).not.toBe(JSON.stringify(before));
+  // Snapping moved it without turning it: the rotation part of the matrix is unchanged.
+  const after = (await state(page)).items[1]!.matrix;
+  for (const i of [0, 1, 2, 4, 5, 6, 8, 9, 10]) expect(after[i]).toBeCloseTo(before[i]!, 6);
   expect((await state(page)).items).toHaveLength(2);
   await expect.poll(() => page.evaluate(() => window.__sc!.ctl.get().mode)).toBe("idle");
 });

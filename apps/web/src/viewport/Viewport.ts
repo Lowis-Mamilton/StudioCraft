@@ -8,7 +8,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { connectorsOf, type LibraryPart } from "../library/library";
 import { loadPartMesh, type PartMesh } from "../library/meshes";
 import type { FlatPart } from "../editor/model";
-import { endOf, type SnapConnector, type TargetPart } from "../editor/snap";
+import { endOf, type SnapConnector, type TargetConnector } from "../editor/snap";
 
 const SELECTED = new THREE.Color("#2563eb");
 const HOVERED = new THREE.Color("#60a5fa");
@@ -69,7 +69,7 @@ export class Viewport {
   private readonly loading = new Set<string>();
   private state: ViewState = { parts: [], selection: new Set(), hovered: null, isolate: null, overrides: new Map() };
   private flatByKey = new Map<string, FlatPart>();
-  private targetCache = new Map<string, { elements: string; target: TargetPart; sphere: THREE.Sphere }>();
+  private targetCache = new Map<string, { elements: string; connectors: SnapConnector[] }>();
   private rafId = 0;
   private resizeObserver: ResizeObserver;
   /** Called after a part mesh finishes loading (the scene may look different). */
@@ -305,15 +305,12 @@ export class Viewport {
     return THREE.MathUtils.degToRad(this.camera.fov) / Math.max(1, this.canvas.clientHeight);
   }
 
-  /** Connectors in world space of the visible parts near a ray. */
-  targetsNear(ray: THREE.Ray, exclude: ReadonlySet<string>, margin: number): TargetPart[] {
-    const out: TargetPart[] = [];
+  /** World connectors of the visible parts, except `exclude` items: the snap targets of a drag. */
+  snapTargets(exclude: ReadonlySet<string>): TargetConnector[] {
+    const out: TargetConnector[] = [];
     for (const p of this.state.parts) {
       if (p.hidden || exclude.has(p.top) || (this.state.isolate && !this.state.isolate.has(p.top))) continue;
-      const t = this.targetOf(p);
-      if (!t) continue;
-      const along = t.sphere.center.clone().sub(ray.origin).dot(ray.direction);
-      if (ray.distanceToPoint(t.sphere.center) <= t.sphere.radius + margin * Math.max(along, 1)) out.push(t.target);
+      for (const c of this.targetOf(p)?.connectors ?? []) out.push({ ...c, id: `${p.key}:${c.id}`, owner: p.top });
     }
     return out;
   }
@@ -324,13 +321,10 @@ export class Viewport {
     const m = this.state.overrides.get(p.key) ?? p.matrix;
     const elements = m.elements.join(",");
     const cached = this.targetCache.get(p.key);
-    if (cached && cached.elements === elements && cached.target.connectors.length === connectorsOf(p.part).length) return cached;
+    if (cached && cached.elements === elements && cached.connectors.length === connectorsOf(p.part).length) return cached;
     const box = new THREE.Box3(new THREE.Vector3(...info.bounds.min), new THREE.Vector3(...info.bounds.max));
     const center = box.getCenter(new THREE.Vector3());
-    const connectors = connectorsOf(p.part).map((c) => worldConnector(c, center, m));
-    const frame = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m));
-    const sphere = new THREE.Sphere(center.clone().applyMatrix4(m), box.getSize(new THREE.Vector3()).length() / 2);
-    const entry = { elements, target: { connectors, frame }, sphere };
+    const entry = { elements, connectors: connectorsOf(p.part).map((c) => worldConnector(c, center, m)) };
     this.targetCache.set(p.key, entry);
     return entry;
   }
@@ -342,7 +336,7 @@ export class Viewport {
     for (const p of this.state.parts) {
       if (p.top !== top) continue;
       const t = this.targetOf(p);
-      for (const c of t?.target.connectors ?? []) {
+      for (const c of t?.connectors ?? []) {
         for (const which of [0, 1] as const) {
           const end = endOf(c, which);
           const outward = which === 0 ? c.axis.clone().negate() : c.axis.clone();
