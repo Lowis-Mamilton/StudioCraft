@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
 import { paintOf } from "../parts/partFile";
-import { partsBase } from "./library";
+import { readPart } from "./library";
 
 // BVH-accelerated raycasting for every Mesh, including InstancedMesh's per-instance tests.
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -122,12 +122,7 @@ function mergeGeometries(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
 export function loadPartMesh(file: string, paint?: Record<string, string>): Promise<PartMesh> {
   let p = cache.get(file);
   if (!p) {
-    p = fetch(`${partsBase()}${encodeURIComponent(file)}`)
-      .then((r) => {
-        if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
-        return r.arrayBuffer();
-      })
-      .then((data) => parsePartGlb(data, paint));
+    p = readPart(file, (r) => r.arrayBuffer()).then((data) => parsePartGlb(data, paint));
     p.catch(() => cache.delete(file));
     cache.set(file, p);
   }

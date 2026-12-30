@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type PartIndexEntry, paintOf } from "../parts/partFile";
-import { buildLibrary, loadCatalog, NOT_IN_STORE } from "./library";
+import { buildLibrary, loadCatalog, NOT_IN_STORE, readPart } from "./library";
 
 const entry = (id: string, more: Partial<PartIndexEntry> = {}): PartIndexEntry => ({
   id, productCode: null, name: id, status: "auto", connectors: 0, triangles: 1, glb: `${id}.glb`, lod: `${id}.lod.glb`, bounds: { min: [0, 0, 0], max: [1, 1, 1] }, ...more,
@@ -36,6 +36,32 @@ describe("store catalog", () => {
     expect(await load()).toEqual(["cached", "second"]);
     setUp(saved, "third", 0);
     expect(await load()).toEqual(["live", "third"]);
+  });
+});
+
+describe("part files", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const answers = (...list: (Response | Error)[]) => {
+    const fetch = vi.fn(async () => {
+      const next = list.shift()!;
+      if (next instanceof Error) throw next;
+      return next;
+    });
+    vi.stubGlobal("document", { baseURI: "https://app/" });
+    vi.stubGlobal("fetch", fetch);
+    return fetch;
+  };
+  const read = () => readPart("a.json", (r) => r.json(), 1);
+
+  it("are asked for again when the connection breaks, but not when they do not exist", async () => {
+    answers(new Error("reset"), new Response("{", {}), Response.json(7));
+    expect(await read()).toBe(7);
+    const missing = answers(new Response("", { status: 404 }));
+    await expect(read()).rejects.toThrow("404");
+    expect(missing).toHaveBeenCalledTimes(1);
+    const down = answers(new Error("1"), new Error("2"), new Error("3"));
+    await expect(read()).rejects.toThrow("3");
+    expect(down).toHaveBeenCalledTimes(3);
   });
 });
 

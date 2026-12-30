@@ -114,3 +114,26 @@ test("previews the printed pages and changes numbers, angles, parts and notes on
   await expect(count).toHaveText(/\/ 3$/);
   expect(await page.evaluate(() => window.__sc!.store.get().model.booklet)).toEqual({ perPage: 1, cover: false });
 });
+
+test("a page waits only for its own parts, and says so", async ({ page }, info) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/11-4108(\.lod)?\.glb/, async (r) => {
+    await held;
+    await r.continue();
+  });
+  await page.goto("/");
+  await expect(page.locator(".viewport canvas")).toBeVisible();
+  await build(page);
+  await openInstructions(page, info.project.name);
+  await page.getByRole("button", { name: "Pages", exact: true }).click();
+  const paper = page.getByTestId("book-page");
+  const pictures = paper.locator('[data-handle="picture"] image');
+  await expect(pictures).toHaveCount(2);
+  // The next page has the screw: no picture of an earlier step in its place.
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(paper.getByText("Loading picture")).toHaveCount(1);
+  await expect(pictures).toHaveCount(0);
+  release();
+  await expect(pictures).toHaveCount(1);
+});

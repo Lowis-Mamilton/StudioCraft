@@ -47,7 +47,17 @@ function Shot({ el, p, fast, first }: { el: Extract<El, { type: "image" }>; p: P
     // The key says everything the picture depends on.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  return url ? <image href={url} x={el.x} y={el.y} width={el.w} height={el.h} /> : <rect x={el.x} y={el.y} width={el.w} height={el.h} fill="transparent" />;
+  if (url) return <image href={url} x={el.x} y={el.y} width={el.w} height={el.h} />;
+  return (
+    <>
+      <rect x={el.x} y={el.y} width={el.w} height={el.h} fill="transparent" />
+      {el.handle === "picture" && (
+        <text className="book-wait" x={el.x + el.w / 2} y={el.y + el.h / 2} fontSize={4} textAnchor="middle" fill={PRINT_COLORS.ink}>
+          Loading picture…
+        </text>
+      )}
+    </>
+  );
 }
 
 function PageSvg({ page, p, fast = -1, first = false, children, ...rest }: { page: Page; p: PreviewProps; fast?: number; /** Drawn before the others. */ first?: boolean; children?: React.ReactNode } & React.SVGProps<SVGSVGElement>) {
@@ -60,7 +70,7 @@ function PageSvg({ page, p, fast = -1, first = false, children, ...rest }: { pag
         return (
           <g key={`${i}:${e.type}`} {...data}>
             {e.type === "image" ? (
-              <Shot el={e} p={p} fast={e.handle === "picture" && e.step === fast} first={first} />
+              <Shot key={Object.values(e.picture).join()} el={e} p={p} fast={e.handle === "picture" && e.step === fast} first={first} />
             ) : e.type === "box" ? (
               <rect x={e.x} y={e.y} width={e.w} height={e.h} rx={e.r} fill={e.fill ? PRINT_COLORS[e.fill] : "none"} stroke={e.stroke ? PRINT_COLORS[e.stroke] : "none"} strokeWidth={0.25} />
             ) : (

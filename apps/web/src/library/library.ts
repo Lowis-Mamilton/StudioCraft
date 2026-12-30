@@ -125,14 +125,27 @@ export async function loadLibrary(): Promise<Library> {
 
 const partFiles = new Map<string, Promise<PartFile>>();
 
+/** Reads a file of the parts folder; a broken connection is tried again twice, a missing file is not. */
+export async function readPart<T>(file: string, read: (r: Response) => Promise<T>, pause = 1000): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    let missing = false;
+    try {
+      const r = await fetch(`${partsBase()}${encodeURIComponent(file)}`);
+      missing = r.status >= 400 && r.status < 500;
+      if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+      return await read(r);
+    } catch (e) {
+      if (missing || attempt === 3) throw e;
+      await new Promise((resolve) => setTimeout(resolve, pause * attempt));
+    }
+  }
+}
+
 /** The part file (connectors) of one part, fetched once. */
 export function loadPartFile(id: string): Promise<PartFile> {
   let p = partFiles.get(id);
   if (!p) {
-    p = fetch(`${partsBase()}${encodeURIComponent(id)}.json`).then((r) => {
-      if (!r.ok) throw new Error(`${id}.json: HTTP ${r.status}`);
-      return r.json() as Promise<PartFile>;
-    });
+    p = readPart(`${id}.json`, (r) => r.json() as Promise<PartFile>);
     p.catch(() => partFiles.delete(id));
     partFiles.set(id, p);
   }

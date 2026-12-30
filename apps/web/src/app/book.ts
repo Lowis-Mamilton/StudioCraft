@@ -93,10 +93,10 @@ export class BookPictures {
   cached = (key: string) => this.done.get(key);
 
   /** The picture at `w`×`h` pixels; null when it is no longer wanted by the time it is its turn. */
-  get(model: Model, sections: Section[], picture: Picture, w: number, h: number, { wanted = () => true, first = true }: { wanted?: () => boolean; first?: boolean } = {}): Promise<string | null> {
+  async get(model: Model, sections: Section[], picture: Picture, w: number, h: number, { wanted = () => true, first = true }: { wanted?: () => boolean; first?: boolean } = {}): Promise<string | null> {
     const key = this.key(model, sections, picture, w, h);
     const hit = this.done.get(key);
-    if (hit) return Promise.resolve(hit);
+    if (hit) return hit;
     const run = async () => {
       if (!wanted()) return null;
       const again = this.done.get(key);
@@ -113,6 +113,9 @@ export class BookPictures {
     };
     // Part pictures have their own queue: pictures of the model must not wait for them.
     if (picture.kind === "part" || picture.kind === "logo") return run();
+    // Queue only once its parts are here: a page that is ready does not wait for another's downloads.
+    const scene = this.sceneOf(model, sections, picture);
+    if (scene) await this.view.ensureMeshes(scene.parts.filter((p) => !p.hidden).map((p) => p.part));
     return new Promise((resolve, reject) => {
       this.waiting.push({ first, run: () => run().then(resolve, reject) });
       void this.work();
@@ -135,15 +138,20 @@ export class BookPictures {
       const p = this.library.parts.get(picture.part);
       return p ? thumbnailUrl(p, true) : null;
     }
-    if (picture.kind === "step") {
-      const steps = sections.find((s) => s.assembly === picture.assembly)?.steps ?? [];
-      const step: Step | undefined = steps[picture.index];
-      if (!step) return null;
-      const visible = visibleAt(steps, picture.index);
-      const parts = flatten(model, picture.assembly).map((p) => ({ ...p, hidden: !visible.has(p.top) }));
-      return this.view.snapshot(stateOf(parts, model.booklet?.highlight ? new Set(step.items) : undefined), w, h, step.view ? new THREE.Vector3(...step.view) : undefined, step);
-    }
-    const parts = flatten(model, picture.kind === "model" ? MAIN : picture.id).map((p) => ({ ...p, hidden: false }));
-    return this.view.snapshot(stateOf(parts), w, h);
+    const scene = this.sceneOf(model, sections, picture);
+    if (!scene) return null;
+    const { parts, step } = scene;
+    return this.view.snapshot(stateOf(parts, step && model.booklet?.highlight ? new Set(step.items) : undefined), w, h, step?.view ? new THREE.Vector3(...step.view) : undefined, step);
+  }
+
+  /** The parts in a picture of the model, and the step it belongs to; null for other pictures. */
+  private sceneOf(model: Model, sections: Section[], picture: Picture) {
+    if (picture.kind === "part" || picture.kind === "logo") return null;
+    if (picture.kind !== "step") return { parts: flatten(model, picture.kind === "model" ? MAIN : picture.id).map((p) => ({ ...p, hidden: false })), step: undefined };
+    const steps = sections.find((s) => s.assembly === picture.assembly)?.steps ?? [];
+    const step: Step | undefined = steps[picture.index];
+    if (!step) return null;
+    const visible = visibleAt(steps, picture.index);
+    return { parts: flatten(model, picture.assembly).map((p) => ({ ...p, hidden: !visible.has(p.top) })), step };
   }
 }
