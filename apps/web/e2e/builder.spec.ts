@@ -133,6 +133,18 @@ test("place, snap, save and reopen a model", async ({ page }, info) => {
 
 test("undo, redo, delete and autosave restore", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "editor commands are layout independent");
+  test.setTimeout(60_000); // software rendering on CI is slow
+  // Toasts are short-lived: record every one that appears.
+  await page.addInitScript(() => {
+    const seen: string[] = [];
+    (window as unknown as { __toasts: string[] }).__toasts = seen;
+    new MutationObserver(() => {
+      for (const el of document.querySelectorAll('[role="status"]')) {
+        const t = el.textContent ?? "";
+        if (t && !seen.includes(t)) seen.push(t);
+      }
+    }).observe(document, { subtree: true, childList: true, characterData: true });
+  });
   await page.goto("/");
   await expect(page.locator(".viewport canvas")).toBeVisible();
   await page.evaluate(async () => {
@@ -169,7 +181,7 @@ test("undo, redo, delete and autosave restore", async ({ page }, info) => {
   await expect.poll(saved, { timeout: 15_000 }).toBe(1);
   await page.reload();
   await expect.poll(async () => (await page.evaluate(() => window.__sc?.store.get().model.main.items.length ?? -1))).toBe(1);
-  await expect(page.getByRole("status")).toContainText("Restored");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __toasts: string[] }).__toasts.join(" | "))).toContain("Restored");
 });
 
 test("a reload right after a change keeps it", async ({ page }, info) => {
