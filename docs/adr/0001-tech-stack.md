@@ -21,3 +21,5 @@
 
 - 開發環境需要 Rust（含 `wasm32-unknown-unknown` 目標）與版本對應的 `wasm-bindgen-cli`。
 - JS 與 WASM 之間傳資料要設計成批次傳輸（例如 Float32Array），避免逐筆呼叫的開銷。
+
+> 補充（2026-12-30）：吸附（ADR 0007）、碰撞與接合圖（ADR 0010）實際放在 TypeScript；Rust 核心負責 STEP 解析、接點辨識與 `.conn` 解碼。

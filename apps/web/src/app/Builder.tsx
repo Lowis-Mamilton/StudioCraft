@@ -27,7 +27,9 @@ import {
   Trash2,
   Undo2,
   Ungroup,
+  Wrench,
   X,
+  ShieldCheck,
 } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Library, LibraryPart } from "../library/library";
@@ -38,6 +40,8 @@ import { EditorStore, type Tool, useEditor } from "../editor/store";
 import { Controller } from "../viewport/controller";
 import { Viewport } from "../viewport/Viewport";
 import { Actions } from "./actions";
+import { Checker } from "./checks";
+import { ChecksPanel, useChecks } from "./ChecksPanel";
 import { buildBench, measureFps } from "./bench";
 import { isTouchLayout, type Layout, useLayout } from "./layout";
 import { ModelTree } from "./ModelTree";
@@ -50,7 +54,10 @@ interface Core {
   view: Viewport;
   ctl: Controller;
   actions: Actions;
+  checker: Checker;
 }
+
+type Panel = "none" | "parts" | "model" | "checks" | "menu";
 
 declare global {
   interface Window {
@@ -63,7 +70,8 @@ export function Builder({ library }: { library: Library }) {
   const host = useRef<HTMLDivElement>(null);
   const [core, setCore] = useState<Core | null>(null);
   const [toast, setToast] = useState<{ text: string; kind: "info" | "error"; id: number } | null>(null);
-  const [panel, setPanel] = useState<"none" | "parts" | "model" | "menu">("none");
+  const [panel, setPanel] = useState<Panel>("none");
+  const [rightTab, setRightTab] = useState<"model" | "checks">("model");
   const coreVersion = useCoreVersion();
 
   // The view and controller live as long as the page.
@@ -74,6 +82,8 @@ export function Builder({ library }: { library: Library }) {
     const ctl = new Controller(view, store, library.parts);
     const notify = (text: string, kind: "info" | "error" = "info") => setToast({ text, kind, id: Date.now() });
     const actions = new Actions(store, view, ctl, notify);
+    const checker = new Checker(store, library, view);
+    actions.checker = checker;
 
     let flatCache: { model: unknown; editing: string; parts: ReturnType<typeof flatten> } | null = null;
     const sync = () => {
@@ -136,7 +146,7 @@ export function Builder({ library }: { library: Library }) {
     sync();
     view.frame();
 
-    const c = { store, view, ctl, actions };
+    const c = { store, view, ctl, actions, checker };
     const orbit = () => {
       const target = view.controls.target.clone();
       const offset = view.camera.position.clone().sub(target);
@@ -155,6 +165,7 @@ export function Builder({ library }: { library: Library }) {
       window.removeEventListener("pagehide", flush);
       document.removeEventListener("visibilitychange", onHidden);
       clearTimeout(timer);
+      checker.dispose();
       ctl.dispose();
       view.dispose();
     };
@@ -221,10 +232,15 @@ export function Builder({ library }: { library: Library }) {
           {core && <PlacementBar core={core} touch={touch} />}
           {core && touch && <SelectionBar core={core} layout={layout} />}
         </div>
-        {core && (layout === "desktop" || panel === "model") && (
+        {core && (layout === "desktop" || panel === "model" || panel === "checks") && (
           <aside className={`side side-right ${layout !== "desktop" ? "drawer" : ""}`}>
-            {layout !== "desktop" && <DrawerHeader title="Model" onClose={() => setPanel("none")} />}
-            <ModelTree store={core.store} actions={core.actions} library={library} touch={touch} />
+            {layout !== "desktop" && <DrawerHeader title={panel === "checks" ? "Checks" : "Model"} onClose={() => setPanel("none")} />}
+            {layout === "desktop" && <RightTabs core={core} tab={rightTab} setTab={setRightTab} />}
+            {(layout === "desktop" ? rightTab === "checks" : panel === "checks") ? (
+              <ChecksPanel checker={core.checker} actions={core.actions} />
+            ) : (
+              <ModelTree store={core.store} actions={core.actions} library={library} touch={touch} />
+            )}
           </aside>
         )}
       </div>
@@ -249,6 +265,26 @@ function currentLodChoice() {
   return window.innerWidth < 1100 || !window.matchMedia("(pointer: fine)").matches;
 }
 
+function RightTabs({ core, tab, setTab }: { core: Core; tab: "model" | "checks"; setTab: (t: "model" | "checks") => void }) {
+  return (
+    <div className="side-tabs" role="tablist">
+      <button role="tab" aria-selected={tab === "model"} className={tab === "model" ? "active" : ""} onClick={() => setTab("model")}>
+        <Layers size={16} /> Model
+      </button>
+      <button role="tab" aria-selected={tab === "checks"} className={tab === "checks" ? "active" : ""} onClick={() => setTab("checks")}>
+        <ShieldCheck size={16} /> Checks <ChecksBadge checker={core.checker} />
+      </button>
+    </div>
+  );
+}
+
+function ChecksBadge({ checker }: { checker: Checker }) {
+  const s = useChecks(checker);
+  if (!s.issues.length) return null;
+  const serious = s.issues.some((i) => i.kind === "collision" || i.kind === "floating");
+  return <span className={`badge ${serious ? "bad" : ""}`}>{s.issues.length}</span>;
+}
+
 function DrawerHeader({ title, onClose }: { title: string; onClose: () => void }) {
   return (
     <div className="drawer-header">
@@ -270,7 +306,7 @@ const TOOLS: { tool: Tool; label: string; icon: React.ReactNode; key: string }[]
   { tool: "rotate", label: "Rotate", icon: <Rotate3d size={18} />, key: "E" },
 ];
 
-function TopBar({ core, layout, panel, setPanel }: { core: Core; layout: Layout; panel: string; setPanel: (p: "none" | "parts" | "model" | "menu") => void }) {
+function TopBar({ core, layout, panel, setPanel }: { core: Core; layout: Layout; panel: string; setPanel: (p: Panel) => void }) {
   const { store, actions } = core;
   const canUndo = useEditor(store, (s) => s.canUndo);
   const canRedo = useEditor(store, (s) => s.canRedo);
@@ -366,6 +402,9 @@ function TopBar({ core, layout, panel, setPanel }: { core: Core; layout: Layout;
           <button className={`btn ${panel === "model" ? "active" : ""}`} onClick={() => setPanel(panel === "model" ? "none" : "model")}>
             <Layers size={18} /> Model
           </button>
+          <button className={`btn ${panel === "checks" ? "active" : ""}`} onClick={() => setPanel(panel === "checks" ? "none" : "checks")}>
+            <ShieldCheck size={18} /> Checks <ChecksBadge checker={core.checker} />
+          </button>
         </>
       )}
     </header>
@@ -400,6 +439,9 @@ function EditButtons({ core }: { core: Core }) {
       </button>
       <button className="icon-btn" title="Make submodel (Ctrl+G)" aria-label="Make submodel" disabled={none} onClick={actions.makeSubmodel}>
         <Boxes size={18} />
+      </button>
+      <button className="icon-btn" title="Fasten (B): screws and nuts through lined-up holes — the selection's, or all" aria-label="Fasten" onClick={() => void actions.fasten()}>
+        <Wrench size={18} />
       </button>
     </div>
   );
@@ -504,7 +546,7 @@ function SelectionBar({ core, layout }: { core: Core; layout: Layout }) {
   );
 }
 
-function PhoneBar({ core, panel, setPanel }: { core: Core; panel: string; setPanel: (p: "none" | "parts" | "model" | "menu") => void }) {
+function PhoneBar({ core, panel, setPanel }: { core: Core; panel: string; setPanel: (p: Panel) => void }) {
   const { store } = core;
   const tool = useEditor(store, (s) => s.tool);
   const boxMode = useEditor(store, (s) => s.boxMode);
@@ -527,6 +569,12 @@ function PhoneBar({ core, panel, setPanel }: { core: Core; panel: string; setPan
       <TapButton className={panel === "model" ? "active" : ""} onTap={() => setPanel(panel === "model" ? "none" : "model")}>
         <Layers size={22} />
         <span>Model</span>
+      </TapButton>
+      <TapButton className={panel === "checks" ? "active" : ""} onTap={() => setPanel(panel === "checks" ? "none" : "checks")}>
+        <ShieldCheck size={22} />
+        <span>
+          Checks <ChecksBadge checker={core.checker} />
+        </span>
       </TapButton>
     </nav>
   );
@@ -609,6 +657,7 @@ function useKeyboard(core: Core | null) {
         else if (k === "h") e.shiftKey ? actions.showAll() : actions.hideSelection();
         else if (k === "i") actions.isolate();
         else if (k === "g") e.shiftKey ? actions.ungroup() : actions.group();
+        else if (k === "b") void actions.fasten();
         else if (k === "f") actions.frameSelection();
         else if (k === "q") store.setTool("select");
         else if (k === "w") store.setTool("move");

@@ -40,6 +40,7 @@ const KINDS: Record<ConnectorKind, KindInfo> = {
 };
 
 export const isShaft = (kind: ConnectorKind) => KINDS[kind].shaft;
+export const familyOf = (kind: ConnectorKind): string => KINDS[kind].family;
 
 /**
  * How a moving connector attaches to a target connector:
@@ -111,35 +112,54 @@ export interface TargetConnector extends SnapConnector {
  * targets do not move during it).
  */
 export class SnapIndex {
-  private cells = new Map<string, TargetConnector[]>();
+  /** Cell hash → indices of the targets crossing that cell (hash clashes only add candidates). */
+  private cells = new Map<number, number[]>();
+  private stamp: Uint32Array;
+  private query = 0;
 
   constructor(readonly targets: readonly TargetConnector[]) {
-    for (const t of targets) {
-      const end = endOf(t, 1);
-      for (const key of cellsOfBox(t.start, end, 0)) {
+    this.stamp = new Uint32Array(targets.length);
+    const end = new THREE.Vector3();
+    targets.forEach((t, i) => {
+      end.copy(t.start).addScaledVector(t.axis, t.length);
+      forEachCell(t.start, end, 0, (key) => {
         const list = this.cells.get(key);
-        if (list) list.push(t);
-        else this.cells.set(key, [t]);
-      }
-    }
+        if (list) list.push(i);
+        else this.cells.set(key, [i]);
+      });
+    });
   }
 
   /** Targets that may lie within `r` of the segment a–b. */
   near(a: THREE.Vector3, b: THREE.Vector3, r: number): TargetConnector[] {
-    const seen = new Set<TargetConnector>();
-    for (const key of cellsOfBox(a, b, r)) for (const t of this.cells.get(key) ?? []) seen.add(t);
-    return [...seen];
+    const q = ++this.query;
+    const out: TargetConnector[] = [];
+    forEachCell(a, b, r, (key) => {
+      const list = this.cells.get(key);
+      if (!list) return;
+      for (const i of list) {
+        if (this.stamp[i] === q) continue;
+        this.stamp[i] = q;
+        out.push(this.targets[i]!);
+      }
+    });
+    return out;
   }
 }
 
-function* cellsOfBox(a: THREE.Vector3, b: THREE.Vector3, r: number) {
-  if (![a.x, a.y, a.z, b.x, b.y, b.z].every(Number.isFinite)) return;
-  const lo = (v: number, w: number) => Math.floor((Math.min(v, w) - r) / CELL);
-  const hi = (v: number, w: number) => Math.floor((Math.max(v, w) + r) / CELL);
-  const [x0, x1, y0, y1, z0, z1] = [lo(a.x, b.x), hi(a.x, b.x), lo(a.y, b.y), hi(a.y, b.y), lo(a.z, b.z), hi(a.z, b.z)];
+const cellKey = (x: number, y: number, z: number) => Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791);
+
+function forEachCell(a: THREE.Vector3, b: THREE.Vector3, r: number, fn: (key: number) => void) {
+  if (!(Number.isFinite(a.x) && Number.isFinite(a.y) && Number.isFinite(a.z) && Number.isFinite(b.x) && Number.isFinite(b.y) && Number.isFinite(b.z))) return;
+  const x0 = Math.floor((Math.min(a.x, b.x) - r) / CELL);
+  const x1 = Math.floor((Math.max(a.x, b.x) + r) / CELL);
+  const y0 = Math.floor((Math.min(a.y, b.y) - r) / CELL);
+  const y1 = Math.floor((Math.max(a.y, b.y) + r) / CELL);
+  const z0 = Math.floor((Math.min(a.z, b.z) - r) / CELL);
+  const z1 = Math.floor((Math.max(a.z, b.z) + r) / CELL);
   // A degenerate (huge) box would mean a broken transform: give up rather than spin.
   if ((x1 - x0 + 1) * (y1 - y0 + 1) * (z1 - z0 + 1) > 20000) return;
-  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) yield `${x},${y},${z}`;
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) fn(cellKey(x, y, z));
 }
 
 /**

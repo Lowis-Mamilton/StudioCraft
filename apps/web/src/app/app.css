@@ -116,7 +116,7 @@ button, input, select { font: inherit; color: inherit; }
 .statusbar { display: flex; gap: 16px; align-items: center; height: 26px; padding: 0 12px; font-size: 12px; background: var(--panel); border-top: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
 
 /* ---- Phone ---- */
-.phonebar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--panel); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.phonebar { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--panel); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .phonebar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: none; background: transparent; font-size: 11px; color: var(--muted); }
 .phonebar button.active { color: var(--accent); }
 .sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(15, 23, 42, 0.3); display: flex; align-items: flex-start; }
@@ -128,3 +128,25 @@ button, input, select { font: inherit; color: inherit; }
 .toast { position: fixed; z-index: 50; left: 50%; bottom: 40px; transform: translateX(-50%); padding: 10px 16px; border-radius: 10px; background: #111827; color: white; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); max-width: calc(100% - 32px); }
 .toast.error { background: var(--danger); }
 .layout-phone .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+/* ---- Right panel tabs and checks (ADR 0010) ---- */
+.side-tabs { display: flex; gap: 2px; padding: 6px 6px 0; border-bottom: 1px solid var(--line); }
+.side-tabs button { display: flex; align-items: center; gap: 5px; padding: 7px 10px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.side-tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #f59e0b; color: white; font-size: 11px; font-weight: 700; line-height: 1; }
+.badge.bad { background: #dc2626; }
+.checks { display: flex; flex-direction: column; min-height: 0; flex: 1; overflow: auto; padding-bottom: 12px; }
+.checks-head { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 6px; }
+.checks-head .panel-title { margin: 10px 0 2px; }
+.checks-head .btn { justify-content: center; }
+.checks-empty { padding: 4px 14px; margin: 0; }
+.checks-group { padding: 2px 6px; }
+.checks-group h4 { display: flex; align-items: center; gap: 6px; margin: 10px 4px 4px; font-size: 13px; }
+.checks-group ul { list-style: none; margin: 0; padding: 0; }
+.checks-row { width: 100%; text-align: left; padding: 6px 8px 6px 26px; border: none; border-radius: 6px; background: transparent; font: inherit; font-size: 13px; color: inherit; cursor: pointer; }
+.checks-row:hover { background: var(--panel-2); }
+.kind-collision h4, .kind-floating h4 { color: #b91c1c; }
+.kind-unfastened h4, .kind-turn h4 { color: #b45309; }
+.kind-duplicate h4 { color: #7c3aed; }
+.spin { animation: spin 1s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -83,5 +83,5 @@ M2 要做出能實際建模的介面：零件面板、放置與接點吸附、�
 
 ## 影響
 
-- ADR 0001 的「WebGPU」和「吸附在 Rust」由本 ADR 取代；Rust 核心在 M3 負責碰撞與接合圖。
+- ADR 0001 的「WebGPU」和「吸附在 Rust」由本 ADR 取代；碰撞與接合圖後來也改放 TypeScript（ADR 0010）。
 - 新增依賴：three-mesh-bvh（點選加速）、fflate（zip）。

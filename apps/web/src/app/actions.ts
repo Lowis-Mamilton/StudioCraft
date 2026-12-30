@@ -22,6 +22,7 @@ import { encodeScft, fileNameFor, forgetFileHandle, openFile, openFromFile, save
 import type { EditorStore } from "../editor/store";
 import type { Controller } from "../viewport/controller";
 import type { Viewport } from "../viewport/Viewport";
+import type { Checker } from "./checks";
 
 export type Notify = (message: string, kind?: "info" | "error") => void;
 
@@ -34,6 +35,9 @@ export class Actions {
     private ctl: Controller,
     private notify: Notify,
   ) {}
+
+  /** Model checks and fastening, set once the builder has made them. */
+  checker: Checker | null = null;
 
   private get s() {
     return this.store.get();
@@ -164,6 +168,28 @@ export class Actions {
       .multiply(new THREE.Matrix4().makeRotationAxis(dir, THREE.MathUtils.degToRad(degrees)))
       .multiply(new THREE.Matrix4().makeTranslation(c.clone().negate()));
     this.store.edit((m) => transformItems(m, this.s.editing, ids, delta));
+  };
+
+  // ---- Checks and fastening (ADR 0010) ------------------------------------
+
+  /** Screws and nuts through every hole stack without one (only the selection's when there is one). */
+  fasten = async () => {
+    if (!this.checker) return;
+    this.ctl.cancel();
+    const r = await this.checker.fasten(this.view.camera.position.clone());
+    const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    if (!r.items.length) {
+      this.notify(r.skipped.length ? `Nothing fastened: ${r.skipped[0]!.reason}.` : "Nothing to fasten: no lined-up holes without a screw.");
+      return;
+    }
+    const left = r.skipped.length ? ` ${plural(r.skipped.length, "stack")} left: ${r.skipped[0]!.reason}.` : "";
+    this.notify(`Fastened ${plural(r.fastened, "hole stack")}: ${plural(r.screws, "screw")}${r.nuts ? ` and ${plural(r.nuts, "nut")}` : ""}.${left}`);
+  };
+
+  /** Selects the parts of a check result and brings them into view. */
+  showIssue = (tops: string[]) => {
+    this.store.select(tops);
+    this.frameSelection();
   };
 
   frameAll = () => this.view.frame();

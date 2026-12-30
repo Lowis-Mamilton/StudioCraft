@@ -149,6 +149,9 @@ export class Viewport {
     });
   }
 
+  /** A part's mesh as drawn (full or light detail), for the collision check. */
+  meshOf = async (part: string) => (await this.batchFor(part))?.mesh ?? null;
+
   /** Meshes still loading (benchmarks wait for zero). */
   pendingMeshes = () => this.loading.size;
 
