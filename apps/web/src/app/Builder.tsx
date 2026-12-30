@@ -1,0 +1,609 @@
+// The builder: one editor core and 3D view, arranged for desktop, tablet or
+// phone (ADR 0007).
+
+import {
+  BoxSelect,
+  Boxes,
+  Check,
+  Copy,
+  EyeOff,
+  FilePlus,
+  FlipVertical2,
+  Focus,
+  FolderOpen,
+  Group,
+  Layers,
+  Menu,
+  Move3d,
+  MousePointer2,
+  Package,
+  Redo2,
+  RotateCcw,
+  RotateCw,
+  Rotate3d,
+  Save,
+  ScanEye,
+  Shuffle,
+  Trash2,
+  Undo2,
+  Ungroup,
+  X,
+} from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { Library, LibraryPart } from "../library/library";
+import { ensureConnectors } from "../library/library";
+import { flatten, getAssembly, MAIN, partCount } from "../editor/model";
+import { readAutosave, writeAutosave } from "../editor/persist";
+import { EditorStore, type Tool, useEditor } from "../editor/store";
+import { Controller } from "../viewport/controller";
+import { Viewport } from "../viewport/Viewport";
+import { Actions } from "./actions";
+import { buildBench, measureFps } from "./bench";
+import { isTouchLayout, type Layout, useLayout } from "./layout";
+import { ModelTree } from "./ModelTree";
+import { Palette } from "./Palette";
+import { TapButton } from "./TapButton";
+import { useCoreVersion } from "../useCoreVersion";
+
+interface Core {
+  store: EditorStore;
+  view: Viewport;
+  ctl: Controller;
+  actions: Actions;
+}
+
+declare global {
+  interface Window {
+    __sc?: Core & { library: Library; measureFps: (ms?: number) => ReturnType<typeof measureFps> };
+  }
+}
+
+export function Builder({ library }: { library: Library }) {
+  const layout = useLayout();
+  const host = useRef<HTMLDivElement>(null);
+  const [core, setCore] = useState<Core | null>(null);
+  const [toast, setToast] = useState<{ text: string; kind: "info" | "error"; id: number } | null>(null);
+  const [panel, setPanel] = useState<"none" | "parts" | "model" | "menu">("none");
+  const coreVersion = useCoreVersion();
+
+  // The view and controller live as long as the page.
+  useEffect(() => {
+    const store = new EditorStore();
+    const lod = currentLodChoice();
+    const view = new Viewport(host.current!, library.parts, lod);
+    const ctl = new Controller(view, store, library.parts);
+    const notify = (text: string, kind: "info" | "error" = "info") => setToast({ text, kind, id: Date.now() });
+    const actions = new Actions(store, view, ctl, notify);
+
+    let flatCache: { model: unknown; editing: string; parts: ReturnType<typeof flatten> } | null = null;
+    const sync = () => {
+      const s = store.get();
+      if (!flatCache || flatCache.model !== s.model || flatCache.editing !== s.editing) flatCache = { model: s.model, editing: s.editing, parts: flatten(s.model, s.editing) };
+      view.setState({ parts: flatCache.parts, selection: s.selection, hovered: ctl.hoveredItem(), isolate: s.isolate, overrides: ctl.overrides() });
+    };
+    ctl.refresh = sync;
+    const unsubscribe = store.subscribe(sync);
+
+    // Connectors of parts in the model are needed for snapping onto them.
+    let lastModel: unknown = null;
+    const unsubConnectors = store.subscribe(() => {
+      const m = store.get().model;
+      if (m === lastModel) return;
+      lastModel = m;
+      void ensureConnectors(flatten(m, MAIN).map((p) => p.part)).then(() => view.requestRender());
+    });
+
+    // Automatic browser save, one second after the last change.
+    let timer = 0;
+    let lastSaved: unknown = null;
+    const unsubSave = store.subscribe(() => {
+      const s = store.get();
+      if (s.model === lastSaved) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        lastSaved = s.model;
+        void writeAutosave({ model: s.model, fileName: s.fileName, dirty: s.dirty, savedAt: new Date().toISOString() }).catch((e) => console.warn("Autosave failed", e));
+      }, 1000);
+    });
+
+    const bench = new URLSearchParams(location.search).get("bench");
+    if (bench) {
+      store.load(buildBench(library, Number(bench) || 2000), null);
+      setTimeout(() => view.frame(), 0);
+    } else {
+      void readAutosave().then((saved) => {
+        if (saved && saved.model.main.items.length + saved.model.submodels.length > 0 && store.get().model.main.items.length === 0) {
+          store.load(saved.model, saved.fileName, saved.dirty);
+          lastSaved = saved.model;
+          setTimeout(() => view.frame(), 0);
+          notify("Restored your last session.");
+        }
+      });
+    }
+    sync();
+    view.frame();
+
+    const c = { store, view, ctl, actions };
+    const orbit = () => {
+      const target = view.controls.target.clone();
+      const offset = view.camera.position.clone().sub(target);
+      return (t: number) => {
+        const a = t * Math.PI * 2;
+        view.camera.position.set(target.x + offset.x * Math.cos(a) - offset.z * Math.sin(a), target.y + offset.y, target.z + offset.x * Math.sin(a) + offset.z * Math.cos(a));
+        view.camera.lookAt(target);
+      };
+    };
+    window.__sc = { ...c, library, measureFps: (ms = 3000) => measureFps(() => view.renderNow(), orbit(), ms) };
+    setCore(c);
+    return () => {
+      unsubscribe();
+      unsubConnectors();
+      unsubSave();
+      clearTimeout(timer);
+      ctl.dispose();
+      view.dispose();
+    };
+  }, [library]);
+
+  useKeyboard(core);
+
+  // Drop a .scft file anywhere to open it.
+  useEffect(() => {
+    if (!core) return;
+    const over = (e: DragEvent) => e.preventDefault();
+    const drop = (e: DragEvent) => {
+      const f = e.dataTransfer?.files?.[0];
+      if (!f) return;
+      e.preventDefault();
+      void core.actions.openDropped(f);
+    };
+    window.addEventListener("dragover", over);
+    window.addEventListener("drop", drop);
+    return () => {
+      window.removeEventListener("dragover", over);
+      window.removeEventListener("drop", drop);
+    };
+  }, [core]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), toast.kind === "error" ? 6000 : 2500);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const touch = isTouchLayout(layout);
+
+  const pick = (part: LibraryPart, e: React.PointerEvent) => {
+    if (!core) return;
+    if (touch) {
+      if (layout === "phone") setPanel("none");
+      void core.ctl.placePart(part.id, { touch: true });
+      return;
+    }
+    // Desktop: the part follows the pointer; releasing over the view after a drag drops it.
+    const start = { x: e.clientX, y: e.clientY };
+    void core.ctl.placePart(part.id, { keepPlacing: e.shiftKey });
+    const up = (ev: PointerEvent) => {
+      window.removeEventListener("pointerup", up);
+      const moved = Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 6;
+      if (moved && ev.target === core.view.canvas) core.ctl.dropAt(ev.clientX, ev.clientY);
+    };
+    window.addEventListener("pointerup", up);
+  };
+
+  return (
+    <div className={`app layout-${layout}`}>
+      {core && <TopBar core={core} layout={layout} panel={panel} setPanel={setPanel} />}
+      <div className="main">
+        {core && (layout === "desktop" || panel === "parts") && (
+          <aside className={`side side-left ${layout !== "desktop" ? "drawer" : ""}`}>
+            {layout !== "desktop" && <DrawerHeader title="Parts" onClose={() => setPanel("none")} />}
+            <Palette library={library} touch={touch} onPick={pick} />
+          </aside>
+        )}
+        <div className="viewport" ref={host}>
+          {core && <BoxOverlay ctl={core.ctl} />}
+          {core && <PlacementBar core={core} touch={touch} />}
+          {core && touch && <SelectionBar core={core} layout={layout} />}
+        </div>
+        {core && (layout === "desktop" || panel === "model") && (
+          <aside className={`side side-right ${layout !== "desktop" ? "drawer" : ""}`}>
+            {layout !== "desktop" && <DrawerHeader title="Model" onClose={() => setPanel("none")} />}
+            <ModelTree store={core.store} actions={core.actions} library={library} touch={touch} />
+          </aside>
+        )}
+      </div>
+      {core && layout === "desktop" && <StatusBar core={core} />}
+      {core && layout === "phone" && <PhoneBar core={core} panel={panel} setPanel={setPanel} />}
+      {core && panel === "menu" && <FileMenu core={core} close={() => setPanel("none")} />}
+      <span data-testid="core-version" hidden>
+        {coreVersion}
+      </span>
+      {toast && (
+        <div key={toast.id} className={`toast ${toast.kind}`} role="status">
+          {toast.text}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function currentLodChoice() {
+  const p = new URLSearchParams(location.search).get("lod");
+  if (p) return p !== "0";
+  return window.innerWidth < 1100 || !window.matchMedia("(pointer: fine)").matches;
+}
+
+function DrawerHeader({ title, onClose }: { title: string; onClose: () => void }) {
+  return (
+    <div className="drawer-header">
+      <strong>{title}</strong>
+      <button className="icon-btn" onClick={onClose} aria-label={`Close ${title}`}>
+        <X size={20} />
+      </button>
+    </div>
+  );
+}
+
+function useController<T>(ctl: Controller, pick: (s: ReturnType<Controller["get"]>) => T): T {
+  return useSyncExternalStore(ctl.subscribe, () => pick(ctl.get()));
+}
+
+const TOOLS: { tool: Tool; label: string; icon: React.ReactNode; key: string }[] = [
+  { tool: "select", label: "Select", icon: <MousePointer2 size={18} />, key: "Q" },
+  { tool: "move", label: "Move", icon: <Move3d size={18} />, key: "W" },
+  { tool: "rotate", label: "Rotate", icon: <Rotate3d size={18} />, key: "E" },
+];
+
+function TopBar({ core, layout, panel, setPanel }: { core: Core; layout: Layout; panel: string; setPanel: (p: "none" | "parts" | "model" | "menu") => void }) {
+  const { store, actions } = core;
+  const canUndo = useEditor(store, (s) => s.canUndo);
+  const canRedo = useEditor(store, (s) => s.canRedo);
+  const name = useEditor(store, (s) => s.model.name);
+  const dirty = useEditor(store, (s) => s.dirty);
+  const tool = useEditor(store, (s) => s.tool);
+  const spinStep = useEditor(store, (s) => s.spinStep);
+  const editing = useEditor(store, (s) => (s.editing === MAIN ? null : getAssembly(s.model, s.editing).name));
+  const boxMode = useEditor(store, (s) => s.boxMode);
+  const phone = layout === "phone";
+
+  return (
+    <header className="topbar">
+      {phone ? (
+        <button className="icon-btn" aria-label="Menu" onClick={() => setPanel(panel === "menu" ? "none" : "menu")}>
+          <Menu size={22} />
+        </button>
+      ) : (
+        <span className="brand">
+          <Package size={20} /> StudioCraft
+        </span>
+      )}
+      <input
+        className="model-name"
+        value={name}
+        aria-label="Model name"
+        onChange={(e) => store.rename(e.target.value)}
+        title={dirty ? "Unsaved changes" : "Saved"}
+      />
+      {dirty && <span className="dirty-dot" title="Unsaved changes" />}
+      {editing && !phone && (
+        <button className="btn crumb" onClick={actions.backToMain} title="Back to the main model">
+          Editing: {editing} ✕
+        </button>
+      )}
+      {!phone && (
+        <div className="toolgroup">
+          <button className="icon-btn" title="New (Ctrl+N)" aria-label="New" onClick={actions.newModel}>
+            <FilePlus size={18} />
+          </button>
+          <button className="icon-btn" title="Open (Ctrl+O)" aria-label="Open" onClick={() => void actions.open()}>
+            <FolderOpen size={18} />
+          </button>
+          <button className="icon-btn" title="Save (Ctrl+S)" aria-label="Save" onClick={() => void actions.save()}>
+            <Save size={18} />
+          </button>
+        </div>
+      )}
+      <div className="toolgroup">
+        <button className="icon-btn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled={!canUndo} onClick={actions.undo}>
+          <Undo2 size={18} />
+        </button>
+        <button className="icon-btn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled={!canRedo} onClick={actions.redo}>
+          <Redo2 size={18} />
+        </button>
+      </div>
+      {!phone && (
+        <div className="toolgroup" role="radiogroup" aria-label="Tool">
+          {TOOLS.map((t) => (
+            <button key={t.tool} className={`icon-btn ${tool === t.tool ? "active" : ""}`} title={`${t.label} (${t.key})`} aria-label={t.label} aria-pressed={tool === t.tool} onClick={() => store.setTool(t.tool)}>
+              {t.icon}
+            </button>
+          ))}
+          {layout === "tablet" && (
+            <button className={`icon-btn ${boxMode ? "active" : ""}`} title="Box select" aria-label="Box select" aria-pressed={boxMode} onClick={() => store.setBoxMode(!boxMode)}>
+              <BoxSelect size={18} />
+            </button>
+          )}
+        </div>
+      )}
+      {layout === "desktop" && <EditButtons core={core} />}
+      <div className="spacer" />
+      {!phone && (
+        <label className="step-select" title="Rotation step while placing">
+          <RotateCw size={15} />
+          <select value={spinStep} onChange={(e) => store.setSpinStep(Number(e.target.value))} aria-label="Rotation step">
+            {[90, 45, 15].map((d) => (
+              <option key={d} value={d}>
+                {d}°
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <button className="icon-btn" title="Zoom to fit (F)" aria-label="Zoom to fit" onClick={actions.frameAll}>
+        <ScanEye size={18} />
+      </button>
+      {layout === "tablet" && (
+        <>
+          <button className={`btn ${panel === "parts" ? "active" : ""}`} onClick={() => setPanel(panel === "parts" ? "none" : "parts")}>
+            <Package size={18} /> Parts
+          </button>
+          <button className={`btn ${panel === "model" ? "active" : ""}`} onClick={() => setPanel(panel === "model" ? "none" : "model")}>
+            <Layers size={18} /> Model
+          </button>
+        </>
+      )}
+    </header>
+  );
+}
+
+/** Desktop: edit commands in the top bar (touch layouts use the floating bar). */
+function EditButtons({ core }: { core: Core }) {
+  const { store, actions } = core;
+  const count = useEditor(store, (s) => s.selection.size);
+  const isolating = useEditor(store, (s) => !!s.isolate);
+  const none = count === 0;
+  return (
+    <div className="toolgroup">
+      <button className="icon-btn" title="Duplicate (Ctrl+D)" aria-label="Duplicate" disabled={none} onClick={() => actions.duplicate()}>
+        <Copy size={18} />
+      </button>
+      <button className="icon-btn" title="Delete (Del)" aria-label="Delete" disabled={none} onClick={actions.deleteSelection}>
+        <Trash2 size={18} />
+      </button>
+      <button className="icon-btn" title="Hide (H) · Show all (Shift+H)" aria-label="Hide" disabled={none} onClick={actions.hideSelection}>
+        <EyeOff size={18} />
+      </button>
+      <button className={`icon-btn ${isolating ? "active" : ""}`} title="Isolate (I)" aria-label="Isolate" disabled={none && !isolating} onClick={actions.isolate}>
+        <Focus size={18} />
+      </button>
+      <button className="icon-btn" title="Group (G)" aria-label="Group" disabled={count < 2} onClick={actions.group}>
+        <Group size={18} />
+      </button>
+      <button className="icon-btn" title="Ungroup (Shift+G)" aria-label="Ungroup" disabled={none} onClick={actions.ungroup}>
+        <Ungroup size={18} />
+      </button>
+      <button className="icon-btn" title="Make submodel (Ctrl+G)" aria-label="Make submodel" disabled={none} onClick={actions.makeSubmodel}>
+        <Boxes size={18} />
+      </button>
+    </div>
+  );
+}
+
+function StatusBar({ core }: { core: Core }) {
+  const parts = useEditor(core.store, (s) => partCount(s.model, s.editing));
+  const selected = useEditor(core.store, (s) => s.selection.size);
+  const mode = useController(core.ctl, (s) => s.mode);
+  const snap = useController(core.ctl, (s) => s.snap);
+  const hint =
+    mode === "placing" || mode === "moving"
+      ? "R / Shift+R rotate · F flip · C next connector · Esc cancel" + (mode === "placing" ? " · Shift+click keeps placing" : "")
+      : "Left drag: move part or box select · Right drag: orbit · Middle drag: pan · Wheel: zoom";
+  return (
+    <footer className="statusbar">
+      <span>
+        {parts} parts{selected ? ` · ${selected} selected` : ""}
+      </span>
+      {snap && <span className="snap-label">Attached: {snap}</span>}
+      <span className="spacer" />
+      <span className="muted">{hint}</span>
+    </footer>
+  );
+}
+
+function BoxOverlay({ ctl }: { ctl: Controller }) {
+  const box = useController(ctl, (s) => s.box);
+  if (!box) return null;
+  const r = (ctl as unknown as { view: Viewport }).view.canvas.getBoundingClientRect();
+  const style = { left: Math.min(box.x0, box.x1) - r.left, top: Math.min(box.y0, box.y1) - r.top, width: Math.abs(box.x1 - box.x0), height: Math.abs(box.y1 - box.y0) };
+  return <div className="box-overlay" style={style} />;
+}
+
+/** Shown while placing or dragging: rotate, flip, next connector; touch adds Place / Cancel. */
+function PlacementBar({ core, touch }: { core: Core; touch: boolean }) {
+  const mode = useController(core.ctl, (s) => s.mode);
+  const snap = useController(core.ctl, (s) => s.snap);
+  const awaiting = useController(core.ctl, (s) => s.awaitingConfirm);
+  if (mode !== "placing" && mode !== "moving") return null;
+  const { ctl } = core;
+  return (
+    <div className="floating placement-bar" role="toolbar" aria-label="Placement">
+      <span className="snap-label">{snap ? snap : "Free"}</span>
+      <TapButton className="icon-btn" title="Rotate left (Shift+R)" aria-label="Rotate left" onTap={() => ctl.spin(-1)}>
+        <RotateCcw size={20} />
+      </TapButton>
+      <TapButton className="icon-btn" title="Rotate right (R)" aria-label="Rotate right" onTap={() => ctl.spin(1)}>
+        <RotateCw size={20} />
+      </TapButton>
+      <TapButton className="icon-btn" title="Flip (F)" aria-label="Flip" onTap={() => ctl.flip()}>
+        <FlipVertical2 size={20} />
+      </TapButton>
+      <TapButton className="icon-btn" title="Next connector (C)" aria-label="Next connector" onTap={() => ctl.cycle()}>
+        <Shuffle size={20} />
+      </TapButton>
+      {(touch || awaiting) && mode === "placing" && (
+        <>
+          <TapButton className="btn primary" onTap={() => ctl.commit()}>
+            <Check size={20} /> Place
+          </TapButton>
+          <TapButton className="icon-btn" title="Cancel (Esc)" aria-label="Cancel" onTap={() => ctl.cancel()}>
+            <X size={20} />
+          </TapButton>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Touch layouts: what to do with the selection. */
+function SelectionBar({ core, layout }: { core: Core; layout: Layout }) {
+  const { store, actions } = core;
+  const count = useEditor(store, (s) => s.selection.size);
+  const mode = useController(core.ctl, (s) => s.mode);
+  if (!count || mode !== "idle") return null;
+  return (
+    <div className={`floating selection-bar ${layout}`} role="toolbar" aria-label="Selection">
+      <span className="muted">{count} selected</span>
+      <TapButton className="icon-btn" aria-label="Rotate 90°" title="Rotate 90°" onTap={() => actions.rotateSelection("y", 90)}>
+        <RotateCw size={20} />
+      </TapButton>
+      <TapButton className="icon-btn" aria-label="Tip over" title="Tip over 90°" onTap={() => actions.rotateSelection("x", 90)}>
+        <Rotate3d size={20} />
+      </TapButton>
+      <TapButton className="icon-btn" aria-label="Duplicate" title="Duplicate" onTap={() => actions.duplicate(true)}>
+        <Copy size={20} />
+      </TapButton>
+      <TapButton className="icon-btn" aria-label="Hide" title="Hide" onTap={actions.hideSelection}>
+        <EyeOff size={20} />
+      </TapButton>
+      <TapButton className="icon-btn" aria-label="Group" title="Group" disabled={count < 2} onTap={actions.group}>
+        <Group size={20} />
+      </TapButton>
+      <TapButton className="icon-btn" aria-label="Make submodel" title="Make submodel" onTap={actions.makeSubmodel}>
+        <Boxes size={20} />
+      </TapButton>
+      <TapButton className="icon-btn danger" aria-label="Delete" title="Delete" onTap={actions.deleteSelection}>
+        <Trash2 size={20} />
+      </TapButton>
+    </div>
+  );
+}
+
+function PhoneBar({ core, panel, setPanel }: { core: Core; panel: string; setPanel: (p: "none" | "parts" | "model" | "menu") => void }) {
+  const { store } = core;
+  const tool = useEditor(store, (s) => s.tool);
+  const boxMode = useEditor(store, (s) => s.boxMode);
+  const nextTool: Record<Tool, Tool> = { select: "move", move: "rotate", rotate: "select" };
+  const toolIcon = TOOLS.find((t) => t.tool === tool)!;
+  return (
+    <nav className="phonebar" aria-label="Tools">
+      <TapButton className={panel === "parts" ? "active" : ""} onTap={() => setPanel(panel === "parts" ? "none" : "parts")}>
+        <Package size={22} />
+        <span>Parts</span>
+      </TapButton>
+      <TapButton className={boxMode ? "active" : ""} aria-pressed={boxMode} onTap={() => store.setBoxMode(!boxMode)}>
+        <BoxSelect size={22} />
+        <span>Box</span>
+      </TapButton>
+      <TapButton className={tool !== "select" ? "active" : ""} onTap={() => store.setTool(nextTool[tool])} aria-label={`Tool: ${toolIcon.label}`}>
+        {toolIcon.icon}
+        <span>{toolIcon.label}</span>
+      </TapButton>
+      <TapButton className={panel === "model" ? "active" : ""} onTap={() => setPanel(panel === "model" ? "none" : "model")}>
+        <Layers size={22} />
+        <span>Model</span>
+      </TapButton>
+    </nav>
+  );
+}
+
+function FileMenu({ core, close }: { core: Core; close: () => void }) {
+  const { actions, store } = core;
+  const spinStep = useEditor(store, (s) => s.spinStep);
+  const isolating = useEditor(store, (s) => !!s.isolate);
+  const run = (fn: () => unknown) => () => {
+    close();
+    void fn();
+  };
+  return (
+    <div className="sheet-backdrop" onClick={close}>
+      <div className="sheet menu" onClick={(e) => e.stopPropagation()} role="menu">
+        <button onClick={run(actions.newModel)}>
+          <FilePlus size={20} /> New model
+        </button>
+        <button onClick={run(actions.open)}>
+          <FolderOpen size={20} /> Open…
+        </button>
+        <button onClick={run(() => actions.save())}>
+          <Save size={20} /> Save
+        </button>
+        <button onClick={run(actions.showAll)}>
+          <EyeOff size={20} /> Show all{isolating ? " (end isolate)" : ""}
+        </button>
+        <label className="menu-row">
+          <RotateCw size={20} /> Rotation step
+          <select value={spinStep} onChange={(e) => store.setSpinStep(Number(e.target.value))}>
+            {[90, 45, 15].map((d) => (
+              <option key={d} value={d}>
+                {d}°
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </div>
+  );
+}
+
+function useKeyboard(core: Core | null) {
+  useEffect(() => {
+    if (!core) return;
+    const { store, ctl, actions } = core;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("input, textarea, select, [contenteditable]")) return;
+      const mod = e.ctrlKey || e.metaKey;
+      const k = e.key.toLowerCase();
+      const busy = ctl.get().mode === "placing" || ctl.get().mode === "moving";
+      const handled = (() => {
+        if (busy) {
+          if (k === "escape") ctl.cancel();
+          else if (k === "r" || k === "arrowright") ctl.spin(e.shiftKey ? -1 : 1);
+          else if (k === "arrowleft") ctl.spin(-1);
+          else if (k === "f") ctl.flip();
+          else if (k === "c" || k === "tab") ctl.cycle();
+          else if (k === "enter") ctl.commit();
+          else return false;
+          return true;
+        }
+        if (mod && k === "z") e.shiftKey ? actions.redo() : actions.undo();
+        else if (mod && k === "y") actions.redo();
+        else if (mod && k === "s") void actions.save(e.shiftKey);
+        else if (mod && k === "o") void actions.open();
+        else if (mod && k === "n") actions.newModel();
+        else if (mod && k === "a") actions.selectAll();
+        else if (mod && k === "c") actions.copy();
+        else if (mod && k === "v") actions.paste();
+        else if (mod && k === "d") actions.duplicate();
+        else if (mod && k === "g") actions.makeSubmodel();
+        else if (mod) return false;
+        else if (k === "delete" || k === "backspace") actions.deleteSelection();
+        else if (k === "escape") store.clearSelection();
+        else if (k === "h") e.shiftKey ? actions.showAll() : actions.hideSelection();
+        else if (k === "i") actions.isolate();
+        else if (k === "g") e.shiftKey ? actions.ungroup() : actions.group();
+        else if (k === "f") actions.frameSelection();
+        else if (k === "q") store.setTool("select");
+        else if (k === "w") store.setTool("move");
+        else if (k === "e") store.setTool("rotate");
+        else if (k === "r" && store.get().selection.size) actions.rotateSelection("y", e.shiftKey ? -store.get().spinStep : store.get().spinStep);
+        else return false;
+        return true;
+      })();
+      if (handled) e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [core]);
+}
+

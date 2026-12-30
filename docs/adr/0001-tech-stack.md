@@ -1,6 +1,6 @@
 # 0001 技術選型：TypeScript 介面 + Three.js + Rust/WASM 核心
 
-- 狀態：已接受（2026-12-29）
+- 狀態：已接受（2026-12-29）；渲染 API 與吸附的位置由 [ADR 0007](0007-builder-core.md) 修改
 
 ## 背景
 

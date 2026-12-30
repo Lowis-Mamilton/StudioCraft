@@ -1,17 +1,24 @@
-import { StrictMode } from "react";
+import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { Builder } from "./app/Builder";
+import { type Library, loadLibrary } from "./library/library";
 import { useCoreVersion } from "./useCoreVersion";
+import "./app/app.css";
 
-// M0 shell: proves the build, the WASM core and deployment work end to end.
-// The builder UI arrives in M2, after the parts library (M1) is complete.
 function App() {
+  const [library, setLibrary] = useState<Library | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const version = useCoreVersion();
+  useEffect(() => {
+    loadLibrary().then(setLibrary, (e: Error) => setError(e.message));
+  }, []);
+  if (library) return <Builder library={library} />;
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: 24 }}>
+    <main className="splash">
       <h1>StudioCraft</h1>
-      <p>MATRIX Robotics builder — under construction.</p>
-      <p>
-        Core: <span data-testid="core-version">{version}</span>
+      <p>{error ? `Could not load the parts library: ${error}` : "Loading the MATRIX parts library…"}</p>
+      <p className="muted">
+        Core <span data-testid="core-version">{version}</span>
       </p>
     </main>
   );

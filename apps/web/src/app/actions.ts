@@ -1,0 +1,222 @@
+// Editor commands shared by the toolbar, menus, keyboard shortcuts and the
+// three layouts.
+
+import * as THREE from "three";
+import {
+  contains,
+  deleteSubmodel,
+  emptyModel,
+  explodeSubmodel,
+  getAssembly,
+  groupItems,
+  type Item,
+  MAIN,
+  makeSubmodel,
+  removeItems,
+  renameAssembly,
+  setHidden,
+  transformItems,
+  ungroupItems,
+} from "../editor/model";
+import { encodeScft, fileNameFor, forgetFileHandle, openFile, openFromFile, saveToFile } from "../editor/persist";
+import type { EditorStore } from "../editor/store";
+import type { Controller } from "../viewport/controller";
+import type { Viewport } from "../viewport/Viewport";
+
+export type Notify = (message: string, kind?: "info" | "error") => void;
+
+let clipboard: Item[] | null = null;
+
+export class Actions {
+  constructor(
+    private store: EditorStore,
+    private view: Viewport,
+    private ctl: Controller,
+    private notify: Notify,
+  ) {}
+
+  private get s() {
+    return this.store.get();
+  }
+  private get selection() {
+    return new Set(this.s.selection);
+  }
+
+  undo = () => this.store.undo();
+  redo = () => this.store.redo();
+  selectAll = () => this.store.selectAll();
+
+  deleteSelection = () => {
+    const ids = this.selection;
+    if (ids.size) this.store.edit((m) => removeItems(m, this.s.editing, ids));
+  };
+
+  copy = () => {
+    const ids = this.selection;
+    if (!ids.size) return false;
+    clipboard = getAssembly(this.s.model, this.s.editing).items.filter((i) => ids.has(i.id));
+    return true;
+  };
+
+  paste = (touch = false) => {
+    if (!clipboard?.length) return;
+    const editing = this.s.editing;
+    // A submodel cannot go inside itself.
+    const items = clipboard.filter((i) => i.type !== "submodel" || !contains(this.s.model, i.submodel, editing));
+    if (items.length) void this.ctl.beginPlacing(items, { touch });
+  };
+
+  duplicate = (touch = false) => {
+    if (this.copy()) this.paste(touch);
+  };
+
+  hideSelection = () => {
+    const ids = this.selection;
+    if (!ids.size) return;
+    this.store.edit((m) => setHidden(m, this.s.editing, ids, true));
+    this.store.clearSelection();
+  };
+
+  setItemHidden = (id: string, hidden: boolean) => this.store.edit((m) => setHidden(m, this.s.editing, new Set([id]), hidden));
+
+  showAll = () => {
+    this.store.setIsolate(null);
+    this.store.edit((m) => setHidden(m, this.s.editing, "all", false));
+  };
+
+  isolate = () => {
+    if (this.s.isolate) this.store.setIsolate(null);
+    else if (this.s.selection.size) this.store.setIsolate(this.s.selection);
+  };
+
+  group = () => {
+    const ids = this.selection;
+    if (ids.size < 2) return;
+    this.store.edit((m) => groupItems(m, this.s.editing, ids).model, ids);
+  };
+
+  ungroup = () => {
+    const ids = this.selection;
+    if (ids.size) this.store.edit((m) => ungroupItems(m, this.s.editing, ids), ids);
+  };
+
+  makeSubmodel = () => {
+    const ids = this.selection;
+    if (!ids.size) return;
+    const box = this.view.boxOf(undefined, ids);
+    const pivot = new THREE.Matrix4().makeTranslation(box.isEmpty() ? new THREE.Vector3() : new THREE.Vector3((box.min.x + box.max.x) / 2, box.min.y, (box.min.z + box.max.z) / 2));
+    let instance = "";
+    this.store.edit((m) => {
+      const r = makeSubmodel(m, this.s.editing, ids, pivot);
+      instance = r.instance;
+      return r.model;
+    });
+    this.store.select([instance]);
+  };
+
+  explode = () => {
+    const ids = [...this.s.selection];
+    const created: string[] = [];
+    this.store.edit((m) => {
+      let next = m;
+      for (const id of ids) {
+        const r = explodeSubmodel(next, this.s.editing, id);
+        next = r.model;
+        created.push(...r.items);
+      }
+      return next;
+    }, created);
+    this.store.select(created);
+  };
+
+  openSubmodel = (id: string) => {
+    this.ctl.cancel();
+    this.store.setEditing(id);
+    requestAnimationFrame(() => this.view.frame());
+  };
+
+  backToMain = () => this.openSubmodel(MAIN);
+
+  insertSubmodel = (id: string, touch = false) => {
+    if (contains(this.s.model, id, this.s.editing)) {
+      this.notify("A submodel cannot contain itself.", "error");
+      return;
+    }
+    void this.ctl.beginPlacing([{ id: "new", type: "submodel", submodel: id, matrix: new THREE.Matrix4().elements.slice() }], { touch });
+  };
+
+  renameSubmodel = (id: string, name: string) => this.store.edit((m) => renameAssembly(m, id, name));
+
+  deleteSubmodel = (id: string) => {
+    if (!this.store.edit((m) => deleteSubmodel(m, id))) this.notify("This submodel is still used in the model.", "error");
+  };
+
+  /** Turns the selection about its centre (touch layouts have no rotate keys). */
+  rotateSelection = (axis: "x" | "y" | "z", degrees: number) => {
+    const ids = this.selection;
+    if (!ids.size) return;
+    const box = this.view.boxOf(undefined, ids);
+    if (box.isEmpty()) return;
+    const c = box.getCenter(new THREE.Vector3());
+    const dir = new THREE.Vector3(axis === "x" ? 1 : 0, axis === "y" ? 1 : 0, axis === "z" ? 1 : 0);
+    const delta = new THREE.Matrix4()
+      .makeTranslation(c)
+      .multiply(new THREE.Matrix4().makeRotationAxis(dir, THREE.MathUtils.degToRad(degrees)))
+      .multiply(new THREE.Matrix4().makeTranslation(c.clone().negate()));
+    this.store.edit((m) => transformItems(m, this.s.editing, ids, delta));
+  };
+
+  frameAll = () => this.view.frame();
+  frameSelection = () => {
+    const ids = this.s.selection;
+    this.view.frame(ids.size ? this.view.boxOf(undefined, ids) : undefined);
+  };
+
+  // ---- Files --------------------------------------------------------------
+
+  newModel = () => {
+    if (this.s.dirty && !confirm("Discard the changes to this model?")) return;
+    this.ctl.cancel();
+    forgetFileHandle();
+    this.store.load(emptyModel(), null);
+  };
+
+  save = async (saveAs = false) => {
+    try {
+      const png = await this.view.thumbnail();
+      const bytes = encodeScft(this.s.model, png ? new Uint8Array(await png.arrayBuffer()) : null);
+      const name = await saveToFile(bytes, this.s.fileName ?? fileNameFor(this.s.model), saveAs);
+      if (name) {
+        this.store.markSaved(name);
+        this.notify(`Saved ${name}`);
+      }
+    } catch (e) {
+      this.notify(`Could not save: ${(e as Error).message}`, "error");
+    }
+  };
+
+  open = async () => {
+    if (this.s.dirty && !confirm("Discard the changes to this model?")) return;
+    try {
+      const r = await openFromFile();
+      if (r) this.loaded(r.model, r.name);
+    } catch (e) {
+      this.notify(`Could not open: ${(e as Error).message}`, "error");
+    }
+  };
+
+  openDropped = async (file: File) => {
+    try {
+      this.loaded(await openFile(file), file.name);
+    } catch (e) {
+      this.notify(`Could not open: ${(e as Error).message}`, "error");
+    }
+  };
+
+  private loaded(model: ReturnType<typeof emptyModel>, name: string) {
+    this.ctl.cancel();
+    this.store.load(model, name);
+    this.notify(`Opened ${name}`);
+    setTimeout(() => this.view.frame(), 50);
+  }
+}

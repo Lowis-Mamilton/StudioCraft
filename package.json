@@ -11,7 +11,8 @@
     "oracle": "cargo run --release -p studiocraft-oracle -- --cad ../MATRIX-BOM-GENERATOR/cad --parts ../MATRIX-Studio2.0-parts --out docs/reports/connector-oracle.md",
     "parts:check": "pnpm wasm && pnpm --filter @studiocraft/web parts:check",
     "parts:convert": "pnpm wasm && pnpm --filter @studiocraft/web parts:convert",
-    "parts:review": "pnpm wasm && pnpm --filter @studiocraft/web parts:review"
+    "parts:review": "pnpm wasm && pnpm --filter @studiocraft/web parts:review",
+    "perf": "pnpm --filter @studiocraft/web perf"
   },
   "packageManager": "pnpm@12.31.0"
 }

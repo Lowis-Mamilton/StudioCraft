@@ -1,0 +1,74 @@
+// Palette thumbnails rendered in the browser from the low-detail meshes and
+// kept in Cache Storage (ADR 0007): no extra files in the parts pipeline, and
+// a new mesh gives a new thumbnail because the cache key is the mesh URL.
+
+import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { partsBase, type LibraryPart } from "./library";
+import { loadPartMesh } from "./meshes";
+
+const SIZE = 128;
+const CACHE = "studiocraft-thumbs-v2";
+
+let stage: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; holder: THREE.Group } | null = null;
+
+function getStage() {
+  if (stage) return stage;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setSize(SIZE, SIZE, false);
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  pmrem.dispose();
+  const sun = new THREE.DirectionalLight(0xffffff, 2);
+  sun.position.set(3, 6, 4);
+  scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.5));
+  const holder = new THREE.Group();
+  scene.add(holder);
+  stage = { renderer, scene, camera: new THREE.PerspectiveCamera(30, 1, 0.1, 10000), holder };
+  return stage;
+}
+
+const memory = new Map<string, Promise<string>>();
+let queue: Promise<unknown> = Promise.resolve();
+
+/** Object URL of a part's thumbnail. */
+export function thumbnailUrl(part: LibraryPart): Promise<string> {
+  const key = `${partsBase()}${part.lod}`;
+  let p = memory.get(key);
+  if (!p) {
+    p = (async () => {
+      const cache = typeof caches !== "undefined" ? await caches.open(CACHE).catch(() => null) : null;
+      const hit = await cache?.match(key);
+      if (hit) return URL.createObjectURL(await hit.blob());
+      // One render at a time on the shared renderer.
+      const blob = await (queue = queue.then(() => render(part), () => render(part)));
+      const b = blob as Blob;
+      await cache?.put(key, new Response(b, { headers: { "content-type": "image/png" } }));
+      return URL.createObjectURL(b);
+    })();
+    p.catch(() => memory.delete(key));
+    memory.set(key, p);
+  }
+  return p;
+}
+
+async function render(part: LibraryPart): Promise<Blob> {
+  const mesh = await loadPartMesh(part.lod);
+  const { renderer, scene, camera, holder } = getStage();
+  holder.clear();
+  for (const prim of mesh.primitives) holder.add(new THREE.Mesh(prim.geometry, new THREE.MeshStandardMaterial({ color: prim.color, metalness: 0.15, roughness: 0.55 })));
+  const center = mesh.box.getCenter(new THREE.Vector3());
+  const radius = Math.max(1, mesh.box.getSize(new THREE.Vector3()).length() / 2);
+  const dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov) / 2);
+  camera.position.copy(center).add(new THREE.Vector3(1, 0.8, 1.2).normalize().multiplyScalar(dist));
+  camera.near = dist / 100;
+  camera.far = dist * 4;
+  camera.lookAt(center);
+  camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  for (const m of holder.children) ((m as THREE.Mesh).material as THREE.Material).dispose();
+  return new Promise((resolve, reject) => renderer.domElement.toBlob((b) => (b ? resolve(b) : reject(new Error("thumbnail"))), "image/png"));
+}

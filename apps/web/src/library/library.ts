@@ -1,0 +1,141 @@
+// The builder's parts library: parts/index.json (3D and connectors, ADR 0002)
+// merged with the shared MATRIX catalog (products.json, categories.json,
+// ADR 0003). Part files with connectors are loaded on demand.
+
+import type { Category, Product } from "../parts/catalog";
+import type { PartConnector, PartFile, PartIndex, Vec3 } from "../parts/partFile";
+
+/** Where the MATRIX store publishes its catalog (same GitHub Pages host as StudioCraft). */
+export const CATALOG_BASE = "https://lowis-mamilton.github.io/MATRIX-BOM-GENERATOR/";
+export const NOT_IN_STORE = "Not in store";
+export const OTHER = "Other";
+
+export interface LibraryPart {
+  id: string;
+  productCode: string | null;
+  name: string;
+  category: string;
+  /** Lower-case text the palette search matches against. */
+  search: string;
+  glb: string;
+  lod: string;
+  bounds: { min: Vec3; max: Vec3 };
+  triangles: number;
+  price?: number;
+}
+
+export interface LibraryCategory {
+  name: string;
+  parts: LibraryPart[];
+}
+
+export interface Library {
+  parts: Map<string, LibraryPart>;
+  categories: LibraryCategory[];
+  /** Where the catalog came from: the store, the offline copy, or nowhere (part names only). */
+  catalog: "live" | "cached" | "none";
+}
+
+export interface CatalogData {
+  products: Product[];
+  categories: Category[];
+}
+
+/** Builds the palette from the parts index and the catalog (pure, for tests). */
+export function buildLibrary(index: PartIndex, catalog: CatalogData | null, source: Library["catalog"]): Library {
+  const byCode = new Map((catalog?.products ?? []).map((p) => [p.code, p]));
+  const parts = new Map<string, LibraryPart>();
+  const groups = new Map<string, LibraryPart[]>();
+  for (const e of index.parts) {
+    const product = e.productCode ? byCode.get(e.productCode) : undefined;
+    const category = !e.productCode ? NOT_IN_STORE : (product?.category ?? OTHER);
+    // A product split over several STEP files (left / right) keeps the file's suffix.
+    const name = product && !/\(.+\)$/.test(e.name) ? product.name : e.name;
+    const part: LibraryPart = {
+      id: e.id,
+      productCode: e.productCode,
+      name,
+      category,
+      search: [e.id, e.productCode ?? "", name, category].join(" ").toLowerCase(),
+      glb: e.glb,
+      lod: e.lod,
+      bounds: e.bounds,
+      triangles: e.triangles,
+      price: product?.price,
+    };
+    parts.set(e.id, part);
+    if (!groups.has(category)) groups.set(category, []);
+    groups.get(category)!.push(part);
+  }
+  const order = (catalog?.categories ?? []).map((c) => c.name);
+  const rank = (name: string) => {
+    if (name === NOT_IN_STORE) return Number.MAX_SAFE_INTEGER;
+    if (name === OTHER) return Number.MAX_SAFE_INTEGER - 1;
+    const i = order.indexOf(name);
+    return i < 0 ? order.length : i;
+  };
+  const categories = [...groups.entries()]
+    .map(([name, list]) => ({ name, parts: list.sort((a, b) => (a.productCode ?? a.id).localeCompare(b.productCode ?? b.id, "en", { numeric: true })) }))
+    .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
+  return { parts, categories, catalog: source };
+}
+
+const CACHE = "studiocraft-catalog-v1";
+
+/** The store's catalog, falling back to the last copy that loaded. */
+export async function loadCatalog(base = CATALOG_BASE): Promise<{ data: CatalogData | null; source: Library["catalog"] }> {
+  const urls = { products: `${base}products.json`, categories: `${base}categories.json` };
+  const cache = typeof caches !== "undefined" ? await caches.open(CACHE).catch(() => null) : null;
+  try {
+    const [p, c] = await Promise.all([fetch(urls.products, { cache: "no-cache" }), fetch(urls.categories, { cache: "no-cache" })]);
+    if (!p.ok || !c.ok) throw new Error(`catalog: HTTP ${p.status} / ${c.status}`);
+    const data: CatalogData = { products: await p.clone().json(), categories: await c.clone().json() };
+    await Promise.all([cache?.put(urls.products, p), cache?.put(urls.categories, c)]);
+    return { data, source: "live" };
+  } catch {
+    const [p, c] = await Promise.all([cache?.match(urls.products), cache?.match(urls.categories)]);
+    if (p && c) return { data: { products: await p.json(), categories: await c.json() }, source: "cached" };
+    return { data: null, source: "none" };
+  }
+}
+
+/** Base URL of the part files, next to the page (works under the Pages project path). */
+export const partsBase = () => new URL("parts/", document.baseURI).href;
+
+export async function loadLibrary(): Promise<Library> {
+  const [indexRes, catalog] = await Promise.all([fetch(`${partsBase()}index.json`), loadCatalog()]);
+  if (!indexRes.ok) throw new Error(`parts/index.json: HTTP ${indexRes.status}`);
+  return buildLibrary((await indexRes.json()) as PartIndex, catalog.data, catalog.source);
+}
+
+const partFiles = new Map<string, Promise<PartFile>>();
+
+/** The part file (connectors) of one part, fetched once. */
+export function loadPartFile(id: string): Promise<PartFile> {
+  let p = partFiles.get(id);
+  if (!p) {
+    p = fetch(`${partsBase()}${encodeURIComponent(id)}.json`).then((r) => {
+      if (!r.ok) throw new Error(`${id}.json: HTTP ${r.status}`);
+      return r.json() as Promise<PartFile>;
+    });
+    p.catch(() => partFiles.delete(id));
+    partFiles.set(id, p);
+  }
+  return p;
+}
+
+const loadedConnectors = new Map<string, PartConnector[]>();
+
+/** Connectors of a part already loaded with `ensureConnectors` (empty until then). */
+export const connectorsOf = (id: string): PartConnector[] => loadedConnectors.get(id) ?? [];
+
+export async function ensureConnectors(ids: Iterable<string>): Promise<void> {
+  await Promise.all(
+    [...new Set(ids)]
+      .filter((id) => !loadedConnectors.has(id))
+      .map(async (id) => {
+        const file = await loadPartFile(id);
+        loadedConnectors.set(id, file.connectors);
+      }),
+  );
+}
