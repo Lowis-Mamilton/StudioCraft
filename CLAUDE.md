@@ -8,14 +8,18 @@ Milestones run in order M0 → M8; **M1 (the complete parts library) must be fin
 
 ## Layout
 
-- `apps/web/` — Vite + React + TypeScript. `index.html` is the builder, `admin.html` the parts admin. Three.js scene is managed imperatively, not via react-three-fiber.
+- `apps/web/` — Vite + React + TypeScript. `index.html` is the builder, `admin.html` the parts admin. Three.js scene is managed imperatively, not via react-three-fiber. Builder design: ADR 0007.
+  - `src/editor/` — the model document and its pure edits (`model.ts`), undo/redo store, connector snapping maths (`snap.ts`), `.scft` and autosave (`persist.ts`). No DOM or scene access; unit-tested.
+  - `src/viewport/` — `Viewport` (instanced rendering, BVH picking, outlines) and `Controller` (pointer state machine: place, drag with snapping, box select, gizmo).
+  - `src/library/` — parts index + store catalog, GLB loading, palette thumbnails. `src/app/` — React layouts (desktop / tablet / phone) and `Actions` shared by toolbar, menus and keys.
+  - `window.__sc` exposes the store, view, controller and actions; e2e tests drive the builder through it.
 - `crates/core/` — Rust geometry core, compiled to WASM (`pnpm wasm` → `apps/web/src/wasm/`, git-ignored) and run natively for tests.
 - `public/parts/` — generated part assets (`<id>.glb`, `<id>.lod.glb`, `<id>.json`, `index.json`), written by the parts admin (`admin.html`), committed and deployed. Format: `apps/web/src/parts/partFile.ts`.
 - `public/kits/` — kit definitions. `tools/` — WASM build script. `crates/oracle/` — connector oracle against Studio `.conn` files.
 
 ## Commands
 
-- `pnpm test` — `cargo test`, WASM build, Vitest. `pnpm e2e` — Playwright on desktop/tablet/phone viewports (uses installed Chrome locally).
+- `pnpm test` — `cargo test`, WASM build, Vitest. `pnpm e2e` — Playwright on desktop/tablet/phone viewports (uses installed Chrome locally). `pnpm perf` — frame rate on generated 1000/2000-part scenes (`?bench=N&lod=0|1`), headed so the real GPU draws.
 - `pnpm oracle` — connector recognition vs Studio `.conn` → `docs/reports/connector-oracle.md`. `pnpm parts:check` — converts every catalog STEP file like the admin does, without writing parts → `docs/reports/part-conversion.md`. Runs 4 worker threads (about 8 min cold, 2 s when nothing changed; a few STEP files take 1–5 min each inside OpenCascade) and caches by STEP hash, `MESH_VERSION` and core fingerprint, so re-runs only redo what changed (`--no-cache`, `--jobs N`, `--only <id part>`).
 - `pnpm parts:convert` — writes `public/parts` like the admin's Convert/Update (same code: `src/parts/pipeline.ts`), skipping up-to-date parts and keeping reviews (`--force`, `--jobs N`, `--only`).
 - `pnpm parts:review` — applies Claude's connector review (`apps/web/tools/review-parts.ts`, ADR 0006): re-recognizes every part not reviewed by a person from its STEP, applies the per-part decisions and marks it `reviewedBy: "claude"`. Run after `parts:convert` whenever rules change; report in `docs/reports/connector-review.md`. People confirm or edit in the admin.

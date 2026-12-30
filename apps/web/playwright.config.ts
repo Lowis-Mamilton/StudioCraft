@@ -7,7 +7,12 @@ export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   reporter: process.env.CI ? "github" : "list",
-  use: { baseURL: "http://localhost:4173" },
+  use: {
+    baseURL: "http://localhost:4173",
+    // The builder needs WebGL. CI machines have no GPU, and Chrome only falls
+    // back to software rendering when allowed to.
+    launchOptions: { args: ["--enable-unsafe-swiftshader"] },
+  },
   webServer: {
     command: "pnpm build && pnpm preview",
     url: "http://localhost:4173",
@@ -16,8 +21,10 @@ export default defineConfig({
   },
   // The three device classes from the spec: all must support full building.
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], channel, viewport: { width: 1920, height: 1080 } } },
-    { name: "tablet", use: { ...devices["Desktop Chrome"], channel, viewport: { width: 1024, height: 1366 }, hasTouch: true, isMobile: true } },
-    { name: "phone", use: { ...devices["Desktop Chrome"], channel, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+    { name: "desktop", testIgnore: /perf\.spec/, use: { ...devices["Desktop Chrome"], channel, viewport: { width: 1920, height: 1080 } } },
+    { name: "tablet", testIgnore: /perf\.spec/, use: { ...devices["Desktop Chrome"], channel, viewport: { width: 1024, height: 1366 }, hasTouch: true, isMobile: true } },
+    { name: "phone", testIgnore: /perf\.spec/, use: { ...devices["Desktop Chrome"], channel, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+    // Performance targets (SPEC §7), only with `pnpm perf`: headed, so the real GPU draws.
+    { name: "perf", testMatch: /perf\.spec/, use: { ...devices["Desktop Chrome"], channel, viewport: { width: 1920, height: 1080 } } },
   ],
 });
